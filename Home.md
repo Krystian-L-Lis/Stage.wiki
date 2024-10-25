@@ -107,4 +107,16 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 
 ### `ReceiverListExtender`
 
+### `FindSignal`
++ `FindSignal(I_SignalList iSignalList, Strings.Str sToFind): Results.Result`
+
+### `FindRec`
++ `FindRec(I_ReceiverList iReceiverList, Strings.Str sToFind): Results.Result`
+
+### `FindManySignals`
++ `FindManySignals(I_SignalList iSignalList, ANY nResultPou, ARRAY[*] OF Strings.Str sToFind): Results.Result`
+
+### `FindManyRecs`
++ `FindManyRecs(I_ReceiverList iReceiverList, ANY nResultPou, ARRAY[*] OF Strings.Str sToFind): Results.Result`
+
 
