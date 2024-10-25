@@ -45,7 +45,7 @@ _Implements `I_ReceiverNode`, `I_Receiver`_
 + `ToDebug(): Debug.I_Debug`
 + `Unpair(IN I_Signal iSignal): Results.Result`
 
-### `A_Receiver`
+### [`A_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Receiver)
 _Implements `Debug.I_Debug`_
 + `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_MutReceiverList iReceiverList, I_Receiver iReceiver): BOOL`
 + `ToDebug(): Debug.I_Debug`
