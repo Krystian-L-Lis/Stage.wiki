@@ -1,0 +1,1 @@
+ It allows a receiver to pair with signals to receive broadcasts and execute actions upon reception via the I_Call interface.
