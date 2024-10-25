@@ -11,7 +11,9 @@ Allows a receiver to pair with signals to receive broadcasts and execute actions
 
 ### `Unpair(IN I_Signal iSignal): Results.Result`
 
-### `Tag: Tags.I_Tag`
+### Tag: Tags.I_Tag
+Returns an interface pointer to internal `Tag` instance.
 
-### `ToDebug(): Debug.I_Debug`
+### ToDebug(): Debug.I_Debug
+Returns function block instance as `I_Debug` pointer.
 
