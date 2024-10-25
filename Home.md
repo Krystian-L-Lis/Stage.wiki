@@ -11,8 +11,6 @@ _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Unpair(IN I_Receiver iReceiver): Results.Result`
 
 ### `Signal`
-This function block can emit signals to paired receivers using the Emit method or to a specific receiver using EmitTo. It allows changing its internal tag `Option` property through the Option method and manages receiver pairings with `Pair` and `Unpair`.
-
 _Implements `I_Signal`_
 + `Emit(IN Tags.I_Tag iTag := THIS^.Tag)`
 + `EmitTo(IN I_Receiver iReceiver, IN Tags.I_Tag := THIS^.Tag): Results.Result`
