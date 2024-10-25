@@ -247,3 +247,212 @@ _Implements `I_FlagList`, `I_MutFlagList`_
 ### `FindManyFlags`
 + `FindManyFlags(IN I_FlagList iFlagList, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`
 > Experimental
+
+## Parameters
+### `BOOL_Param`
++ `val: BOOL` _(Persistent input)_
+
+### `DINT_Param`
++ `val: DINT` _(Persistent input)_
+
+### `LREAL_Param`
++ `val: LREAL` _(Persistent input)_
+
+### `REAL_Param`
++ `val: REAL` _(Persistent input)_
+
+### `STR_Param`
++ `val: Strings.Str` _(Persistent input)_
+
+### `TIME_Param`
++ `val: TIME` _(Persistent input)_
+
+### `UDINT_Param`
++ `val: UDINT` _(Persistent input)_
+
+## Results
+### `GenericResult`
+_GVL CONSTANT_
++ `None: Result := 0`
++ `Ok: Result := 1`
++ `Error: Result := -1`
+
+### `Err`
+_GVL CONSTANT_
++ `Itf0: Result := -2`
++ `Str0: Result := -3`
++ `ItfEq: Result := -4`
++ `NoMatch: Result := -5`
++ `Ptr0: Result := -6`
++ `InvRef: Result := -7`
++ `Ovf: Result := -8`
++ `Udf: Result := -9`
++ `Idx: Result := -10`
++ `TcLib: Result := -11`
++ `InfLoop: Result := -12`
+
+### `Result`
+_Alias INT_
+
+### `IsErr`
++ `IsErr(IN Result eResult): BOOL`
++ `eCarry: Result`
+
+### `IsNone`
++ `IsNone(IN Result eResult): BOOL`
++ `eCarry: Result`
+
+### `IsNotNull`
++ `IsNotNull(IN ANY anyPtrType): BOOL`
+
+### `IsOk`
++ `IsOk(IN Result eResult): BOOL`
++ `eCarry: Result`
+
+### `IsSome`
++ `IsSome(IN Result eResult): BOOL`
++ `eCarry: Result`
+
+### `IsNull`
++ `IsNull(IN ANY anyPtrType): BOOL`
+
+## Rt
+### `I_Execute`
+_Extends `Debug.I_Debug`_
++ `Execute()`
+
+### `Execute`
+_Implements `Debug.I_Debug`_
++ `ToDebug(): Debug.I_Debug`
+
+## States
+### `CState`
++ `SUCCESS: Strings.Str`
++ `FAIL: Strings.Str`
++ `SAME: Strings.Str`
+
+### `I_State`
+_Extends `Debug.I_Debug`, `Tags.I_Tagged`_
++ `CanActivate(): BOOL`
++ `CanDeactivate(): BOOL`
++ `OnExecute()`
++ `OnExit()`
++ `OnInit()`
++ `Tag: Tags.I_Tag`
+
+### `State`
+_Implements `I_State`_
++ `CanActivate(): BOOL`
++ `CanDeactivate(): BOOL`
++ `OnExecute()`
++ `OnExit()`
++ `OnInit()`
++ `Tag: Tags.I_Tag`
+
+### `I_StateRepo`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `GetByPos(IN UDINT nPos, OUT I_State iState): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_State iState): Results.Result`
++ `Length(): UDINT`
++ `Push(IN I_State iState, OUT UDINT nPos): Results.Result`
+
+### `StateRepo`
+_Implements `I_StateRepo`_
++ `Cap(): UDINT`
++ `GetByPos(IN UDINT nPos, OUT I_State iState): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_State iState): Results.Result`
++ `Length(): UDINT`
++ `Push(IN I_State iState, OUT UDINT nPos): Results.Result`
++ `ToDebug(): Debug.I_Debug`
+
+### `I_StateMachine`
+_Extends `Debug.I_Debug`, `Tags.I_Tagged`_
++ `ChangeState(IN I_State iNewState, OUT I_State iOldState): Results.Result`
++ `GetState(): I_State`
+
+### `StateMachine`
+_Implements `I_StateMachine`, `Rt.I_Execute`_
++ `ChangeState(IN I_State iNewState, OUT I_State iOldState): Results.Result`
++ `Execute()`
++ `GetState(): I_State`
++ `Tag: Tags.I_Tag`
++ `ToDebug(): Debug.I_Debug`
+
+### `I_StateRepo`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `GetByPos(IN UDINT nPos, OUT I_State iState): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_State iState): Results.Result`
++ `Length(): UDINT`
++ `Push(IN I_State iState, OUT UDINT nPos): Results.Result`
+
+### `StateRepo`
+_Implements `I_StateRepo`_
++ `Cap(): UDINT`
++ `GetByPos(IN UDINT nPos, OUT I_State iState): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_State iState): Results.Result`
++ `Length(): UDINT`
++ `Push(IN I_State iState, OUT UDINT nPos): Results.Result`
++ `ToDebug(): Debug.I_Debug`
+
+### `I_StateBuffer`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `Length(): UDINT`
++ `Pop(OUT I_State iState): Results.Result`
++ `Push(IN I_State iState): Results.Result`
+
+### `StateBuffer`
+_Implements `I_StateBuffer`_
++ `Cap(): UDINT`
++ `Length(): UDINT`
++ `Pop(OUT I_State iState): Results.Result`
++ `Push(IN I_State iState): Results.Result`
++ `ToDebug(): Debug.I_Debug`
+
+### `I_StateManager`
+_Extends `Debug.I_Debug`_
++ `Current: Tags.I_Tag`
++ `Get(IN UDINT nPos, OUT Tags.I_Tag iTag): Results.Result`
++ `GetOnChange(): Broadcast.I_Signal`
++ `Pretender: Tags.I_Tag`
++ `Previous: Tags.I_Tag`
++ `Request(IN Tags.I_Tag iTag): Results.Result`
+
+### `StateManager`
+_Implements `Rt.I_Execute`, `I_StateManager`, `Debug.I_Debug`_
++ `Current: Tags.I_Tag`
++ `Get(IN UDINT nPos, OUT Tags.I_Tag iTag): Results.Result`
++ `GetOnChange(): Broadcast.I_Signal`
++ `Pretender: Tags.I_Tag`
++ `Previous: Tags.I_Tag`
++ `Request(IN Tags.I_Tag iTag): Results.Result`
++ `ToDebug(): Debug.I_Debug`
+
+### `A_StateManager`
+_Implements `Debug.I_Debug`_
++ `ToDebug(): Debug.I_Debug`
+
+### `FindManyState`
++ `FindManyState(IN I_StateManager iSmgr, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`
+
+### `FindState`
++ `FindState(IN I_StateManager iSmgr, IN Strings.Str sToFind, OUT Tags.I_Tag iTag): Results.Result`
+
+### `StateRequest`
++ `Request(IN Strings.Str sPartialIdToRequest)`
+
+### `StateTrace`
+_Implements `I_Call`_
++ `Call(IN Broadcast.Tags.I_Tag iTag)`
++ `Pop(OUT StateTraceItem stItem): Results.Result`
++ `ToDebug(): Debug.I_Debug`
+
+### `StateTraceItem`
++ `iPretender: Tags.I_Tag`
++ `iCurrent: Tags.I_Tag`
++ `iPrevious: Tags.I_Tag`
++ `bSuccess: BOOL`
++ `nTimestamp: ULINT`
+
