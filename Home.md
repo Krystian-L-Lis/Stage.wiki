@@ -517,3 +517,70 @@ _Implements `Debug.I_Debug`_
 + `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_Tag iTag, INOUT REF_TO I_Tag refTag): BOOL`
 + `ToDebug(): Debug.I_Debug`
 
+### TagBuffer
++ Clear()
++ Has(IN I_Tag iTag): BOOL
++ Pop(OUT ): Results.Result (Output I_Tag)
++ Push(I_Tag): Results.Result
+
+### TagCmp
+_Implements I_TagCmp_
++ AndIf(BOOL): I_TagCmp
++ Default(): BOOL
++ IsErr(): BOOL
++ IsOk(): BOOL
++ Match(I_Tag): I_TagCmp
++ MatchId(Strings.Str): I_TagCmp
++ MatchPrtId(Strings.Str): I_TagCmp
++ OrIf(BOOL): I_TagCmp
++ Set(I_Tag): I_TagCmp
++ XorIf(BOOL): I_TagCmp
+
+### TagOption
++ FB_Init(BOOL, BOOL, REFERENCE TO Tag, Strings.Str): BOOL
+
+### TagOwner
+_Implements I_TagOwner_
++ Self: I_TagOwner
+
+## Utils
+### GenIter
++ FB_Init(BOOL, BOOL, UDINT): BOOL
++ Get(): UDINT
++ Next(): UDINT
++ Peek(): UDINT
++ PeekBack(): UDINT
++ Prev(): UDINT
++ Set(UDINT): UDINT
+
+### UDINT_Array
++ Get(UDINT): Results.Result (Output UDINT)
++ Has(UDINT): BOOL
++ Peek(): Results.Result (Output UDINT)
++ Pop(): Results.Result (Output UDINT)
++ Push(UDINT): Results.Result
++ Reset()
++ Set(UDINT, UDINT): Results.Result
+
+### Color
+_Implements I_Color_
++ Alpha: BYTE
++ Blue: BYTE
++ Green: BYTE
++ Raw: DWORD
++ Red: BYTE
++ Clone(I_Color)
++ FB_Init(BOOL, BOOL, USINT, USINT, USINT, USINT): BOOL
++ Set(USINT, USINT, USINT, USINT)
+
+### I_Color
++ Alpha: BYTE
++ Blue: BYTE
++ Green: BYTE
++ Raw: DWORD
++ Red: BYTE
++ Clone(I_Color)
++ Set(USINT, USINT, USINT, USINT)
+
+### GetSysTime
++ GetSysTime(): ULINT
