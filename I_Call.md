@@ -3,7 +3,13 @@ _Extends Debug.I_Debug_
 
 Basic interface describing a callable object.
 
-Example:
+### Call(IN Tags.I_Tag iTag)
+
+Method describing an object behaviour upon call.
+
+## Examples
+
++ I_Call used as callback:
 
     FUNCTION_BLOCK FB_Callback IMPLEMENTS I_Call
         VAR
@@ -20,7 +26,7 @@ Example:
             THIS^.bArg := bArg;
             Arg := THIS^;
         END_METHOD
-    END_FUNCTION_BLOCK
+     END_FUNCTION_BLOCK
 
     FUNCTION F_CallIfTrue
         VAR_INPUT
@@ -30,7 +36,6 @@ Example:
         IF bCondition THEN
             iCallable.Call(0);
         END_IF
-    END_FUNCTION
 
     PROGRAM MAIN
        VAR
@@ -39,9 +44,3 @@ Example:
 
        F_CallIfTrue(TRUE, fbCallback.Arg(TRUE));
     END_PROGRAM
-
-
-
-### Call(IN Tags.I_Tag iTag)
-
-Method describing an object behaviour upon call.
