@@ -31,4 +31,4 @@ Unpairs the signal from the receiver in O(1) time.
 Returns an interface pointer to internal `Tag` instance.
 
 ### `ToDebug(): Debug.I_Debug`
-Returns signal instance as `I_Debug` pointer.
+Returns function block instance as `I_Debug` pointer.
