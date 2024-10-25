@@ -183,3 +183,69 @@ _Implements `I_DomainNode`_
 + `Pop(OUT I_Domain iDomain): Results.Result`
 + `Push(I_Domain iDomain): Results.Result`
 
+## Flags
+### `CFLAG`
+_GVL CONSTANT_
++ `RISED: Strings.Str := 'Rised'`
++ `LOWERED: Strings.Str := 'Lowered'`
+
+### `I_Flag`
+_Extends `Debug.I_Debug`, `Tags.I_Tagged`_
++ `IsLowered(): BOOL`
++ `IsRised(): BOOL`
++ `Tag: Tags.I_Tag`
++ `ToDebug(): Debug.I_Debug`
+
+### `Flag`
+_Implements `I_Flag`_
++ `FB_Init(BOOL bInitRetains, BOOL bInCopyCode): BOOL`
++ `IsLowered(): BOOL`
++ `IsRised(): BOOL`
++ `Lower(): BOOL`
++ `Rise(): BOOL`
++ `Tag: Tags.I_Tag`
++ `ToDebug(): Debug.I_Debug`
+
+### `A_Flag`
+_Implements `Debug.I_Debug`_
++ `FB_Init(BOOL bInitRetains, BOOL bInCopyCode, I_MutFlagList iFlagList, I_Flag iFlag): BOOL`
++ `ToDebug(): Debug.I_Debug`
+
+### `I_FlagList`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `GetByPos(OUT I_Flag iFlag): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_Flag iFlag, OUT UDINT nPos): Results.Result`
++ `GetExtender(): FlagListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Release(): FlagListExtender`
+
+### `I_MutFlagList`
+_Extends `Debug.I_Debug`, `I_FlagList`_
++ `Extend(IN FlagListExtender fbFlagListExtend): Results.Result`
++ `Push(IN I_Flag iFlag, OUT UDINT nPos): Results.Result`
+
+### `FlagList`
+_Implements `I_FlagList`, `I_MutFlagList`_
++ `Cap(): UDINT`
++ `Extend(IN FlagListExtender fbFlagListExtend): Results.Result`
++ `GetByPos(IN UDINT nPos, OUT I_Flag iFlag): Results.Result`
++ `GetByTag(IN Tags.I_Tag iTag, OUT I_Flag iFlag, OUT UDINT nPos): Results.Result`
++ `GetExtender(): FlagListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Push(IN I_Flag iFlag, OUT UDINT nPos): Results.Result`
++ `Release(): FlagListExtender`
++ `ToDebug(): Debug.I_Debug`
+
+### `FlagListExtender`
+_Internal_
++ `List: I_FlagList`
+
+### `FindFlag`
++ `FindFlag(IN I_FlagList iFlagList, IN Strings.Str sToFind, OUT I_Flag iFlag): Results.Result`
+
+### `FindManyFlags`
++ `FindManyFlags(IN I_FlagList iFlagList, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`
+> Experimental
