@@ -489,7 +489,7 @@ _Implements `I_Strb`_
 
 ## Tags
 ### `I_Tag`
-_Interface for Tagging_
+_Extends `Debug.I_Debug`_
 + `Cache: UDINT`
 + `Option: Strings.Str`
 + `Owner: I_TagOwner`
@@ -510,7 +510,6 @@ _Implements `I_Tag`_
 + `FB_init(IN BOOL bInitRetains, IN BOOL bInCopyCode): BOOL`
 
 ### `I_Tagged`
-_Interface for Tagged Objects_
 + `Tag: I_Tag`
 
 ### `A_Tag`
