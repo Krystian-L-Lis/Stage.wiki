@@ -456,3 +456,64 @@ _Implements `I_Call`_
 + `bSuccess: BOOL`
 + `nTimestamp: ULINT`
 
+## Strings
+### `Ch`
+_Alias STRING(1)_
+
+### `Str`
+_Alias STRING(255)_
+
+### `Strb`
+_Implements `I_Strb`_
++ `Append(IN Str sToAdd): I_Strb`
++ `FindFirstAfter(IN Str sToFind, IN INT nPosition := 1, OUT INT nStart, OUT INT nEnd): I_Strb`
++ `FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb`
++ `HasAfter(IN Str sToFind, IN INT nPosition := 0): BOOL`
++ `HasBefore(IN Str sToFind, IN INT nPosition := 256): BOOL`
++ `Inject(IN INT nPosition, IN Str sToInject): I_Strb`
++ `IsEmpty(): BOOL`
++ `Length(): INT`
++ `Prepend(IN Str sToAdd): I_Strb`
++ `Read(): Str`
++ `Remove(IN INT nLength, IN INT nPosition): I_Strb`
++ `Set(IN Str sLiteral): I_Strb`
++ `Slice(IN INT nPosition, IN INT nLength, OUT Strb sSlice): I_Strb`
++ `Split(IN INT nPosition, OUT Strb sLeft, OUT Strb sRight): I_Strb`
+
+### `Strf`
++ `Float(IN ANY_REAL rValue, IN USINT nTrailingZeroes := 0, IN USINT nLeadingZeroes := 0): Str`
++ `Integer(IN ANY_INT nValue, IN USINT nLeadingZeroes := 0): Str`
++ `Padding(IN Str sValue, IN USINT nLeftPadding := 0, IN USINT nRightPadding := 0, IN Ch sFillChar := ' '): Str`
++ `SimpleTime(IN TIME tValue, IN Str sMinUnit := 'MS', IN Str sMaxUnit := 'S'): Str`
+
+## Tags
+### `I_Tag`
+_Interface for Tagging_
++ `Cache: UDINT`
++ `Option: Strings.Str`
++ `Owner: I_TagOwner`
++ `Self: I_Tag`
++ `GetId(): Strings.Str`
++ `Join(IN I_TagOwner iOwner, IN UDINT nCache): Results.Result`
++ `Leave(IN I_TagOwner iOwner): Results.Result`
+
+### `Tag`
+_Implements `I_Tag`_
++ `Cache: UDINT`
++ `Option: Strings.Str`
++ `Owner: I_TagOwner`
++ `Self: I_Tag`
++ `GetId(): Strings.Str`
++ `Join(IN I_TagOwner iOwner, IN UDINT nCache): Results.Result`
++ `Leave(IN I_TagOwner iOwner): Results.Result`
++ `FB_init(IN BOOL bInitRetains, IN BOOL bInCopyCode): BOOL`
+
+### `I_Tagged`
+_Interface for Tagged Objects_
++ `Tag: I_Tag`
+
+### `A_Tag`
+_Implements `Debug.I_Debug`_
++ `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_Tag iTag, INOUT REF_TO I_Tag refTag): BOOL`
++ `ToDebug(): Debug.I_Debug`
+
