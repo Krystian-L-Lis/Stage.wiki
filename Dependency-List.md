@@ -1,6 +1,3 @@
-
-# Dependencies
-
 ## Broadcast
 
 ### `Param.nChannelSize`
