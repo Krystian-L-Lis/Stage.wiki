@@ -1,5 +1,5 @@
 ## Definition
-_Extends Debug.I_Debug_
+_Extends `Debug.I_Debug`_
 
 Basic interface describing a callable object.
 
