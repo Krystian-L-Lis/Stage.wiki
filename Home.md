@@ -1,7 +1,9 @@
-Welcome to the Stage wiki!
+# Dependencies
 
-***
 ## Broadcast
+
+### `Param.nChannelSize`
+
 ### `I_Signal`
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Pair(I_Receiver iReceiver): Results.Result`
@@ -50,8 +52,8 @@ _Implements `Debug.I_Debug`_
 ### `I_SignalList`
 _Extends `Debug.I_Debug`_
 + `Cap(): UDINT`
-+ `GetByPos(UDINT nPos): Results.Result`
-+ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetByPos(UDINT nPos, OUT I_Signal iSignal): Results.Result`
++ `GetByTag(Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`
 + `GetExtender(): SignalListExtender`
 + `IsReleased(): BOOL`
 + `Length(): UDINT`
@@ -60,18 +62,18 @@ _Extends `Debug.I_Debug`_
 ### `I_MutSignalList`
 _Extends `Debug.I_Debug`, `I_SignalList`_
 + `Extend(SignalListExtender fbSignalListExtend): Results.Result`
-+ `Push(I_Signal iSignal): Results.Result`
++ `Push(I_Signal iSignal, OUT UDINT nPos): Results.Result`
 
 ### `SignalList`
 _Implements `I_SignalList`, `I_MutSignalList`_
 + `Cap(): UDINT`
 + `Extend(SignalListExtender fbSignalListExtend): Results.Result`
-+ `GetByPos(UDINT nPos): Results.Result`
-+ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetByPos(UDINT nPos, OUT I_Signal iSignal): Results.Result`
++ `GetByTag(Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`
 + `GetExtender(): SignalListExtender`
 + `IsReleased(): BOOL`
 + `Length(): UDINT`
-+ `Push(I_Signal iSignal): Results.Result`
++ `Push(I_Signal iSignal, OUT UDINT nPos): Results.Result`
 + `Release(): SignalListExtender`
 + `ToDebug(): Debug.I_Debug`
 
@@ -80,8 +82,8 @@ _Implements `I_SignalList`, `I_MutSignalList`_
 ### `I_ReceiverList`
 _Extends `Debug.I_Debug`_
 + `Cap(): UDINT`
-+ `GetByPos(UDINT nPos): Results.Result`
-+ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetByPos(UDINT nPos, OUT I_Receiver iRec): Results.Result`
++ `GetByTag(Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`
 + `GetExtender(): ReceiverListExtender`
 + `IsReleased(): BOOL`
 + `Length(): UDINT`
@@ -90,33 +92,94 @@ _Extends `Debug.I_Debug`_
 ### `I_MutReceiverList`
 _Extends `Debug.I_Debug`, `I_ReceiverList`_
 + `Extend(ReceiverListExtender fbReceiverListExtend): Results.Result`
-+ `Push(I_Receiver iRec): Results.Result`
++ `Push(I_Receiver iRec, OUT UDINT nPos): Results.Result`
 
 ### `ReceiverList`
 _Implements `I_ReceiverList`, `I_MutReceiverList`_
 + `Cap(): UDINT`
 + `Extend(ReceiverListExtender fbReceiverListExtend): Results.Result`
-+ `GetByPos(UDINT nPos): Results.Result`
-+ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetByPos(UDINT nPos, OUT I_Receiver iRec): Results.Result`
++ `GetByTag(Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`
 + `GetExtender(): ReceiverListExtender`
 + `IsReleased(): BOOL`
 + `Length(): UDINT`
-+ `Push(I_Receiver iRec): Results.Result`
++ `Push(I_Receiver iRec, OUT UDINT nPos): Results.Result`
 + `Release(): ReceiverListExtender`
 + `ToDebug(): Debug.I_Debug`
 
 ### `ReceiverListExtender`
 
 ### `FindSignal`
-+ `FindSignal(I_SignalList iSignalList, Strings.Str sToFind): Results.Result`
++ `FindSignal(I_SignalList iSignalList, Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`
 
 ### `FindRec`
-+ `FindRec(I_ReceiverList iReceiverList, Strings.Str sToFind): Results.Result`
-
-### `FindManySignals`
-+ `FindManySignals(I_SignalList iSignalList, ANY nResultPou, ARRAY[*] OF Strings.Str sToFind): Results.Result`
++ `FindRec(I_ReceiverList iReceiverList, Strings.Str sToFind, OUT I_Receiver iRec): Results.Result`
 
 ### `FindManyRecs`
 + `FindManyRecs(I_ReceiverList iReceiverList, ANY nResultPou, ARRAY[*] OF Strings.Str sToFind): Results.Result`
+> Experimental
 
+### `FindManyRecs`
++ `FindManyRecs(I_ReceiverList iReceiverList, ANY nResultPou, ARRAY[*] OF Strings.Str sToFind): Results.Result`
+> Experimental
+
+## Debug
+
+### `Param.nMaxDebugArraySize`
+
+### `DebugMsg`
++ `DebugMsg(I_Debug iDebug, Strings.Str sInfo)`
+
+### `I_Debug`
++ `ToDebug(): I_Debug`
+
+### `DebugLen`
++ `DebugLen(): UDINT`
+
+### `DebugList`
+
+## Domain
+### `I_Domain`
+_Extends `Debug.I_Debug`, `Tags.I_Tagged`_
++ `Flags: Flags.I_FlagList`
++ `Recs: Broadcast.I_ReceiverList`
++ `Signals: Broadcast.I_SignalList`
++ `Smgr: States.I_StateManager`
+
+### `Domain`
+_Implements `I_DomainNode`_
++ `Flags: Flags.I_FlagList`
++ `Recs: Broadcast.I_ReceiverList`
++ `Signals: Broadcast.I_SignalList`
++ `Smgr: States.I_StateManager`
++ `Tag: Tags.I_Tag`
++ `ToDebug(): Debug.I_Debug`
++ `FB_Init(BOOL bInitRetains, BOOL bInCopyCode, I_Domain iDomain): BOOL`
+
+### `I_DomainIter`
++ `First(OUT I_Domain iDomain): Results.Result`
++ `Get(OUT I_Domain iDomain): Results.Result`
++ `GetPos(UDINT nPos, OUT I_Domain iDomain): Results.Result`
++ `Last(OUT I_Domain iDomain): Results.Result`
++ `Next(OUT I_Domain iDomain): Results.Result`
++ `Peek(OUT I_Domain iDomain): Results.Result`
++ `PeekBack(OUT I_Domain iDomain): Results.Result`
++ `PeekPos(UDINT nPos, OUT I_Domain iDomain): Results.Result`
++ `Prev(OUT I_Domain iDomain): Results.Result`
+
+### `DomainIter`
++ `First(OUT I_Domain iDomain): Results.Result`
++ `Get(OUT I_Domain iDomain): Results.Result`
++ `GetPos(UDINT nPos, OUT I_Domain iDomain): Results.Result`
++ `Last(OUT I_Domain iDomain): Results.Result`
++ `Next(OUT I_Domain iDomain): Results.Result`
++ `Peek(OUT I_Domain iDomain): Results.Result`
++ `PeekBack(OUT I_Domain iDomain): Results.Result`
++ `PeekPos(UDINT nPos, OUT I_Domain iDomain): Results.Result`
++ `Prev(OUT I_Domain iDomain): Results.Result`
+
+### `DomainBuffer`
++ `Has(I_Domain iDomain): BOOL`
++ `Pop(OUT I_Domain iDomain): Results.Result`
++ `Push(I_Domain iDomain): Results.Result`
 
