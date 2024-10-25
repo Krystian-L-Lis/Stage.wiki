@@ -10,7 +10,7 @@ _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Pair(IN I_Receiver iReceiver): Results.Result`
 + `Unpair(IN I_Receiver iReceiver): Results.Result`
 
-### `Signal`
+### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
 _Implements `I_Signal`_
 + `Emit(IN Tags.I_Tag iTag := THIS^.Tag)`
 + `EmitTo(IN I_Receiver iReceiver, IN Tags.I_Tag := THIS^.Tag): Results.Result`
