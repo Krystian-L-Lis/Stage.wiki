@@ -434,11 +434,12 @@ _Implements `Rt.I_Execute`, `I_StateManager`, `Debug.I_Debug`_
 _Implements `Debug.I_Debug`_
 + `ToDebug(): Debug.I_Debug`
 
-### `FindManyState`
-+ `FindManyState(IN I_StateManager iSmgr, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`
-
 ### `FindState`
 + `FindState(IN I_StateManager iSmgr, IN Strings.Str sToFind, OUT Tags.I_Tag iTag): Results.Result`
+
+### `FindManyState`
++ `FindManyState(IN I_StateManager iSmgr, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`
+> Experimental
 
 ### `StateRequest`
 + `Request(IN Strings.Str sPartialIdToRequest)`
