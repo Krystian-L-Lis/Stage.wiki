@@ -20,12 +20,12 @@ _Implements `I_Signal`_
 + `Tag: Tags.I_Tag`
 + `ToDebug(): Debug.I_Debug`
 
-### `A_Signal`
+### [`A_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Signal)
 _Implements `Debug.I_Debug`_
 + `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_MutSignalList iSignalList, IN I_Signal iSignal): BOOL`
 + `ToDebug(): Debug.I_Debug`
 
-### `I_Call`
+### [`I_Call`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Call)
 _Extends `Debug.I_Debug`_
 + `Call(IN Tags.I_Tag iTag)`
 
