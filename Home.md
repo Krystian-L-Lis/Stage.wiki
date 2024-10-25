@@ -78,8 +78,6 @@ _Implements `I_SignalList`, `I_MutSignalList`_
 + `Release(): SignalListExtender`
 + `ToDebug(): Debug.I_Debug`
 
-### INTERNAL `SignalListExtender`
-
 ### `I_ReceiverList`
 _Extends `Debug.I_Debug`_
 + `Cap(): UDINT`
@@ -107,8 +105,6 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 + `Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`
 + `Release(): ReceiverListExtender`
 + `ToDebug(): Debug.I_Debug`
-
-### INTERNAL `ReceiverListExtender`
 
 ### `FindSignal`
 + `FindSignal(IN I_SignalList iSignalList, IN Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`
@@ -239,8 +235,6 @@ _Implements `I_FlagList`, `I_MutFlagList`_
 + `Push(IN I_Flag iFlag, OUT UDINT nPos): Results.Result`
 + `Release(): FlagListExtender`
 + `ToDebug(): Debug.I_Debug`
-
-### INTERNAL `FlagListExtender`
 
 ### `FindFlag`
 + `FindFlag(IN I_FlagList iFlagList, IN Strings.Str sToFind, OUT I_Flag iFlag): Results.Result`
