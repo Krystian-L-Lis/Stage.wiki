@@ -11,6 +11,7 @@ Method describing an object behaviour upon call.
 
 + I_Call used as callback:
 
+```
     FUNCTION_BLOCK FB_Callback IMPLEMENTS I_Call
         VAR
             bState : BOOL;
@@ -23,10 +24,10 @@ Method describing an object behaviour upon call.
             VAR_INPUT
                 bArg   : BOOL;
             END_VAR
-            THIS^.bArg := bArg;
-            Arg := THIS^;
-        END_METHOD
-     END_FUNCTION_BLOCK
+                THIS^.bArg := bArg;
+                Arg := THIS^;
+            END_METHOD
+    END_FUNCTION_BLOCK
 
     FUNCTION F_CallIfTrue
         VAR_INPUT
@@ -36,11 +37,12 @@ Method describing an object behaviour upon call.
         IF bCondition THEN
             iCallable.Call(0);
         END_IF
+    END_FUNCTION_BLOCK
 
     PROGRAM MAIN
-       VAR
-           fbCallback : FB_Callback;
-       END_VAR
-
-       F_CallIfTrue(TRUE, fbCallback.Arg(TRUE));
+        VAR
+            fbCallback : FB_Callback;
+        END_VAR
+        F_CallIfTrue(TRUE, fbCallback.Arg(TRUE));
     END_PROGRAM
+```
