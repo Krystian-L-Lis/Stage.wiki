@@ -517,70 +517,93 @@ _Implements `Debug.I_Debug`_
 + `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_Tag iTag, INOUT REF_TO I_Tag refTag): BOOL`
 + `ToDebug(): Debug.I_Debug`
 
-### TagBuffer
-+ Clear()
-+ Has(IN I_Tag iTag): BOOL
-+ Pop(OUT ): Results.Result (Output I_Tag)
-+ Push(I_Tag): Results.Result
+### `TagBuffer`
++ `Clear()`
++ `Has(IN I_Tag iTag): BOOL`
++ `Pop(): Results.Result` (Output `iTag: I_Tag`)
++ `Push(IN I_Tag iTag): Results.Result`
 
-### TagCmp
-_Implements I_TagCmp_
-+ AndIf(BOOL): I_TagCmp
-+ Default(): BOOL
-+ IsErr(): BOOL
-+ IsOk(): BOOL
-+ Match(I_Tag): I_TagCmp
-+ MatchId(Strings.Str): I_TagCmp
-+ MatchPrtId(Strings.Str): I_TagCmp
-+ OrIf(BOOL): I_TagCmp
-+ Set(I_Tag): I_TagCmp
-+ XorIf(BOOL): I_TagCmp
+### `I_TagCmp`
++ `AndIf(IN BOOL bCondition): I_TagCmp`
++ `Default(): BOOL`
++ `IsErr(): BOOL`
++ `IsOk(): BOOL`
++ `Match(IN I_Tag iOther): I_TagCmp`
++ `MatchId(IN Strings.Str sOtherId): I_TagCmp`
++ `MatchPrtId(IN Strings.Str sPartialId): I_TagCmp`
++ `OrIf(IN BOOL bCondition): I_TagCmp`
++ `Set(IN I_Tag iBaseTag): I_TagCmp`
++ `XorIf(IN BOOL bCondition): I_TagCmp`
 
-### TagOption
-+ FB_Init(BOOL, BOOL, REFERENCE TO Tag, Strings.Str): BOOL
+### `TagCmp`
+_Implements `I_TagCmp`_
++ `AndIf(IN BOOL bCondition): I_TagCmp`
++ `Default(): BOOL`
++ `IsErr(): BOOL`
++ `IsOk(): BOOL`
++ `Match(IN I_Tag iOther): I_TagCmp`
++ `MatchId(IN Strings.Str sOtherId): I_TagCmp`
++ `MatchPrtId(IN Strings.Str sPartialId): I_TagCmp`
++ `OrIf(IN BOOL bCondition): I_TagCmp`
++ `Set(IN I_Tag iBaseTag): I_TagCmp`
++ `XorIf(IN BOOL bCondition): I_TagCmp`
 
-### TagOwner
-_Implements I_TagOwner_
-+ Self: I_TagOwner
+### `TagOption`
++ `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN REFERENCE TO Tag refTag, IN Strings.Str sOption): BOOL`
+
+### `TagOwner`
+_Implements `I_TagOwner`_
++ `Self: I_TagOwner`
 
 ## Utils
-### GenIter
-+ FB_Init(BOOL, BOOL, UDINT): BOOL
-+ Get(): UDINT
-+ Next(): UDINT
-+ Peek(): UDINT
-+ PeekBack(): UDINT
-+ Prev(): UDINT
-+ Set(UDINT): UDINT
+### `GenIter`
++ `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN UDINT nInit): BOOL`
++ `Get(): UDINT`
++ `Next(): UDINT`
++ `Peek(): UDINT`
++ `PeekBack(): UDINT`
++ `Prev(): UDINT`
++ `Set(IN UDINT nNewValue): UDINT`
 
-### UDINT_Array
-+ Get(UDINT): Results.Result (Output UDINT)
-+ Has(UDINT): BOOL
-+ Peek(): Results.Result (Output UDINT)
-+ Pop(): Results.Result (Output UDINT)
-+ Push(UDINT): Results.Result
-+ Reset()
-+ Set(UDINT, UDINT): Results.Result
+### `UDINT_Array`
++ `Get(IN UDINT nPos): Results.Result` (Output `nVal: UDINT`)
++ `Has(IN UDINT nVal): BOOL`
++ `Peek(): Results.Result` (Output `nVal: UDINT`)
++ `Pop(): Results.Result` (Output `nVal: UDINT`)
++ `Push(IN UDINT nVal): Results.Result`
++ `Reset()`
++ `Set(IN UDINT nPos, IN UDINT nVal): Results.Result`
 
-### Color
-_Implements I_Color_
-+ Alpha: BYTE
-+ Blue: BYTE
-+ Green: BYTE
-+ Raw: DWORD
-+ Red: BYTE
-+ Clone(I_Color)
-+ FB_Init(BOOL, BOOL, USINT, USINT, USINT, USINT): BOOL
-+ Set(USINT, USINT, USINT, USINT)
+### `Color`
+_Implements `I_Color`_
++ `Alpha: BYTE`
++ `Blue: BYTE`
++ `Green: BYTE`
++ `Raw: DWORD`
++ `Red: BYTE`
++ `Clone(IN I_Color iColor)`
++ `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN USINT nRed, IN USINT nGreen, IN USINT nBlue, IN USINT nAlpha): BOOL`
++ `Set(IN USINT nRed, IN USINT nGreen, IN USINT nBlue, IN USINT nAlpha)`
 
-### I_Color
-+ Alpha: BYTE
-+ Blue: BYTE
-+ Green: BYTE
-+ Raw: DWORD
-+ Red: BYTE
-+ Clone(I_Color)
-+ Set(USINT, USINT, USINT, USINT)
+### INTERNAL `I_Color`
++ `Alpha: BYTE`
++ `Blue: BYTE`
++ `Green: BYTE`
++ `Raw: DWORD`
++ `Red: BYTE`
++ `Clone(IN I_Color iColor)`
++ `Set(IN USINT nRed, IN USINT nGreen, IN USINT nBlue, IN USINT nAlpha)`
 
-### GetSysTime
-+ GetSysTime(): ULINT
+### `GetSysTime`
++ `GetSysTime(): ULINT`
+
+### `Timer`
++ IN `bIn: BOOL`
++ IN `bKeep: BOOL`
++ IN `bPause: BOOL`
++ IN `tOnDelay: TIME`
++ IN `tOffDelay: TIME`
++ OUT `bOut: BOOL`
++ OUT `tElapsed: TIME`
++ OUT `tRemained: TIME`
++ OUT `tTarget: TIME`
