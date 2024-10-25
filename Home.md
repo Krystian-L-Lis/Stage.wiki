@@ -32,12 +32,12 @@ _Extends `Debug.I_Debug`_
 ### INTERNAL `I_ReceiverNode`
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 
-### `I_Receiver`
+### [`I_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Receiver)
 _Extends `I_ReceiverNode`_
 + `Pair(IN I_Signal iSignal): Results.Result`
 + `Unpair(IN I_Signal iSignal): Results.Result`
 
-### `Receiver`
+### [`Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver)
 _Implements `I_ReceiverNode`, `I_Receiver`_
 + `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_Call iReceiver): BOOL`
 + `Pair(IN I_Signal iSignal): Results.Result`
