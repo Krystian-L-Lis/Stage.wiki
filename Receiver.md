@@ -8,6 +8,10 @@ Allows a receiver to pair with signals to receive broadcasts and execute actions
 
 
 ### `Pair(IN I_Signal iSignal): Results.Result`
-### `Tag: Tags.I_Tag`
-### `ToDebug(): Debug.I_Debug`
+
 ### `Unpair(IN I_Signal iSignal): Results.Result`
+
+### `Tag: Tags.I_Tag`
+
+### `ToDebug(): Debug.I_Debug`
+
