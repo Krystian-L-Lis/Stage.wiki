@@ -1,3 +1,4 @@
+
 # Dependencies
 
 ## Broadcast
@@ -77,7 +78,7 @@ _Implements `I_SignalList`, `I_MutSignalList`_
 + `Release(): SignalListExtender`
 + `ToDebug(): Debug.I_Debug`
 
-### `SignalListExtender`
+### INTERNAL `SignalListExtender`
 
 ### `I_ReceiverList`
 _Extends `Debug.I_Debug`_
@@ -107,7 +108,7 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 + `Release(): ReceiverListExtender`
 + `ToDebug(): Debug.I_Debug`
 
-### `ReceiverListExtender`
+### INTERNAL `ReceiverListExtender`
 
 ### `FindSignal`
 + `FindSignal(IN I_SignalList iSignalList, IN Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`
@@ -239,7 +240,7 @@ _Implements `I_FlagList`, `I_MutFlagList`_
 + `Release(): FlagListExtender`
 + `ToDebug(): Debug.I_Debug`
 
-### `FlagListExtender`
+### INTERNAL `FlagListExtender`
 
 ### `FindFlag`
 + `FindFlag(IN I_FlagList iFlagList, IN Strings.Str sToFind, OUT I_Flag iFlag): Results.Result`
@@ -523,7 +524,7 @@ _Implements `Debug.I_Debug`_
 + `Pop(): Results.Result` (Output `iTag: I_Tag`)
 + `Push(IN I_Tag iTag): Results.Result`
 
-### `I_TagCmp`
+### INTERNAL `I_TagCmp`
 + `AndIf(IN BOOL bCondition): I_TagCmp`
 + `Default(): BOOL`
 + `IsErr(): BOOL`
@@ -566,10 +567,10 @@ _Implements `I_TagOwner`_
 + `Set(IN UDINT nNewValue): UDINT`
 
 ### `UDINT_Array`
-+ `Get(IN UDINT nPos): Results.Result` (Output `nVal: UDINT`)
++ `Get(IN UDINT nPos, OUT nVal UDINT): Results.Result`
 + `Has(IN UDINT nVal): BOOL`
-+ `Peek(): Results.Result` (Output `nVal: UDINT`)
-+ `Pop(): Results.Result` (Output `nVal: UDINT`)
++ `Peek(OUT nVal UDINT): Results.Result`
++ `Pop(OUT nVal UDINT): Results.Result`
 + `Push(IN UDINT nVal): Results.Result`
 + `Reset()`
 + `Set(IN UDINT nPos, IN UDINT nVal): Results.Result`
