@@ -1,5 +1,6 @@
 ## Definition
 _Implements I_Signal_
+
 This function block can emit signals to paired receivers using the `Emit` method or to a specific receiver using `EmitTo`. It allows changing its internal tag `Option` property through the `Option` method and manages receiver pairings with `Pair` and `Unpair`.
 
 ### `Emit(IN Tags.I_Tag iTag := THIS^.Tag)`
