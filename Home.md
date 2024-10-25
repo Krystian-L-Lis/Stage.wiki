@@ -47,3 +47,64 @@ _Implements `Debug.I_Debug`_
 + `FB_Init(BOOL bInitRetains, BOOL bInCopyCode, I_MutReceiverList iReceiverList, I_Receiver iReceiver): BOOL`
 + `ToDebug(): Debug.I_Debug`
 
+### `I_SignalList`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `GetByPos(UDINT nPos): Results.Result`
++ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetExtender(): SignalListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Release(): SignalListExtender`
+
+### `I_MutSignalList`
+_Extends `Debug.I_Debug`, `I_SignalList`_
++ `Extend(SignalListExtender fbSignalListExtend): Results.Result`
++ `Push(I_Signal iSignal): Results.Result`
+
+### `SignalList`
+_Implements `I_SignalList`, `I_MutSignalList`_
++ `Cap(): UDINT`
++ `Extend(SignalListExtender fbSignalListExtend): Results.Result`
++ `GetByPos(UDINT nPos): Results.Result`
++ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetExtender(): SignalListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Push(I_Signal iSignal): Results.Result`
++ `Release(): SignalListExtender`
++ `ToDebug(): Debug.I_Debug`
+
+### `SignalListExtender`
+
+### `I_ReceiverList`
+_Extends `Debug.I_Debug`_
++ `Cap(): UDINT`
++ `GetByPos(UDINT nPos): Results.Result`
++ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetExtender(): ReceiverListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Release(): ReceiverListExtender`
+
+### `I_MutReceiverList`
+_Extends `Debug.I_Debug`, `I_ReceiverList`_
++ `Extend(ReceiverListExtender fbReceiverListExtend): Results.Result`
++ `Push(I_Receiver iRec): Results.Result`
+
+### `ReceiverList`
+_Implements `I_ReceiverList`, `I_MutReceiverList`_
++ `Cap(): UDINT`
++ `Extend(ReceiverListExtender fbReceiverListExtend): Results.Result`
++ `GetByPos(UDINT nPos): Results.Result`
++ `GetByTag(Tags.I_Tag iTag): Results.Result`
++ `GetExtender(): ReceiverListExtender`
++ `IsReleased(): BOOL`
++ `Length(): UDINT`
++ `Push(I_Receiver iRec): Results.Result`
++ `Release(): ReceiverListExtender`
++ `ToDebug(): Debug.I_Debug`
+
+### `ReceiverListExtender`
+
+
