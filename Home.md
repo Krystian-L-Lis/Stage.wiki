@@ -240,8 +240,6 @@ _Implements `I_FlagList`, `I_MutFlagList`_
 + `ToDebug(): Debug.I_Debug`
 
 ### `FlagListExtender`
-_Internal_
-+ `List: I_FlagList`
 
 ### `FindFlag`
 + `FindFlag(IN I_FlagList iFlagList, IN Strings.Str sToFind, OUT I_Flag iFlag): Results.Result`
