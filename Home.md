@@ -5,7 +5,7 @@ Defines the size of maximum number of Signal-Receiver pairings.
 
 Default value: 100.
 
-### `I_Signal`
+### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Signal)
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Pair(IN I_Receiver iReceiver): Results.Result`
 + `Unpair(IN I_Receiver iReceiver): Results.Result`
