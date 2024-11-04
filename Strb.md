@@ -30,7 +30,7 @@ sResult := strb.Append(sLit)
 
 Finds the first occurrence of sToFind within the internal string after a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
 
-Example
+## Example
 
 // Declarations
 strb : Strb;
@@ -46,11 +46,11 @@ strb.FindFirstAfter('Hello', 1, nStart, nEnd);
 // nStart = 1, nEnd = 5
 // The first 'Hello' starts at position 1 and ends at position 5
 
-FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb
+# FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb
 
 Finds the last occurrence of sToFind within the internal string before a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
 
-Example
+## Example
 
 // Declarations
 strb : Strb;
@@ -66,11 +66,11 @@ strb.FindLastBefore('Hello', 20, nStart, nEnd);
 // nStart = 14, nEnd = 18
 // The last 'Hello' before position 20 starts at position 14
 
-HasAfter(IN Str sToFind, IN INT nPosition := 0): BOOL
+# HasAfter(IN Str sToFind, IN INT nPosition := 0): BOOL
 
 Checks if sToFind occurs at least once after a given position nPosition in the internal string.
 
-Example
+### Example
 
 // Declarations
 strb : Strb;
@@ -82,11 +82,11 @@ strb.Set('PLC Programming');
 // Check if 'Pro' exists after position 1
 bExists := strb.HasAfter('Pro', 1); // bExists = TRUE
 
-HasBefore(IN Str sToFind, IN INT nPosition := 256): BOOL
+# HasBefore(IN Str sToFind, IN INT nPosition := 256): BOOL
 
 Checks if sToFind occurs at least once before a given position nPosition in the internal string.
 
-Example
+## Example
 
 // Declarations
 strb : Strb;
@@ -98,11 +98,11 @@ strb.Set('PLC Programming');
 // Check if 'PLC' exists before position 5
 bExists := strb.HasBefore('PLC', 5); // bExists = TRUE
 
-Inject(IN INT nPosition, IN Str sToInject): I_Strb
+# Inject(IN INT nPosition, IN Str sToInject): I_Strb
 
 Inserts sToInject into the internal string at a given position nPosition.
 
-Example
+## Example
 
 // Declarations
 strb : Strb;
