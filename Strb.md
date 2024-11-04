@@ -1,6 +1,8 @@
 ## Definition
 _Implements I_Strb_
 
+Here should be a definition of this function block.
+
 ### Append(IN Str sToAdd): I_Strb
 Appends the input string to the internal string.
 ```
