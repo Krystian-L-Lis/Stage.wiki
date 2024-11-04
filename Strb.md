@@ -29,7 +29,7 @@ sResult := strb.Append(sLit)
 ## FindFirstAfter(IN Str sToFind, IN INT nPosition := 1, OUT INT nStart, OUT INT nEnd): I_Strb
 
 Finds the first occurrence of sToFind within the internal string after a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
-
+```
 ### Example
 
 // Declarations
@@ -45,11 +45,11 @@ strb.FindFirstAfter('Hello', 1, nStart, nEnd);
 
 // nStart = 1, nEnd = 5
 // The first 'Hello' starts at position 1 and ends at position 5
-
+```
 ## FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb
 
 Finds the last occurrence of sToFind within the internal string before a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
-
+```
 ### Example
 
 // Declarations
@@ -65,7 +65,7 @@ strb.FindLastBefore('Hello', 20, nStart, nEnd);
 
 // nStart = 14, nEnd = 18
 // The last 'Hello' before position 20 starts at position 14
-
+```
 ## HasAfter(IN Str sToFind, IN INT nPosition := 0): BOOL
 
 Checks if sToFind occurs at least once after a given position nPosition in the internal string.
