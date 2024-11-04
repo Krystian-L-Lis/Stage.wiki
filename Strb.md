@@ -29,9 +29,10 @@ sResult := strb.Append(sLit)
 ## FindFirstAfter(IN Str sToFind, IN INT nPosition := 1, OUT INT nStart, OUT INT nEnd): I_Strb
 
 Finds the first occurrence of sToFind within the internal string after a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
-```
+
 ### Example
 
+```
 // Declarations
 strb : Strb;
 nStart : INT;
@@ -49,9 +50,9 @@ strb.FindFirstAfter('Hello', 1, nStart, nEnd);
 ## FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb
 
 Finds the last occurrence of sToFind within the internal string before a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
-```
-### Example
 
+### Example
+```
 // Declarations
 strb : Strb;
 nStart : INT;
@@ -71,7 +72,7 @@ strb.FindLastBefore('Hello', 20, nStart, nEnd);
 Checks if sToFind occurs at least once after a given position nPosition in the internal string.
 
 ### Example
-
+```
 // Declarations
 strb : Strb;
 bExists : BOOL;
@@ -81,13 +82,13 @@ strb.Set('PLC Programming');
 
 // Check if 'Pro' exists after position 1
 bExists := strb.HasAfter('Pro', 1); // bExists = TRUE
-
+```
 ## HasBefore(IN Str sToFind, IN INT nPosition := 256): BOOL
 
 Checks if sToFind occurs at least once before a given position nPosition in the internal string.
 
 ### Example
-
+```
 // Declarations
 strb : Strb;
 bExists : BOOL;
@@ -97,13 +98,13 @@ strb.Set('PLC Programming');
 
 // Check if 'PLC' exists before position 5
 bExists := strb.HasBefore('PLC', 5); // bExists = TRUE
-
+```
 ## Inject(IN INT nPosition, IN Str sToInject): I_Strb
 
 Inserts sToInject into the internal string at a given position nPosition.
 
 ### Example
-
+```
 // Declarations
 strb : Strb;
 sResult : Str;
@@ -116,13 +117,13 @@ strb.Inject(7, 'PLC ');
 
 // Read the result
 sResult := strb.Read(); // sResult = 'Hello PLC World'
-
+```
 ## IsEmpty(): BOOL
 
 Checks if the internal string is empty (''). Returns TRUE if it is empty.
 
 ### Example
-
+```
 // Declarations
 strb : Strb;
 bIsEmpty : BOOL;
@@ -134,13 +135,13 @@ bIsEmpty := strb.IsEmpty(); // bIsEmpty = TRUE
 strb.Set('Not empty');
 
 bIsEmpty := strb.IsEmpty(); // bIsEmpty = FALSE
-
-Length(): INT
+```
+## Length(): INT
 
 Returns the length of the internal string.
 
-Example
-
+### Example
+```
 // Declarations
 strb : Strb;
 nLength : INT;
@@ -149,7 +150,7 @@ nLength : INT;
 strb.Set('12345');
 
 nLength := strb.Length(); // nLength = 5
-
+```
 Prepend(IN Str sToAdd): I_Strb
 
 Prepends the input string sToAdd to the beginning of the internal string.
