@@ -4,9 +4,10 @@ The Strb function block implements the I_Strb interface, providing methods for e
 
 #Methods
 
-## Append(IN Str sToAdd): I_Strb
+## Append
+`Append(INPUT sToAdd : Str): I_Strb`
 
-Appends the input string sToAdd to the end of the internal string.
+Appends the input string `sToAdd` to the end of the internal string.
 
 ### Example
 
@@ -26,8 +27,8 @@ sResult := strb.Append(sLit)
 // sResult = 'Number 5'
 ```
 
-## FindFirstAfter(IN Str sToFind, IN INT nPosition := 1, OUT INT nStart, OUT INT nEnd): I_Strb
-
+## FindFirstAfter
+`FindFirstAfter(INPUT sToFind : Str, nPosition : INT := 1, OUTPUT nStart : INT, nEnd : INT): I_Strb`
 Finds the first occurrence of sToFind within the internal string after a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
 
 ### Example
