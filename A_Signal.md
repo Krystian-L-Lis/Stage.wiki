@@ -22,9 +22,9 @@ END_VAR
 **Example**
 ```pascal
 // Declarations
-signalList : I_MutSignalList;           // Instance of a mutable signal list
-signal   : I_Signal;                      // Signal instance
-A_Signal : A_Signal(signalList, signal); // Function block instance implementing Debug.I_Debug
+signalList : I_MutSignalList;
+signal   : I_Signal;
+A_Signal : A_Signal(signalList, signal);
 
 ## ToDebug
 Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
