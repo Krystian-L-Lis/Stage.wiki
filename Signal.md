@@ -84,11 +84,11 @@ END_VAR
 **Example**
 ```pascal
 // Declarations
-signalPairing : I_SignalPairing;  // Signal pairing interface instance
+signalPairing : I_Signal;  // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
 
 // Pair the receiver with the signal via the pairing interface
-signalPairing.Pair(receiver);
+signal.Pair(receiver);
 ```
 
 > **Note:** Pairing operates with a time complexity of O(1) unless checking for duplicate pairs.
