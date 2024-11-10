@@ -1,267 +1,168 @@
-# Definition
+# Description
 
 The Strb function block implements the I_Strb interface, providing methods for efficient string manipulation. It allows for various operations on strings, such as appending, prepending, injecting, slicing, splitting, and searching substrings within the internal string.
 
-#Methods
+# Methods
 
 ## Append
-`Append(INPUT sToAdd : Str): I_Strb`
-
 Appends the input string `sToAdd` to the end of the internal string.
 
-### Example
-
-```
-// Declarations
-strb : Strb;
-uInt : UINT := 5;
-sLit : Str := 'Number';
-sResult : Str;
-
-// Usage
-sResult := strb.Append(sLit)
-               .Append(' ')
-               .Append(TO_STRING(uInt))
-               .Read();
-
-// sResult = 'Number 5'
+### Definition
+```pascal
+Append : I_Strb
+VAR_INPUT
+    sToAdd : Str; // The string to be appended to the end of the internal string.
+END_VAR
 ```
 
 ## FindFirstAfter
-`FindFirstAfter(INPUT sToFind : Str, nPosition : INT := 1, OUTPUT nStart : INT, nEnd : INT): I_Strb`
-Finds the first occurrence of sToFind within the internal string after a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
+Finds the first occurrence of `sToFind` within the internal string after a given position `nPosition`. Outputs the starting (`nStart`) and ending (`nEnd`) positions of the found substring.
 
-### Example
-
+### Definition
+```pascal
+FindFirstAfter : I_Strb
+VAR_INPUT
+    sToFind : Str;     // The substring to locate in the internal string.
+    nPosition : INT := 1; // The position in the internal string to start searching from (1-based index).
+VAR_OUTPUT
+    nStart : INT;      // The starting position of the found substring (1-based index).
+    nEnd : INT;        // The ending position of the found substring (1-based index).
+END_VAR
 ```
-// Declarations
-strb : Strb;
-nStart : INT;
-nEnd : INT;
 
-// Set the internal string
-strb.Set('Hello World, Hello PLC');
+## FindLastBefore
+Finds the last occurrence of `sToFind` within the internal string before a given position `nPosition`. Outputs the starting (`nStart`) and ending (`nEnd`) positions of the found substring.
 
-// Find the first occurrence of 'Hello' after position 1
-strb.FindFirstAfter('Hello', 1, nStart, nEnd);
-
-// nStart = 1, nEnd = 5
-// The first 'Hello' starts at position 1 and ends at position 5
+### Definition
+```pascal
+FindLastBefore : I_Strb
+VAR_INPUT
+    sToFind : Str;     // The substring to locate in the internal string.
+    nPosition : INT := 256; // The position in the internal string to search up to, from the start (1-based index).
+VAR_OUTPUT
+    nStart : INT;      // The starting position of the found substring (1-based index).
+    nEnd : INT;        // The ending position of the found substring (1-based index).
+END_VAR
 ```
-## FindLastBefore(IN Str sToFind, IN INT nPosition := 256, OUT INT nStart, OUT INT nEnd): I_Strb
 
-Finds the last occurrence of sToFind within the internal string before a given position nPosition. Outputs the starting (nStart) and ending (nEnd) positions of the found substring.
+## HasAfter
+Checks if `sToFind` occurs at least once after a given position `nPosition` in the internal string.
 
-### Example
+### Definition
+```pascal
+HasAfter : BOOL
+VAR_INPUT
+    sToFind : Str;       // The substring to locate in the internal string.
+    nPosition : INT := 0; // The position in the internal string to start searching from (0-based index).
+END_VAR
 ```
-// Declarations
-strb : Strb;
-nStart : INT;
-nEnd : INT;
 
-// Set the internal string
-strb.Set('Hello World, Hello PLC');
+## HasBefore
+Checks if `sToFind` occurs at least once before a given position `nPosition` in the internal string.
 
-// Find the last occurrence of 'Hello' before position 20
-strb.FindLastBefore('Hello', 20, nStart, nEnd);
-
-// nStart = 14, nEnd = 18
-// The last 'Hello' before position 20 starts at position 14
+### Definition
+```pascal
+HasBefore : BOOL
+VAR_INPUT
+    sToFind : Str;       // The substring to locate in the internal string.
+    nPosition : INT := 256; // The position in the internal string to search up to, from the start (0-based index).
+END_VAR
 ```
-## HasAfter(IN Str sToFind, IN INT nPosition := 0): BOOL
 
-Checks if sToFind occurs at least once after a given position nPosition in the internal string.
+## Inject
+Inserts `sToInject` into the internal string at a given position `nPosition`.
 
-### Example
+### Definition
+```pascal
+Inject : I_Strb
+VAR_INPUT
+    nPosition : INT;      // The position in the internal string where `sToInject` will be inserted (1-based index).
+    sToInject : Str;      // The string to insert at the specified position.
+END_VAR
 ```
-// Declarations
-strb : Strb;
-bExists : BOOL;
 
-// Set the internal string
-strb.Set('PLC Programming');
+## IsEmpty
+Checks if the internal string is empty (`''`). Returns `TRUE` if it is empty.
 
-// Check if 'Pro' exists after position 1
-bExists := strb.HasAfter('Pro', 1); // bExists = TRUE
+### Definition
+```pascal
+IsEmpty : BOOL
 ```
-## HasBefore(IN Str sToFind, IN INT nPosition := 256): BOOL
 
-Checks if sToFind occurs at least once before a given position nPosition in the internal string.
-
-### Example
-```
-// Declarations
-strb : Strb;
-bExists : BOOL;
-
-// Set the internal string
-strb.Set('PLC Programming');
-
-// Check if 'PLC' exists before position 5
-bExists := strb.HasBefore('PLC', 5); // bExists = TRUE
-```
-## Inject(IN INT nPosition, IN Str sToInject): I_Strb
-
-Inserts sToInject into the internal string at a given position nPosition.
-
-### Example
-```
-// Declarations
-strb : Strb;
-sResult : Str;
-
-// Set the internal string
-strb.Set('Hello World');
-
-// Inject 'PLC ' at position 7
-strb.Inject(7, 'PLC ');
-
-// Read the result
-sResult := strb.Read(); // sResult = 'Hello PLC World'
-```
-## IsEmpty(): BOOL
-
-Checks if the internal string is empty (''). Returns TRUE if it is empty.
-
-### Example
-```
-// Declarations
-strb : Strb;
-bIsEmpty : BOOL;
-
-// Initially, strb is empty
-bIsEmpty := strb.IsEmpty(); // bIsEmpty = TRUE
-
-// Set the internal string
-strb.Set('Not empty');
-
-bIsEmpty := strb.IsEmpty(); // bIsEmpty = FALSE
-```
-## Length(): INT
-
+## Length
 Returns the length of the internal string.
 
-### Example
+### Definition
+```pascal
+Length : INT
 ```
-// Declarations
-strb : Strb;
-nLength : INT;
 
-// Set the internal string
-strb.Set('12345');
+## Prepend
+Prepends the input string `sToAdd` to the beginning of the internal string.
 
-nLength := strb.Length(); // nLength = 5
+### Definition
+```pascal
+Prepend : I_Strb
+VAR_INPUT
+    sToAdd : Str; // The string to add to the beginning of the internal string.
+END_VAR
 ```
-Prepend(IN Str sToAdd): I_Strb
 
-Prepends the input string sToAdd to the beginning of the internal string.
-
-Example
-
-// Declarations
-strb : Strb;
-sResult : Str;
-
-// Set the internal string
-strb.Set('World');
-
-// Prepend 'Hello '
-strb.Prepend('Hello ');
-
-// Read the result
-sResult := strb.Read(); // sResult = 'Hello World'
-
-Read(): Str
-
+## Read
 Returns the internal string as a literal value.
 
-Example
+### Definition
+```pascal
+Read : Str
+```
 
-// Declarations
-strb : Strb;
-sResult : Str;
+## Remove
+Removes `nLength` number of characters from the internal string starting at `nPosition`.
 
-// Set the internal string
-strb.Set('PLC Programming');
+### Definition
+```pascal
+Remove : I_Strb
+VAR_INPUT
+    nLength : INT;        // The number of characters to remove from the internal string.
+    nPosition : INT;      // The position in the internal string to start removing characters from (1-based index).
+END_VAR
+```
 
-// Read the internal string
-sResult := strb.Read(); // sResult = 'PLC Programming'
+## Set
+Sets the internal string to `sLiteral`.
 
-Remove(IN INT nLength, IN INT nPosition): I_Strb
+### Definition
+```pascal
+Set : I_Strb
+VAR_INPUT
+    sLiteral : Str;       // The string to set as the new value of the internal string.
+END_VAR
+```
 
-Removes nLength number of characters from the internal string starting at nPosition.
+## Slice
+Extracts a substring from the internal string starting at `nPosition` with length `nLength`, and outputs it into `sSlice`.
 
-Example
+### Definition
+```pascal
+Slice : I_Strb
+VAR_INPUT
+    nPosition : INT;      // The starting position in the internal string for slicing (1-based index).
+    nLength : INT;        // The length of the substring to extract from the internal string.
+VAR_OUTPUT
+    sSlice : Strb;        // The extracted substring.
+END_VAR
+```
 
-// Declarations
-strb : Strb;
-sResult : Str;
+## Split
+Splits the internal string at `nPosition` into two separate `Strb` instances: `sLeft` and `sRight`.
 
-// Set the internal string
-strb.Set('Hello PLC World');
-
-// Remove 4 characters starting at position 7
-strb.Remove(4, 7);
-
-// Read the result
-sResult := strb.Read(); // sResult = 'Hello World'
-
-Set(IN Str sLiteral): I_Strb
-
-Sets the internal string to sLiteral.
-
-Example
-
-// Declarations
-strb : Strb;
-sResult : Str;
-
-// Set the internal string
-strb.Set('New String');
-
-// Read the result
-sResult := strb.Read(); // sResult = 'New String'
-
-Slice(IN INT nPosition, IN INT nLength, OUT Strb sSlice): I_Strb
-
-Extracts a substring from the internal string starting at nPosition with length nLength, and outputs it into sSlice.
-
-Example
-
-// Declarations
-strb : Strb;
-sSlice : Strb;
-sResult : Str;
-
-// Set the internal string
-strb.Set('Hello PLC World');
-
-// Slice 3 characters starting at position 7 into sSlice
-strb.Slice(7, 3, sSlice);
-
-// sSlice now contains 'PLC'
-sResult := sSlice.Read(); // sResult = 'PLC'
-
-Split(IN INT nPosition, OUT Strb sLeft, OUT Strb sRight): I_Strb
-
-Splits the internal string at nPosition into two separate Strb instances: sLeft and sRight.
-
-Example
-
-// Declarations
-strb : Strb;
-sLeft : Strb;
-sRight : Strb;
-sLeftResult : Str;
-sRightResult : Str;
-
-// Set the internal string
-strb.Set('Hello World');
-
-// Split at position 6
-strb.Split(6, sLeft, sRight);
-
-// sLeft contains 'Hello'
-// sRight contains 'World'
-sLeftResult := sLeft.Read();   // sLeftResult = 'Hello'
-sRightResult := sRight.Read(); // sRightResult = 'World'
+### Definition
+```pascal
+Split : I_Strb
+VAR_INPUT
+    nPosition : INT;      // The position in the internal string to split at (1-based index).
+VAR_OUTPUT
+    sLeft : Strb;         // The left part of the string, up to `nPosition`.
+    sRight : Strb;        // The right part of the string, starting from `nPosition + 1`.
+END_VAR
+``` 
