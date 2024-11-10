@@ -11,7 +11,7 @@ Emits a signal across all paired receivers on the broadcast channel.
 ```pascal
 Emit : VOID
 VAR_INPUT
-    iTag : Tags.I_Tag := THIS^.Tag; // The tag to emit with the signal (default: internal Tag instance)
+    iTag : Tags.I_Tag := THIS^.Tag; // The tag to emit with the signal (default: 0 or internal Tag instance)
 END_VAR
 ```
 
