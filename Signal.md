@@ -71,27 +71,29 @@ signal.Option('OptionValue');
 ```
 
 ## Pair
-Pairs the signal with a receiver, allowing it to receive emitted signals.
+Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
 ```pascal
 Pair : Results.Result
 VAR_INPUT
-    iReceiver : I_Receiver; // Receiver to pair with the signal
+    iReceiver : I_Receiver; // The receiver to pair with the signal
 END_VAR
 ```
 
 **Example**
 ```pascal
 // Declarations
-signal : Signal;        // Signal instance
-receiver : Receiver;    // Receiver instance
+signalPairing : I_SignalPairing;  // Signal pairing interface instance
+receiver : I_Receiver;            // Receiver instance
 
-// Pair the signal with receiver
-signal.Pair(receiver);
+// Pair the receiver with the signal via the pairing interface
+signalPairing.Pair(receiver);
 ```
 
-> **Note:** Pairing receivers is an efficient O(1) operation unless checking for double pairs.
+> **Note:** Pairing operates with a time complexity of O(1) unless checking for duplicate pairs.
+
+> **Implementation Note:** Dynamic memory allocation is not used within this framework, so all operations are handled in a pre-allocated memory space.
 
 ## Unpair
 Removes the pairing between the signal and a receiver.
