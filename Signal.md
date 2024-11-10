@@ -1,35 +1,128 @@
-## Definition
-_Implements `I_Signal`_
+# Description
 
-This function block can emit signals to paired receivers using the `Emit` method or to a specific receiver using `EmitTo`. It allows changing its internal tag `Option` property through the `Option` method and manages receiver pairings with `Pair` and `Unpair`.
+The `Signal` function block implements the `I_Signal` interface, providing methods for emitting signals to paired receivers or specific receivers. It allows managing the internal tag `Option` property and controls receiver pairings through the `Pair` and `Unpair` methods.
 
-### `Emit(IN Tags.I_Tag iTag := THIS^.Tag)`
-Used for emitting a signal. It traverses the broadcast channel and calls internal methods of each paired receiver.
-By default, it emits an internal `Tag` instance, but this behavior may be overridden with any other `I_Tag` interface.
+## Methods
 
-### `EmitTo(IN I_Receiver iReceiver, IN Tags.I_Tag := THIS^.Tag): Results.Result`
-Used for emitting a signal only to a specific receiver. It does not traverse the broadcast channel and calls only the specified receiver.
-By default, it emits an internal `Tag` instance, but this behavior may be overridden with any other `I_Tag` interface.
+### Emit
+Emits a signal across all paired receivers on the broadcast channel.
 
-### `Option(IN Strings.Str sOption): REFERENCE TO Signal`
-Modifies the `Option` property of an internal `Tag` instance.
+**Definition**
+```pascal
+Emit : VOID
+VAR_INPUT
+    iTag : Tags.I_Tag := THIS^.Tag; // The tag to emit with the signal (default: internal Tag instance)
+END_VAR
+```
 
-### `Pair(IN I_Receiver iReceiver): Results.Result`
-Appends a Signal-Receiver pair to the broadcast channel. Pairs are stored in chunks, each chunk belonging to only one Signal. The chunk size is dynamic, and if it cannot be further extended, the system tries to find sufficient space for the whole chunk within the broadcast channel. If this fails, it returns an Error result. Any number of signals can be paired with any number of receivers.
+**Example**
+```pascal
+// Declarations
+signal : Signal;         // Signal instance
+receiver : Receiver;     // Receiver instance
 
-> Note: Pairing without re-allocation is O(1), excluding checking for double pairs.
+// Pair the receiver with the signal
+signal.Pair(receiver);
 
-> Note: This framework does not use dynamic memory allocation. Everything happens within a pre-allocated memory slot.
+// Emit the signal to all paired receivers
+signal.Emit();
+```
 
-> ToDo: Error codes.
+### EmitTo
+Emits a signal only to a specified receiver, bypassing the broadcast channel.
 
-### `Unpair(IN I_Receiver iReceiver): Results.Result`
-Unpairs the signal from the receiver in O(1) time.
+**Definition**
+```pascal
+EmitTo : Results.Result
+VAR_INPUT
+    iReceiver : I_Receiver;       // Receiver to emit the signal to
+    iTag : Tags.I_Tag := THIS^.Tag; // The tag to emit (default: internal Tag instance)
+END_VAR
+```
 
-> Warning: It changes the order of calls! Normally, receivers are called in the order of pairing, but this shifts this order.
+**Example**
+```pascal
+// Declarations
+signal : Signal;         // Signal instance
+specificReceiver : Receiver; // Specific receiver instance
 
-### `Tag: Tags.I_Tag`
-Returns an interface pointer to internal `Tag` instance.
+// Emit the signal only to specificReceiver
+signal.EmitTo(specificReceiver);
+```
 
-### `ToDebug(): Debug.I_Debug`
-Returns function block instance as `I_Debug` pointer.
+### Option
+Updates the `Option` property of the internal tag.
+
+**Definition**
+```pascal
+Option : REFERENCE TO Signal
+VAR_INPUT
+    sOption : Strings.Str; // Option string to update internal Tag's option property
+END_VAR
+```
+
+**Example**
+```pascal
+// Declarations
+signal : Signal;     // Signal instance
+
+// Set the Option property of the internal Tag
+signal.Option('OptionValue');
+```
+
+### Pair
+Pairs the signal with a receiver, allowing it to receive emitted signals.
+
+**Definition**
+```pascal
+Pair : Results.Result
+VAR_INPUT
+    iReceiver : I_Receiver; // Receiver to pair with the signal
+END_VAR
+```
+
+**Example**
+```pascal
+// Declarations
+signal : Signal;        // Signal instance
+receiver : Receiver;    // Receiver instance
+
+// Pair the signal with receiver
+signal.Pair(receiver);
+```
+
+> **Note:** Pairing receivers is an efficient O(1) operation unless checking for double pairs.
+
+### Unpair
+Removes the pairing between the signal and a receiver.
+
+**Definition**
+```pascal
+Unpair : Results.Result
+VAR_INPUT
+    iReceiver : I_Receiver; // Receiver to unpair from the signal
+END_VAR
+```
+
+**Example**
+```pascal
+// Declarations
+signal : Signal;        // Signal instance
+receiver : Receiver;    // Receiver to unpair
+
+// Unpair the signal from a receiver
+signal.Unpair(receiver);
+```
+
+> **Warning:** Unpairing changes the call order of paired receivers.
+
+### Tag
+Retrieves a pointer to the internal tag instance.
+
+### ToDebug
+Provides a debug interface pointer for the signal instance.
+
+**Definition**
+```pascal
+ToDebug : Debug.I_Debug
+```
