@@ -1,7 +1,7 @@
 # Definition
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 
-The `I_SignalPairing` interface extends `Debug.I_Debug` and `Tags.I_Tagged`, providing methods exclusively for safe signal pairing. This interface allows a receiver to be securely integrated into a separate domain for signal management.
+Providing methods exclusively for safe signal pairing. This interface allows a receiver to be securely integrated into a separate domain for signal management.
 
 # Methods
 
