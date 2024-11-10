@@ -29,27 +29,29 @@ bInitialized := receiver.FB_Init(TRUE, FALSE, caller);
 ```
 
 ## Pair
-Pairs the receiver with a signal, enabling it to receive broadcasts.
+Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
 ```pascal
 Pair : Results.Result
 VAR_INPUT
-    iSignal : I_Signal; // Signal to pair with the receiver
+    iReceiver : I_Receiver; // The receiver to pair with the signal
 END_VAR
 ```
 
 **Example**
 ```pascal
 // Declarations
-receiver : Receiver;    // Receiver instance
-signal : Signal;        // Signal instance
+signalPairing : I_SignalPairing;  // Signal pairing interface instance
+receiver : I_Receiver;            // Receiver instance
 
-// Pair the receiver with the signal
-receiver.Pair(signal);
+// Pair the receiver with the signal via the pairing interface
+signalPairing.Pair(receiver);
 ```
 
-> **Note:** Pairing receivers is an efficient O(1) operation unless checking for duplicate pairs.
+> **Note:** Pairing operates with a time complexity of O(1) unless checking for duplicate pairs.
+
+> **Implementation Note:** Dynamic memory allocation is not used within this framework, so all operations are handled in a pre-allocated memory space.
 
 ## Unpair
 Removes the pairing between the receiver and a signal in constant time.
