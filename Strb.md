@@ -7,7 +7,7 @@ The `Strb` function block implements the `I_Strb` interface, providing methods f
 ## Append
 Appends the input string `sToAdd` to the end of the internal string.
 
-### Definition
+#### Definition
 ```pascal
 Append : I_Strb
 VAR_INPUT
@@ -15,7 +15,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -33,7 +33,7 @@ sResult := strb.Append(sLit)
 ## FindFirstAfter
 Finds the first occurrence of `sToFind` within the internal string after a given position `nPosition`. Outputs the starting (`nStart`) and ending (`nEnd`) positions of the found substring.
 
-### Definition
+#### Definition
 ```pascal
 FindFirstAfter : I_Strb
 VAR_INPUT
@@ -46,7 +46,7 @@ VAR_OUTPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;         // Main Strb instance
@@ -66,7 +66,7 @@ strb.FindFirstAfter('Hello', 1, nStart => nStart, nEnd => nEnd);
 ## FindLastBefore
 Finds the last occurrence of `sToFind` within the internal string before a given position `nPosition`. Outputs the starting (`nStart`) and ending (`nEnd`) positions of the found substring.
 
-### Definition
+#### Definition
 ```pascal
 FindLastBefore : I_Strb
 VAR_INPUT
@@ -79,7 +79,7 @@ VAR_OUTPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;         // Main Strb instance
@@ -99,7 +99,7 @@ strb.FindLastBefore('Hello', 20, nStart => nStart, nEnd => nEnd);
 ## HasAfter
 Checks if `sToFind` occurs at least once after a given position `nPosition` in the internal string.
 
-### Definition
+#### Definition
 ```pascal
 HasAfter : BOOL
 VAR_INPUT
@@ -108,7 +108,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -124,7 +124,7 @@ bExists := strb.HasAfter('Pro', 1); // bExists = TRUE
 ## HasBefore
 Checks if `sToFind` occurs at least once before a given position `nPosition` in the internal string.
 
-### Definition
+#### Definition
 ```pascal
 HasBefore : BOOL
 VAR_INPUT
@@ -133,7 +133,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;         // Main Strb instance
@@ -149,7 +149,7 @@ bExists := strb.HasBefore('PLC', 5); // bExists = TRUE
 ## Inject
 Inserts `sToInject` into the internal string at a given position `nPosition`.
 
-### Definition
+#### Definition
 ```pascal
 Inject : I_Strb
 VAR_INPUT
@@ -158,7 +158,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -177,12 +177,12 @@ sResult := strb.Read(); // sResult = 'Hello PLC World'
 ## IsEmpty
 Checks if the internal string is empty (`''`). Returns `TRUE` if it is empty.
 
-### Definition
+#### Definition
 ```pascal
 IsEmpty : BOOL
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -201,12 +201,12 @@ bIsEmpty := strb.IsEmpty(); // bIsEmpty = FALSE
 ## Length
 Returns the length of the internal string.
 
-### Definition
+#### Definition
 ```pascal
 Length : INT
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;           // Main Strb instance
@@ -222,7 +222,7 @@ nLength := strb.Length(); // nLength = 5
 ## Prepend
 Prepends the input string `sToAdd` to the beginning of the internal string.
 
-### Definition
+#### Definition
 ```pascal
 Prepend : I_Strb
 VAR_INPUT
@@ -230,7 +230,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;         // Main Strb instance
@@ -249,12 +249,12 @@ sResult := strb.Read(); // sResult = 'Hello World'
 ## Read
 Returns the internal string as a literal value.
 
-### Definition
+#### Definition
 ```pascal
 Read : Str
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;         // Main Strb instance
@@ -270,7 +270,7 @@ sResult := strb.Read(); // sResult = 'PLC Programming'
 ## Remove
 Removes `nLength` number of characters from the internal string starting at `nPosition`.
 
-### Definition
+#### Definition
 ```pascal
 Remove : I_Strb
 VAR_INPUT
@@ -279,7 +279,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -298,7 +298,7 @@ sResult := strb.Read(); // sResult = 'Hello World'
 ## Set
 Sets the internal string to `sLiteral`.
 
-### Definition
+#### Definition
 ```pascal
 Set : I_Strb
 VAR_INPUT
@@ -306,7 +306,7 @@ VAR_INPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;          // Main Strb instance
@@ -322,7 +322,7 @@ sResult := strb.Read(); // sResult = 'New String'
 ## Slice
 Extracts a substring from the internal string starting at `nPosition` with length `nLength`, and outputs it into `sSlice`.
 
-### Definition
+#### Definition
 ```pascal
 Slice : I_Strb
 VAR_INPUT
@@ -334,7 +334,7 @@ VAR_OUTPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;        // Main Strb instance
@@ -354,7 +354,7 @@ sResult := sSlice.Read(); // sResult = 'PLC'
 ## Split
 Splits the internal string at `nPosition` into two separate `Strb` instances: `sLeft` and `sRight`.
 
-### Definition
+#### Definition
 ```pascal
 Split : I_Strb
 VAR_INPUT
@@ -366,7 +366,7 @@ VAR_OUTPUT
 END_VAR
 ```
 
-### Example
+#### Example
 ```pascal
 // Declarations
 strb : Strb;           // Main Strb instance
