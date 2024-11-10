@@ -42,7 +42,7 @@ END_VAR
 **Example**
 ```pascal
 // Declarations
-signalPairing : I_SignalPairing;  // Signal pairing interface instance
+signalPairing : I_Signal;         // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
 
 // Pair the receiver with the signal via the pairing interface
