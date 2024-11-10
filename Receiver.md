@@ -54,24 +54,24 @@ signalPairing.Pair(receiver);
 > **Implementation Note:** Dynamic memory allocation is not used within this framework, so all operations are handled in a pre-allocated memory space.
 
 ## Unpair
-Removes the pairing between the receiver and a signal in constant time.
+Removes a pairing between a signal and a receiver in constant time, detaching the receiver from the broadcast channel.
 
 **Definition**
 ```pascal
 Unpair : Results.Result
 VAR_INPUT
-    iSignal : I_Signal; // Signal to unpair from the receiver
+    iReceiver : I_Receiver; // The receiver to unpair from the signal
 END_VAR
 ```
 
 **Example**
 ```pascal
 // Declarations
-receiver : Receiver;    // Receiver instance
-signal : Signal;        // Signal instance
+signalPairing : I_SignalPairing;  // Signal pairing interface instance
+receiver : I_Receiver;            // Receiver instance
 
 // Unpair the receiver from the signal
-receiver.Unpair(signal);
+signalPairing.Unpair(receiver);
 ```
 
 ## ToDebug
