@@ -17,17 +17,6 @@ VAR_INPUT
 END_VAR
 ```
 
-**Example**
-```pascal
-// Declarations
-receiver : Receiver;     // Receiver instance
-caller : I_Call;         // Caller instance implementing I_Call interface
-bInitialized : BOOL;     // Boolean to store initialization result
-
-// Initialize the receiver with caller instance
-bInitialized := receiver.FB_Init(TRUE, FALSE, caller);
-```
-
 ## Pair
 Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
