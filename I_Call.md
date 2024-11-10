@@ -1,11 +1,11 @@
-## Definition
+# Definition
 _Extends `Debug.I_Debug`_
 
 Specifies a `Call` method, which describes the object’s behaviour upon invocation. This interface may be implemented as a callback mechanism.
 
-## Methods
+# Methods
 
-### Call
+## Call
 Defines the behavior of the object when it is called. This method accepts a `Tags.I_Tag` input, which may represent any tagging associated with the call.
 
 **Definition**
@@ -16,9 +16,9 @@ VAR_INPUT
 END_VAR
 ```
 
-## Example Usage
+# Example Usage
 
-### Implementing `I_Call` as a Callback
+## Implementing `I_Call` as a Callback
 
 In this example, the `FB_Callback` function block implements the `I_Call` interface. It updates its `bState` variable based on `bArg` when `Call` is invoked. A separate function `F_CallIfTrue` demonstrates conditional invocation of the callback.
 
