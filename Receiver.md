@@ -67,11 +67,11 @@ END_VAR
 **Example**
 ```pascal
 // Declarations
-signalPairing : I_SignalPairing;  // Signal pairing interface instance
+signal : I_Signal;  // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
 
 // Unpair the receiver from the signal
-signalPairing.Unpair(receiver);
+signal.Unpair(receiver);
 ```
 
 ## ToDebug
