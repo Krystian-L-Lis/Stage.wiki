@@ -1,26 +1,81 @@
-## Definition
-_Implements `I_Receiver`_
+# Description
 
-Allows a receiver to pair with signals to receive broadcasts and execute actions upon reception via the `I_Call` interface.
+The `Receiver` function block implements the `I_Receiver` interface, enabling receivers to pair with signals for broadcast reception. The receiver executes actions upon receiving signals via the `I_Call` interface.
 
-### `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_Call iReceiver): BOOL`
-Upon initialization it takes and saves the `I_Call` interface. Whenever the receiver receives signal it will call its `Call` method.
+# Methods
 
-### `Pair(IN I_Signal iSignal): Results.Result`
-Appends a Signal-Receiver pair to the broadcast channel. Pairs are stored in chunks, each chunk belonging to only one Signal. The chunk size is dynamic, and if it cannot be further extended, the system tries to find sufficient space for the whole chunk within the broadcast channel. If this fails, it returns an Error result. Any number of signals can be paired with any number of receivers.
+## FB_Init
+Initializes the receiver, accepting an `I_Call` interface to be saved for future use. When the receiver receives a signal, it triggers the `Call` method of the provided `I_Call` interface.
 
-> Note: Pairing without re-allocation is O(1), excluding checking for double pairs.
+**Definition**
+```pascal
+FB_Init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;    // Indicates if retains should be initialized
+    bInCopyCode : BOOL;     // Indicates if copy code is in use
+    iReceiver : I_Call;     // The I_Call interface to be saved
+END_VAR
+```
 
-> Note: This framework does not use dynamic memory allocation. Everything happens within a pre-allocated memory slot.
+**Example**
+```pascal
+// Declarations
+receiver : Receiver;     // Receiver instance
+caller : I_Call;         // Caller instance implementing I_Call interface
+bInitialized : BOOL;     // Boolean to store initialization result
 
-> ToDo: Error codes.
+// Initialize the receiver with caller instance
+bInitialized := receiver.FB_Init(TRUE, FALSE, caller);
+```
 
-### `Unpair(IN I_Signal iSignal): Results.Result`
-Unpairs the signal from the receiver in O(1) time.
+## Pair
+Pairs the receiver with a signal, enabling it to receive broadcasts.
 
-### Tag: Tags.I_Tag
-Returns an interface pointer to internal `Tag` instance.
+**Definition**
+```pascal
+Pair : Results.Result
+VAR_INPUT
+    iSignal : I_Signal; // Signal to pair with the receiver
+END_VAR
+```
 
-### ToDebug(): Debug.I_Debug
-Returns function block instance as `I_Debug` pointer.
+**Example**
+```pascal
+// Declarations
+receiver : Receiver;    // Receiver instance
+signal : Signal;        // Signal instance
 
+// Pair the receiver with the signal
+receiver.Pair(signal);
+```
+
+> **Note:** Pairing receivers is an efficient O(1) operation unless checking for duplicate pairs.
+
+## Unpair
+Removes the pairing between the receiver and a signal in constant time.
+
+**Definition**
+```pascal
+Unpair : Results.Result
+VAR_INPUT
+    iSignal : I_Signal; // Signal to unpair from the receiver
+END_VAR
+```
+
+**Example**
+```pascal
+// Declarations
+receiver : Receiver;    // Receiver instance
+signal : Signal;        // Signal instance
+
+// Unpair the receiver from the signal
+receiver.Unpair(signal);
+```
+
+## ToDebug
+Provides a debug interface pointer for the receiver instance.
+
+**Definition**
+```pascal
+ToDebug : Debug.I_Debug
+```
