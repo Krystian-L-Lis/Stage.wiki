@@ -12,18 +12,18 @@ Pairs a signal with a receiver, enabling it to participate in the broadcast chan
 ```pascal
 Pair : Results.Result
 VAR_INPUT
-    iReceiver : I_Receiver; // The receiver to pair with the signal
+    iSignal : I_Signal; // The receiver to pair with the signal
 END_VAR
 ```
 
 **Example**
 ```pascal
 // Declarations
-signalPairing : I_SignalPairing;  // Signal pairing interface instance
+signal : I_Signal;                // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
 
 // Pair the receiver with the signal via the pairing interface
-signalPairing.Pair(receiver);
+receiver.Pair(signal);
 ```
 
 > **Note:** Pairing operates with a time complexity of O(1) unless checking for duplicate pairs.
@@ -37,16 +37,16 @@ Removes a pairing between a signal and a receiver in constant time, detaching th
 ```pascal
 Unpair : Results.Result
 VAR_INPUT
-    iReceiver : I_Receiver; // The receiver to unpair from the signal
+    iSignal : I_Signal; // The receiver to unpair from the signal
 END_VAR
 ```
 
 **Example**
 ```pascal
 // Declarations
-signalPairing : I_SignalPairing;  // Signal pairing interface instance
+signal : I_Signal;  // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
 
 // Unpair the receiver from the signal
-signalPairing.Unpair(receiver);
+receiver.Unpair(signal);
 ```
