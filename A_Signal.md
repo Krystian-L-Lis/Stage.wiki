@@ -1,7 +1,7 @@
 # Definition
 _Implements `Debug.I_Debug`_
 
-Providing initialization and debugging capabilities. The `FB_Init` method allows for the configuration of a signal list during initialization, enabling easy setup within the declaration field.
+The function block allows for appending a signal into the signal list within the declaration block.
 
 # Methods
 
@@ -22,14 +22,9 @@ END_VAR
 **Example**
 ```pascal
 // Declarations
-signalList : I_MutSignalList;   // Instance of a mutable signal list
-signal : I_Signal;              // Signal instance
-debugFB : FB_Debug;             // Function block instance implementing Debug.I_Debug
-bInitialized : BOOL;            // Boolean to store initialization result
-
-// Initialize the function block with a signal and signal list
-bInitialized := debugFB.FB_Init(TRUE, FALSE, signalList, signal);
-```
+signalList : I_MutSignalList;           // Instance of a mutable signal list
+signal : I_Signal;                      // Signal instance
+debugFB : A_Signal(signalList, signal); // Function block instance implementing Debug.I_Debug
 
 ## ToDebug
 Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
