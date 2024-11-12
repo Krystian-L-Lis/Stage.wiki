@@ -3,7 +3,7 @@ _Extends `Debug.I_Debug`_
 
 Specifies a `Call` method, which describes the object’s behaviour upon invocation. This interface may be implemented as a callback mechanism.
 
-# Methods
+# Members
 
 ## Call
 Defines the behavior of the object when it is called. This method accepts a `Tags.I_Tag` input, which may represent any tagging associated with the call.
