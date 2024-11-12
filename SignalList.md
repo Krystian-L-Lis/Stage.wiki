@@ -123,8 +123,13 @@ END_VAR
 
 **Example**
 ```
-// Get the extender associated with the signal list
-extender := signalList.GetExtender();
+signalList1 : SignalList<4>;
+signalList2 : SignalList<8>;
+
+signalList1.Release();
+
+// Extend the signalList2 by signalList1
+signalList2.Extend(signalList1.GetExtender());
 ```
 
 ## IsReleased
@@ -142,8 +147,14 @@ END_VAR
 
 **Example**
 ```
-// Check if the signal list is released
-isReleased := signalList.IsReleased();
+signalList : SignalList<4>;
+bResult : BOOL;
+
+bResult := signalList.IsReleased(); // bResult is FALSE
+
+signalList.Release();
+
+signalList.IsReleased(); // bResult is TRUE
 ```
 
 ## Length
@@ -161,8 +172,18 @@ END_VAR
 
 **Example**
 ```
-// Get the number of signals in the list
-currentLength := signalList.Length();
+signalList : SignalList<4>;
+signal1 : Signal;
+signal2 : Signal;
+signal3 : Signal;
+
+currentLength := signalList.Length(); // currentLength is 0
+
+signalList.Push(signal1);
+signalList.Push(signal2);
+signalList.Push(signal3);
+
+currentLength := signalList.Length(); // currentLength is 3
 ```
 
 ## Push
@@ -184,8 +205,14 @@ END_VAR
 
 **Example**
 ```
-// Add a signal to the list
-result := signalList.Push(newSignal, nPos => addedPosition);
+signalList : SignalList<4>;
+signal : Signal;
+
+currentLength := signalList.Length(); // currentLength is 0
+
+signalList.Push(signal1);
+
+currentLength := signalList.Length(); // currentLength is 1
 ```
 
 ## Release
@@ -204,8 +231,11 @@ END_VAR
 
 **Example**
 ```
-// Release the signal list, freeing it from tag management
-releaseExtender := signalList.Release();
+signalList1 : SignalList<4>;
+signalList2 : SignalList<8>;
+
+// Extend the signalList2 by signalList1
+signalList2.Extend(signalList1.Release());
 ```
 
 ## ToDebug
@@ -217,12 +247,4 @@ Provides a debug interface pointer for the signal list instance.
 **Definition**
 ```
 ToDebug : Debug.I_Debug
-VAR_INPUT
-END_VAR
-```
-
-**Example**
-```
-// Access the debug interface for signal list diagnostics
-debugInterface := signalList.ToDebug();
 ```
