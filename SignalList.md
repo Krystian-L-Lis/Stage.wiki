@@ -164,8 +164,6 @@ Returns the current length of the signal list.
 **Definition**
 ```
 Length : UDINT
-VAR_INPUT
-END_VAR
 ```
 
 **Example**
