@@ -20,7 +20,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 receiverList : I_MutReceiverList;
 receiver   : I_Receiver;
@@ -34,6 +34,6 @@ _Implements `Debug.I_Debug.ToDebug`_
 Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
 
 **Definition**
-```pascal
+```
 ToDebug : Debug.I_Debug
 ```
