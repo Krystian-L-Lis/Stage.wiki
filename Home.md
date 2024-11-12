@@ -5,7 +5,7 @@ Defines the size of maximum number of Signal-Receiver pairings.
 
 Default value: 100.
 
-### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Signal)
+### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Pair(IN I_Receiver iReceiver): Results.Result`
 + `Unpair(IN I_Receiver iReceiver): Results.Result`
@@ -32,7 +32,7 @@ _Extends `Debug.I_Debug`_
 ### INTERNAL `I_ReceiverNode`
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
 
-### [`I_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Receiver)
+### [`I_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver)
 _Extends `I_ReceiverNode`_
 + `Pair(IN I_Signal iSignal): Results.Result`
 + `Unpair(IN I_Signal iSignal): Results.Result`
@@ -50,7 +50,7 @@ _Implements `Debug.I_Debug`_
 + `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_MutReceiverList iReceiverList, I_Receiver iReceiver): BOOL`
 + `ToDebug(): Debug.I_Debug`
 
-### `I_SignalList`
+### [`I_SignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Extends `Debug.I_Debug`_
 + `Cap(): UDINT`
 + `GetByPos(IN UDINT nPos, OUT I_Signal iSignal): Results.Result`
@@ -60,12 +60,12 @@ _Extends `Debug.I_Debug`_
 + `Length(): UDINT`
 + `Release(): SignalListExtender`
 
-### `I_MutSignalList`
+### [`I_MutSignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Extends `Debug.I_Debug`, `I_SignalList`_
 + `Extend(IN SignalListExtender fbSignalListExtend): Results.Result`
 + `Push(IN I_Signal iSignal, OUT UDINT nPos): Results.Result`
 
-### `SignalList`
+### [`SignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Implements `I_SignalList`, `I_MutSignalList`_
 + `Cap(): UDINT`
 + `Extend(IN SignalListExtender fbSignalListExtend): Results.Result`
