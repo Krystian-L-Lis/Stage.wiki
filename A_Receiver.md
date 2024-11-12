@@ -3,7 +3,7 @@ _Implements `Debug.I_Debug`_
 
 The function block allows for appending a receiver into the receiver list within the declaration block.
 
-# Methods
+# Members
 
 ## FB_Init
 Initializes the function block by adding a receiver to a receiver list, allowing for initial configurations to be set directly within the declaration field. This method is useful for setting up receivers with a list at the start of the program.
