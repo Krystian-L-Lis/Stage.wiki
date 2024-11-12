@@ -1,6 +1,6 @@
 # Description
 
-_Implements `I_Receiver`_
+_Implements `I_Receiver`, which extends `I_Debug`_
 
 The `Receiver` function block implements the `I_Receiver` interface, enabling receivers to pair with signals for broadcast reception. The receiver executes actions upon receiving signals via the `I_Call` interface.
 
