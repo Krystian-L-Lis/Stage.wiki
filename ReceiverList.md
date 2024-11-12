@@ -72,7 +72,7 @@ receiverList : ReceiverList<5>;
 iReceiver : I_Receiver;
 
 WHILE IsOk(receiverList.GetByPos(i.Next(), iReceiver => iReceiver)) DO
-    iReceiver.Connect();
+    iReceiver.Pair(iSignal);
 END_WHILE
 ```
 
@@ -98,10 +98,11 @@ END_VAR
 ```
 receiverList : ReceiverList<5>;
 iReceiver : I_Receiver;
+iSignal : I_Signal;
 iTag : I_Tag;
 
 IF IsOk(receiverList.GetByTag(iTag, iReceiver => iReceiver)) THEN
-    iReceiver.Connect();
+    iReceiver.Pair(iSignal);
 END_IF
 ```
 
