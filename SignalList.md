@@ -6,7 +6,7 @@ _Implements `I_SignalList`, `I_MutSignalList`_
 
 The `SignalList` function block manages a collection of signals, allowing for extension, retrieval, and management of tagged and untagged signals. It provides methods for pushing, extending, and accessing signals by position or tag and supports capacity control and release management.
 
-# Methods
+# Members
 
 ## Cap
 
