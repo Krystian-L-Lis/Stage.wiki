@@ -9,7 +9,7 @@ The function block allows for appending a signal into the signal list within the
 Initializes the function block by adding a signal to a signal list, allowing for initial configurations to be set directly within the declaration field. This method is useful for setting up signals with a list at the start of the program.
 
 **Definition**
-```pascal
+```
 FB_Init : BOOL
 VAR_INPUT
     bInitRetains : BOOL;
@@ -25,6 +25,7 @@ END_VAR
 signalList : I_MutSignalList;
 signal   : I_Signal;
 A_Signal : A_Signal(signalList, signal);
+```
 
 ## ToDebug
 Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
