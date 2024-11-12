@@ -70,6 +70,7 @@ END_VAR
 i : GenIter(0); // From Utils
 receiverList : ReceiverList<5>;
 iReceiver : I_Receiver;
+iSignal : I_Signal;
 
 WHILE IsOk(receiverList.GetByPos(i.Next(), iReceiver => iReceiver)) DO
     iReceiver.Pair(iSignal);
