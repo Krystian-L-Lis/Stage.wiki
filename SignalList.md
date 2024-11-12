@@ -1,5 +1,3 @@
-Here’s the reformatted extraction according to your example:
-
 # Description
 
 _Implements `I_SignalList`, `I_MutSignalList`_
