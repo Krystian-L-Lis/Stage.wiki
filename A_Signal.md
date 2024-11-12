@@ -3,7 +3,7 @@ _Implements `Debug.I_Debug`_
 
 The function block allows for appending a signal into the signal list within the declaration block.
 
-# Methods
+# Members
 
 ## FB_Init
 Initializes the function block by adding a signal to a signal list, allowing for initial configurations to be set directly within the declaration field. This method is useful for setting up signals with a list at the start of the program.
