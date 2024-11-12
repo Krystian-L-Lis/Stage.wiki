@@ -165,8 +165,6 @@ Returns the current length of the receiver list.
 **Definition**
 ```
 Length : UDINT
-VAR_INPUT
-END_VAR
 ```
 
 **Example**
