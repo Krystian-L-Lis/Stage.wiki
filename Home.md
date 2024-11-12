@@ -7,101 +7,101 @@ Default value: 100.
 
 ### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
-+ [`Pair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#Pair)
-+ `Unpair(IN I_Receiver iReceiver): Results.Result`
++ [`Pair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
++ [`Unpair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#unpair)
 
 ### [`Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
 _Implements `I_Signal`_
-+ `Emit(IN Tags.I_Tag iTag := THIS^.Tag)`
-+ `EmitTo(IN I_Receiver iReceiver, IN Tags.I_Tag := THIS^.Tag): Results.Result`
-+ `Option(IN Strings.Str sOption): REFERENCE TO Signal`
-+ `Pair(IN I_Receiver iReceiver): Results.Result`
-+ `Unpair(IN I_Receiver iReceiver): Results.Result`
-+ `Tag: Tags.I_Tag`
-+ `ToDebug(): Debug.I_Debug`
++ [`Emit(IN Tags.I_Tag iTag := THIS^.Tag)`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emit)
++ [`EmitTo(IN I_Receiver iReceiver, IN Tags.I_Tag := THIS^.Tag): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emitto)
++ [`Option(IN Strings.Str sOption): REFERENCE TO Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#option)
++ [`Pair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
++ [`Unpair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#unpair)
++ [`Tag: Tags.I_Tag`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#tag)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#todebug)
 
 ### [`A_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Signal)
 _Implements `Debug.I_Debug`_
-+ `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_MutSignalList iSignalList, IN I_Signal iSignal): BOOL`
-+ `ToDebug(): Debug.I_Debug`
++ [`FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_MutSignalList iSignalList, IN I_Signal iSignal): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Signal#fb_init)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Signal#todebug)
 
 ### [`I_Call`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Call)
 _Extends `Debug.I_Debug`_
-+ `Call(IN Tags.I_Tag iTag)`
++ [`Call(IN Tags.I_Tag iTag)`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Call#call)
 
 ### [`I_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver)
 _Extends `I_ReceiverNode`, `Debug.I_Debug`, `Tags.I_Tagged`_
-+ `Pair(IN I_Signal iSignal): Results.Result`
-+ `Unpair(IN I_Signal iSignal): Results.Result`
++ [`Pair(IN I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#pair)
++ [`Unpair(IN I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#unpair)
 
 ### [`Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver)
 _Implements `I_ReceiverNode`, `I_Receiver`_
-+ `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_Call iReceiver): BOOL`
-+ `Pair(IN I_Signal iSignal): Results.Result`
-+ `Tag: Tags.I_Tag`
-+ `ToDebug(): Debug.I_Debug`
-+ `Unpair(IN I_Signal iSignal): Results.Result`
++ [`FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_Call iReceiver): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#fb_init)
++ [`Pair(IN I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#pair)
++ [`Tag: Tags.I_Tag`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#tag)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#todebug)
++ [`Unpair(IN I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver#unpair)
 
 ### [`A_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Receiver)
 _Implements `Debug.I_Debug`_
-+ `FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_MutReceiverList iReceiverList, I_Receiver iReceiver): BOOL`
-+ `ToDebug(): Debug.I_Debug`
++ [`FB_Init(IN BOOL bInitRetains, BOOL bInCopyCode, I_MutReceiverList iReceiverList, I_Receiver iReceiver): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Receiver#fb_init)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/A_Receiver#todebug)
 
 ### [`I_SignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Extends `Debug.I_Debug`_
-+ `Cap(): UDINT`
-+ `GetByPos(IN UDINT nPos, OUT I_Signal iSignal): Results.Result`
-+ `GetByTag(IN Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`
-+ `GetExtender(): SignalListExtender`
-+ `IsReleased(): BOOL`
-+ `Length(): UDINT`
-+ `Release(): SignalListExtender`
++ [`Cap(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#cap)
++ [`GetByPos(IN UDINT nPos, OUT I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbypos)
++ [`GetByTag(IN Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbytag)
++ [`GetExtender(): SignalListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getextender)
++ [`IsReleased(): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#isreleased)
++ [`Length(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#length)
++ [`Release(): SignalListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#release)
 
 ### [`I_MutSignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Extends `Debug.I_Debug`, `I_SignalList`_
-+ `Extend(IN SignalListExtender fbSignalListExtend): Results.Result`
-+ `Push(IN I_Signal iSignal, OUT UDINT nPos): Results.Result`
++ [`Extend(IN SignalListExtender fbSignalListExtend): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#extend)
++ [`Push(IN I_Signal iSignal, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#push)
 
 ### [`SignalList`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList)
 _Implements `I_SignalList`, `I_MutSignalList`_
-+ `Cap(): UDINT`
-+ `Extend(IN SignalListExtender fbSignalListExtend): Results.Result`
-+ `GetByPos(IN UDINT nPos, OUT I_Signal iSignal): Results.Result`
-+ `GetByTag(IN Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`
-+ `GetExtender(): SignalListExtender`
-+ `IsReleased(): BOOL`
-+ `Length(): UDINT`
-+ `Push(IN I_Signal iSignal, OUT UDINT nPos): Results.Result`
-+ `Release(): SignalListExtender`
-+ `ToDebug(): Debug.I_Debug`
++ [`Cap(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#cap)
++ [`Extend(IN SignalListExtender fbSignalListExtend): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#extend)
++ [`GetByPos(IN UDINT nPos, OUT I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbypos)
++ [`GetByTag(IN Tags.I_Tag iTag, OUT I_Signal iSignal, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbytag)
++ [`GetExtender(): SignalListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getextender)
++ [`IsReleased(): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#isreleased)
++ [`Length(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#length)
++ [`Push(IN I_Signal iSignal, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#push)
++ [`Release(): SignalListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#release)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#todebug)
 
 ### [`I_ReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Extends `Debug.I_Debug`_
-+ `Cap(): UDINT`
-+ `GetByPos(IN UDINT nPos, OUT I_Receiver iRec): Results.Result`
-+ `GetByTag(IN Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`
-+ `GetExtender(): ReceiverListExtender`
-+ `IsReleased(): BOOL`
-+ `Length(): UDINT`
-+ `Release(): ReceiverListExtender`
++ [`Cap(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#cap)
++ [`GetByPos(IN UDINT nPos, OUT I_Receiver iRec): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbypos)
++ [`GetByTag(IN Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbytag)
++ [`GetExtender(): ReceiverListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getextender)
++ [`IsReleased(): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#isreleased)
++ [`Length(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#length)
++ [`Release(): ReceiverListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
 
 ### [`I_MutReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Extends `Debug.I_Debug`, `I_ReceiverList`_
-+ `Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`
-+ `Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`
++ [`Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#extend)
++ [`Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#push)
 
 ### [`ReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Implements `I_ReceiverList`, `I_MutReceiverList`_
-+ `Cap(): UDINT`
-+ `Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`
-+ `GetByPos(IN UDINT nPos, OUT I_Receiver iRec): Results.Result`
-+ `GetByTag(IN Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`
-+ `GetExtender(): ReceiverListExtender`
-+ `IsReleased(): BOOL`
-+ `Length(): UDINT`
-+ `Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`
-+ `Release(): ReceiverListExtender`
-+ `ToDebug(): Debug.I_Debug`
++ [`Cap(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#cap)
++ [`Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#extend)
++ [`GetByPos(IN UDINT nPos, OUT I_Receiver iRec): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbypos)
++ [`GetByTag(IN Tags.I_Tag iTag, OUT I_Receiver iRec, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbytag)
++ [`GetExtender(): ReceiverListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getextender)
++ [`IsReleased(): BOOL`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#isreleased)
++ [`Length(): UDINT`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#length)
++ [`Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#push)
++ [`Release(): ReceiverListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
++ [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#todebug)
 
 ### `FindSignal`
 + `FindSignal(IN I_SignalList iSignalList, IN Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`
