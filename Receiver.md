@@ -1,6 +1,6 @@
 # Description
 
-_Implements `I_Receiver`, which extends `I_Debug`, `I_Tagged`_
+_Implements `I_Receiver`, which extends `Debug.I_Debug`, `Tags.I_Tagged`_
 
 The `Receiver` function block implements the `I_Receiver` interface, enabling receivers to pair with signals for broadcast reception. The receiver executes actions upon receiving signals via the `I_Call` interface.
 
@@ -71,7 +71,7 @@ receiver.Unpair(signal);
 
 ## ToDebug
 
-_Implements `I_Debug.ToDebug`_
+_Implements `Debug.I_Debug.ToDebug`_
 
 Provides a debug interface pointer for the receiver instance.
 
@@ -81,7 +81,7 @@ ToDebug : Debug.I_Debug
 ```
 
 ## Tag
-_Implements `I_Tagged.Tag`_
+_Implements `Tags.I_Tagged.Tag`_
 
 Allows access to `I_Tag` interface of the internal instance of `Tag`.
 
