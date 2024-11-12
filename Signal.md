@@ -36,7 +36,7 @@ signal.Emit();
 Emits a signal only to a specified receiver, bypassing the broadcast channel.
 
 **Definition**
-```pascal
+```
 EmitTo : Results.Result
 VAR_INPUT
     iReceiver : I_Receiver;       // Receiver to emit the signal to
@@ -45,7 +45,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signal : Signal;         // Signal instance
 specificReceiver : Receiver; // Specific receiver instance
@@ -59,7 +59,7 @@ signal.EmitTo(specificReceiver);
 Updates the `Option` property of the internal tag.
 
 **Definition**
-```pascal
+```
 Option : REFERENCE TO Signal
 VAR_INPUT
     sOption : Strings.Str; // Option string to update internal Tag's option property
@@ -67,7 +67,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signal : Signal;     // Signal instance
 
@@ -82,7 +82,7 @@ _Implements `I_Signal.Pair`_
 Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
-```pascal
+```
 Pair : Results.Result
 VAR_INPUT
     iReceiver : I_Receiver; // The receiver to pair with the signal
@@ -90,7 +90,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalPairing : I_Signal;  // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
@@ -110,7 +110,7 @@ _Implements `I_Signal.Unpair`_
 Removes the pairing between the signal and a receiver.
 
 **Definition**
-```pascal
+```
 Unpair : Results.Result
 VAR_INPUT
     iReceiver : I_Receiver; // Receiver to unpair from the signal
@@ -118,7 +118,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signal : Signal;        // Signal instance
 receiver : Receiver;    // Receiver to unpair
