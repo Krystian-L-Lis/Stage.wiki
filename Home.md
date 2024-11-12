@@ -75,7 +75,7 @@ _Implements `I_SignalList`, `I_MutSignalList`_
 + `Release(): SignalListExtender`
 + `ToDebug(): Debug.I_Debug`
 
-### `I_ReceiverList`
+### [`I_ReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Extends `Debug.I_Debug`_
 + `Cap(): UDINT`
 + `GetByPos(IN UDINT nPos, OUT I_Receiver iRec): Results.Result`
@@ -85,12 +85,12 @@ _Extends `Debug.I_Debug`_
 + `Length(): UDINT`
 + `Release(): ReceiverListExtender`
 
-### `I_MutReceiverList`
+### [`I_MutReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Extends `Debug.I_Debug`, `I_ReceiverList`_
 + `Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`
 + `Push(IN I_Receiver iRec, OUT UDINT nPos): Results.Result`
 
-### `ReceiverList`
+### [`ReceiverList`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList)
 _Implements `I_ReceiverList`, `I_MutReceiverList`_
 + `Cap(): UDINT`
 + `Extend(IN ReceiverListExtender fbReceiverListExtend): Results.Result`
