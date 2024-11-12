@@ -29,11 +29,8 @@ _Implements `Debug.I_Debug`_
 _Extends `Debug.I_Debug`_
 + `Call(IN Tags.I_Tag iTag)`
 
-### INTERNAL `I_ReceiverNode`
-_Extends `Debug.I_Debug`, `Tags.I_Tagged`_
-
 ### [`I_Receiver`](https://github.com/Krystian-L-Lis/Stage/wiki/Receiver)
-_Extends `I_ReceiverNode`_
+_Extends `I_ReceiverNode`, `Debug.I_Debug`, `Tags.I_Tagged`_
 + `Pair(IN I_Signal iSignal): Results.Result`
 + `Unpair(IN I_Signal iSignal): Results.Result`
 
