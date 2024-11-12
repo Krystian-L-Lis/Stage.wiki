@@ -1,6 +1,6 @@
 # Description
 
-_Implements `I_Signal`, which extends `I_Debug`_
+_Implements `I_Signal`, which extends `I_Debug, `I_Tagged`_
 
 The `Signal` function block implements the `I_Signal` interface, providing methods for emitting signals to paired receivers or specific receivers. It allows managing the internal tag `Option` property and controls receiver pairings through the `Pair` and `Unpair` methods.
 
@@ -135,6 +135,16 @@ _Implements `I_Debug.ToDebug`_
 Provides a debug interface pointer for the signal instance.
 
 **Definition**
-```pascal
+```
 ToDebug : Debug.I_Debug
+```
+
+## ToDebug
+_Implements `I_Tagged.Tag`_
+
+Allows access to `I_Tag` interface of the internal instance of `Tag`.
+
+**Definition**
+```
+Tag : Tags.I_Tag
 ```
