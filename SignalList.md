@@ -44,7 +44,7 @@ END_VAR
 **Example**
 ```
 signalList1 : SignalList<4>;
-signalList2 : SignalList<8>;
+signalList2 : SignalList<10>;
 
 // Extend the signalList2 by signalList1
 signalList2.Extend(signalList1.Release());
@@ -124,7 +124,7 @@ END_VAR
 **Example**
 ```
 signalList1 : SignalList<4>;
-signalList2 : SignalList<8>;
+signalList2 : SignalList<10>;
 
 signalList1.Release();
 
@@ -232,7 +232,7 @@ END_VAR
 **Example**
 ```
 signalList1 : SignalList<4>;
-signalList2 : SignalList<8>;
+signalList2 : SignalList<10>;
 
 // Extend the signalList2 by signalList1
 signalList2.Extend(signalList1.Release());
