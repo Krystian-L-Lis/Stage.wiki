@@ -4,7 +4,7 @@ _Implements `I_Receiver`, which extends `Debug.I_Debug`, `Tags.I_Tagged`_
 
 The `Receiver` function block implements the `I_Receiver` interface, enabling receivers to pair with signals for broadcast reception. The receiver executes actions upon receiving signals via the `I_Call` interface.
 
-# Methods
+# Members
 
 ## FB_Init
 Initializes the receiver, accepting an `I_Call` interface to be saved for future use. When the receiver receives a signal, it triggers the `Call` method of the provided `I_Call` interface.
