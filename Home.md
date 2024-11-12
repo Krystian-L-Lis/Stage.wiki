@@ -7,7 +7,7 @@ Default value: 100.
 
 ### [`I_Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
 _Extends `Debug.I_Debug`, `Tags.I_Tagged`_
-+ `Pair(IN I_Receiver iReceiver): Results.Result`
++ [`Pair(IN I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#Pair)
 + `Unpair(IN I_Receiver iReceiver): Results.Result`
 
 ### [`Signal`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal)
