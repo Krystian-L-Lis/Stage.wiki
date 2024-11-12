@@ -1,5 +1,7 @@
 # Description
 
+_Implements `I_Receiver`_
+
 The `Receiver` function block implements the `I_Receiver` interface, enabling receivers to pair with signals for broadcast reception. The receiver executes actions upon receiving signals via the `I_Call` interface.
 
 # Methods
@@ -18,6 +20,8 @@ END_VAR
 ```
 
 ## Pair
+_Implements `I_Receiver.Pair`_
+
 Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
@@ -43,6 +47,8 @@ receiver.Pair(signal);
 > **Implementation Note:** Dynamic memory allocation is not used within this framework, so all operations are handled in a pre-allocated memory space.
 
 ## Unpair
+_Implements `I_Receiver.Unpair`_
+
 Removes a pairing between a signal and a receiver in constant time, detaching the receiver from the broadcast channel.
 
 **Definition**
@@ -64,6 +70,9 @@ receiver.Unpair(signal);
 ```
 
 ## ToDebug
+
+_Implements `I_Debug.ToDebug`_
+
 Provides a debug interface pointer for the receiver instance.
 
 **Definition**
