@@ -17,14 +17,14 @@ Returns the maximum capacity (`nMax`) of the signal list.
 **Definition**
 ```
 Cap : UDINT
-VAR_INPUT
-END_VAR
 ```
 
 **Example**
 ```
+signalList : SignalList<5>;
+
 // Retrieve the maximum capacity of the signal list
-maxCapacity := signalList.Cap();
+maxCapacity := signalList.Cap(); // Returns 5
 ```
 
 ## Extend
@@ -43,8 +43,11 @@ END_VAR
 
 **Example**
 ```
-// Extend the signal list using an extender
-result := signalList.Extend(extender);
+signalList1 : SignalList<4>;
+signalList2 : SignalList<8>;
+
+// Extend the signalList2 by signalList1
+signalList2.Extend(signalList1.Release());
 ```
 
 ## GetByPos
@@ -66,8 +69,14 @@ END_VAR
 
 **Example**
 ```
-// Retrieve the signal at position 2
-result := signalList.GetByPos(2, iSignal => retrievedSignal);
+i : GenIter(0); // From Utils
+signalList : SignalList<5>;
+iSignal : I_Signal;
+iReceiver : I_Receiver;
+
+WHILE IsOk(signalList.GetByPos(i.Next(), iSignal => iSignal)) DO
+    iSignal.Pair(iReceiver);
+END_WHILE
 ```
 
 ## GetByTag
@@ -90,10 +99,15 @@ END_VAR
 
 **Example**
 ```
-// Retrieve the signal associated with a specific tag
-result := signalList.GetByTag(specificTag, iSignal => foundSignal, nPos => position);
-```
+signalList : SignalList<5>;
+iSignal : I_Signal;
+iReceiver : I_Receiver;
+iTag : I_Tag;
 
+IF IsOk(signalList.GetByTag(iTag, iSignal => iSignal)) THEN
+    iSignal.Pair(iReceiver);
+END_IF
+```
 ## GetExtender
 
 _Implements `I_SignalList.GetExtender`_
