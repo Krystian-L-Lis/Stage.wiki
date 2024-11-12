@@ -10,7 +10,7 @@ The `Receiver` function block implements the `I_Receiver` interface, enabling re
 Initializes the receiver, accepting an `I_Call` interface to be saved for future use. When the receiver receives a signal, it triggers the `Call` method of the provided `I_Call` interface.
 
 **Definition**
-```pascal
+```
 FB_Init : BOOL
 VAR_INPUT
     bInitRetains : BOOL;    // Indicates if retains should be initialized
@@ -25,7 +25,7 @@ _Implements `I_Receiver.Pair`_
 Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
-```pascal
+```
 Pair : Results.Result
 VAR_INPUT
     iSignal : I_Signal; // The receiver to pair with the signal
@@ -33,7 +33,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signal : I_Signal;                // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
@@ -52,7 +52,7 @@ _Implements `I_Receiver.Unpair`_
 Removes a pairing between a signal and a receiver in constant time, detaching the receiver from the broadcast channel.
 
 **Definition**
-```pascal
+```
 Unpair : Results.Result
 VAR_INPUT
     iSignal : I_Signal; // The receiver to unpair from the signal
@@ -60,7 +60,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signal : I_Signal;  // Signal pairing interface instance
 receiver : I_Receiver;            // Receiver instance
@@ -76,7 +76,7 @@ _Implements `Debug.I_Debug.ToDebug`_
 Provides a debug interface pointer for the receiver instance.
 
 **Definition**
-```pascal
+```
 ToDebug : Debug.I_Debug
 ```
 
