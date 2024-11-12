@@ -1,8 +1,36 @@
-## Definition
+# Definition
 _Implements `Debug.I_Debug`_
 
-### `FB_Init(IN BOOL bInitRetains, IN BOOL bInCopyCode, IN I_MutReceiverList iReceiverList, IN I_Receiver iReceiver): BOOL`
-Adds receiver to receiver list during initialization, so that all initial configuration can be written within declaration field.
+The function block allows for appending a receiver into the receiver list within the declaration block.
 
-### `ToDebug(): Debug.I_Debug`
-Returns function blocks instance as I_Debug pointer.
+# Methods
+
+## FB_Init
+Initializes the function block by adding a receiver to a receiver list, allowing for initial configurations to be set directly within the declaration field. This method is useful for setting up receivers with a list at the start of the program.
+
+**Definition**
+```
+FB_Init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;
+    bInCopyCode : BOOL;
+    iReceiverList : I_MutReceiverList; // Interface for the receiver list to add the receiver to
+    iReceiver : I_Receiver;           // Receiver to be added to the receiver list
+END_VAR
+```
+
+**Example**
+```pascal
+// Declarations
+receiverList : I_MutReceiverList;
+receiver   : I_Receiver;
+A_Receiver : A_Receiver(receiverList, receiver);
+```
+
+## ToDebug
+Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
+
+**Definition**
+```pascal
+ToDebug : Debug.I_Debug
+```
