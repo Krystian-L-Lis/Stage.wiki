@@ -1,6 +1,6 @@
 # Description
 
-_Implements `I_Signal`_
+_Implements `I_Signal`, which extends `I_Debug`_
 
 The `Signal` function block implements the `I_Signal` interface, providing methods for emitting signals to paired receivers or specific receivers. It allows managing the internal tag `Option` property and controls receiver pairings through the `Pair` and `Unpair` methods.
 
