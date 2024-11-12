@@ -139,7 +139,7 @@ Provides a debug interface pointer for the signal instance.
 ToDebug : Debug.I_Debug
 ```
 
-## ToDebug
+## Tag
 _Implements `I_Tagged.Tag`_
 
 Allows access to `I_Tag` interface of the internal instance of `Tag`.
