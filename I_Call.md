@@ -16,6 +16,16 @@ VAR_INPUT
 END_VAR
 ```
 
+## ToDebug
+_Implements `Debug.I_Debug.ToDebug`_
+
+Provides a debug interface pointer for the signal instance.
+
+**Definition**
+```
+ToDebug : Debug.I_Debug
+```
+
 # Example Usage
 
 ## Implementing `I_Call` as a Callback
