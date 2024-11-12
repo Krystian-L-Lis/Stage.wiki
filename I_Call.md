@@ -9,7 +9,7 @@ Specifies a `Call` method, which describes the object’s behaviour upon invocat
 Defines the behavior of the object when it is called. This method accepts a `Tags.I_Tag` input, which may represent any tagging associated with the call.
 
 **Definition**
-```pascal
+```
 Call : VOID
 VAR_INPUT
     iTag : Tags.I_Tag; // Tag associated with the call, providing context or additional data
@@ -32,7 +32,7 @@ ToDebug : Debug.I_Debug
 
 In this example, the `FB_Callback` function block implements the `I_Call` interface. It updates its `bState` variable based on `bArg` when `Call` is invoked. A separate function `F_CallIfTrue` demonstrates conditional invocation of the callback.
 
-```pascal
+```
 // Function block implementing I_Call
 FUNCTION_BLOCK FB_Callback IMPLEMENTS I_Call
     VAR
