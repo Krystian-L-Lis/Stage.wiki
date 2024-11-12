@@ -3,7 +3,7 @@ _Implements `I_Strb`_
 
 The `Strb` function block implements the `I_Strb` interface, providing methods for efficient string manipulation. It allows for various operations on strings, such as appending, prepending, injecting, slicing, splitting, and searching substrings within the internal string.
 
-# Methods
+# Members
 
 ## Append
 _Implements `I_Strb.Append`_
