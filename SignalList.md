@@ -10,6 +10,8 @@ The `SignalList` function block manages a collection of signals, allowing for ex
 
 ## Cap
 
+_Implements `I_SignalList.Cap`_
+
 Returns the maximum capacity (`nMax`) of the signal list.
 
 **Definition**
@@ -26,6 +28,8 @@ maxCapacity := signalList.Cap();
 ```
 
 ## Extend
+
+_Implements `I_MutSignalList.Extend`_
 
 Attempts to extend the signal list with an external `SignalListExtender` object. The behavior changes based on whether the list is marked as released.
 
@@ -44,6 +48,8 @@ result := signalList.Extend(extender);
 ```
 
 ## GetByPos
+
+_Implements `I_SignalList.GetByPos`_
 
 Retrieves a signal by its position in the list.
 
@@ -65,6 +71,8 @@ result := signalList.GetByPos(2, iSignal => retrievedSignal);
 ```
 
 ## GetByTag
+
+_Implements `I_SignalList.GetByTag`_
 
 Finds and retrieves a signal based on its associated tag.
 
@@ -88,6 +96,8 @@ result := signalList.GetByTag(specificTag, iSignal => foundSignal, nPos => posit
 
 ## GetExtender
 
+_Implements `I_SignalList.GetExtender`_
+
 Provides a `SignalListExtender` associated with the current list instance.
 
 **Definition**
@@ -104,6 +114,8 @@ extender := signalList.GetExtender();
 ```
 
 ## IsReleased
+
+_Implements `I_SignalList.IsReleased`_
 
 Indicates whether the signal list is marked as released.
 
@@ -122,6 +134,8 @@ isReleased := signalList.IsReleased();
 
 ## Length
 
+_Implements `I_SignalList.Length`_
+
 Returns the current length of the signal list.
 
 **Definition**
@@ -138,6 +152,8 @@ currentLength := signalList.Length();
 ```
 
 ## Push
+
+_Implements `I_MutSignalList.Push`_
 
 Adds a new signal to the list and returns its position. Behavior changes if the list is released.
 
@@ -160,6 +176,8 @@ result := signalList.Push(newSignal, nPos => addedPosition);
 
 ## Release
 
+_Implements `I_SignalList.Release`_
+
 Marks the signal list as released, adjusting internal tag management for each signal.
 
 **Definition**
@@ -177,6 +195,8 @@ releaseExtender := signalList.Release();
 ```
 
 ## ToDebug
+
+_Implements `Debug.I_Debug.ToDebug`_
 
 Provides a debug interface pointer for the signal list instance.
 
