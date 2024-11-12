@@ -8,12 +8,12 @@ The `I_SignalList` interface provides essential functionalities for managing a l
 Returns the maximum capacity of the signal list.
 
 **Definition**
-```pascal
+```
 Cap : UDINT
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList  : SignalList<5>;
 iSignalList : I_SignalList;  // Signal list instance
@@ -27,12 +27,12 @@ maxCapacity := signalList.Cap(); // Result is 5(excluding 0 index)
 Returns the current number of signals in the list.
 
 **Definition**
-```pascal
+```
 Length : UDINT
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 iSignalList : I_SignalList; // Signal list instance
 listLength : UDINT;         // Variable to store list length
@@ -45,7 +45,7 @@ listLength := signalList.Length();
 Retrieves a signal by its position within the list.
 
 **Definition**
-```pascal
+```
 GetByPos : Results.Result
 VAR_INPUT
     nPos : UDINT;             // Position of the signal in the list
@@ -54,7 +54,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList : I_SignalList;    // Signal list instance
 signal : I_Signal;            // Signal instance to store the result
@@ -70,7 +70,7 @@ signalList.GetByPos(position, signal);
 Retrieves a signal by its unique `Tag` if owned by the collection. 
 
 **Definition**
-```pascal
+```
 GetByTag : Results.Result
 VAR_INPUT
     iTag : Tags.I_Tag;        // Tag to search within the collection
@@ -80,7 +80,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList : I_SignalList;    // Signal list instance
 signalTag : Tags.I_Tag;       // Tag to search
@@ -97,12 +97,12 @@ signalList.GetByTag(signalTag, signal, position);
 Provides an extender for the signal list, offering additional functionalities.
 
 **Definition**
-```pascal
+```
 GetExtender : SignalListExtender
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList : I_SignalList;        // Signal list instance
 extender : SignalListExtender;    // Extender instance
@@ -115,12 +115,12 @@ extender := signalList.GetExtender();
 Checks if the signal list has been released.
 
 **Definition**
-```pascal
+```
 IsReleased : BOOL
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList : I_SignalList;  // Signal list instance
 isReleased : BOOL;          // Variable to store release status
@@ -133,12 +133,12 @@ isReleased := signalList.IsReleased();
 Releases the signal list, making it available for an extender.
 
 **Definition**
-```pascal
+```
 Release : SignalListExtender
 ```
 
 **Example**
-```pascal
+```
 // Declarations
 signalList : I_SignalList;    // Signal list instance
 extender : SignalListExtender;  // Extender to handle the released list
