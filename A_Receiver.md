@@ -28,6 +28,9 @@ A_Receiver : A_Receiver(receiverList, receiver);
 ```
 
 ## ToDebug
+
+_Implements `Debug.I_Debug.ToDebug`_
+
 Returns the function block instance as an `I_Debug` pointer, allowing access to debugging functions.
 
 **Definition**
