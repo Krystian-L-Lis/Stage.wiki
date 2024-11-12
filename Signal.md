@@ -1,10 +1,13 @@
 # Description
 
+_Implements `I_Signal`_
+
 The `Signal` function block implements the `I_Signal` interface, providing methods for emitting signals to paired receivers or specific receivers. It allows managing the internal tag `Option` property and controls receiver pairings through the `Pair` and `Unpair` methods.
 
 # Methods
 
 ## Emit
+
 Emits a signal across all paired receivers on the broadcast channel.
 
 **Definition**
@@ -29,6 +32,7 @@ signal.Emit();
 ```
 
 ## EmitTo
+
 Emits a signal only to a specified receiver, bypassing the broadcast channel.
 
 **Definition**
@@ -51,6 +55,7 @@ signal.EmitTo(specificReceiver);
 ```
 
 ## Option
+
 Updates the `Option` property of the internal tag.
 
 **Definition**
@@ -71,6 +76,9 @@ signal.Option('OptionValue');
 ```
 
 ## Pair
+
+_Implements `I_Signal.Pair`_
+
 Pairs a signal with a receiver, enabling it to participate in the broadcast channel. Each Signal-Receiver pair is stored in chunks, with each chunk containing only one Signal. If additional space is required for a chunk, the system attempts to find adequate space within the broadcast channel. If allocation fails, it returns an Error result.
 
 **Definition**
@@ -96,6 +104,9 @@ signal.Pair(receiver);
 > **Implementation Note:** Dynamic memory allocation is not used within this framework, so all operations are handled in a pre-allocated memory space.
 
 ## Unpair
+
+_Implements `I_Signal.Unpair`_
+
 Removes the pairing between the signal and a receiver.
 
 **Definition**
@@ -119,6 +130,8 @@ signal.Unpair(receiver);
 > **Warning:** Unpairing changes the call order of paired receivers.
 
 ## ToDebug
+_Implements `I_Debug.ToDebug`_
+
 Provides a debug interface pointer for the signal instance.
 
 **Definition**
