@@ -73,6 +73,69 @@
 + [`GetExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getextender)
 + [`IsReleased`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#isreleased)
 + [`Length`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#length)
-+ [`Release`](https://
++ [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#release)
+
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/SignalList">I_MutSignalList</a></strong></summary>
+
++ [`Extend`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#extend)
++ [`Push`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#push)
+
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/SignalList">SignalList</a></strong></summary>
+
++ [`Cap`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#cap)
++ [`Extend`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#extend)
++ [`GetByPos`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbypos)
++ [`GetByTag`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getbytag)
++ [`GetExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#getextender)
++ [`IsReleased`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#isreleased)
++ [`Length`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#length)
++ [`Push`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#push)
++ [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#release)
++ [`ToDebug`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#todebug)
+
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList">I_ReceiverList</a></strong></summary>
+
++ [`Cap`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#cap)
++ [`GetByPos`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbypos)
++ [`GetByTag`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbytag)
++ [`GetExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getextender)
++ [`IsReleased`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#isreleased)
++ [`Length`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#length)
++ [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
+
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList">I_MutReceiverList</a></strong></summary>
+
++ [`Extend`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#extend)
++ [`Push`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#push)
+
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList">ReceiverList</a></strong></summary>
+
++ [`Cap`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#cap)
++ [`Extend`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#extend)
++ [`GetByPos`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbypos)
++ [`GetByTag`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getbytag)
++ [`GetExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#getextender)
++ [`IsReleased`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#isreleased)
++ [`Length`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#length)
++ [`Push`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#push)
++ [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
++ [`ToDebug`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#todebug)
+
+</details>
 
 </details>
