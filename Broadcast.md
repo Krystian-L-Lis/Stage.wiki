@@ -31,6 +31,27 @@ The `Signal` function block acts as the publisher, responsible for broadcasting 
   - **`Emit`**: Sends a notification to all paired receivers, broadcasting an event across the system. By default, `Emit` uses the signal's internal tag, but users can specify an alternative tag as an input parameter if needed.
   - **`EmitTo`**: Targets a specific receiver, enabling selective communication without requiring prior pairing. This allows a signal to communicate directly with a specific receiver, bypassing the standard broadcast channel.
 
+**Example**:
+```structured-text
+StateChanged           : Signal;
+OnStateChangedSuccess  : Receiver(Fb_OnSuccess);
+OnStateChangedFailed   : Receiver(Fb_OnFailed);
+customTag              : Tags.Tag;
+
+StateChanged.Pair(OnStateChangedSuccess);               // Pair receiver with the signal
+StateChanged.Pair(OnStateChangedFailed);
+
+StateChanged.Emit();                                    // Notify all paired receivers with internal tag
+StateChanged.Emit(customTag);                           // Notify all paired receivers with custom tag
+StateChanged.EmitTo(OnStateChangedSuccess);             // Notify specific receiver with internal tag
+StateChanged.EmitTo(OnStateChangedSuccess, customTag);  // Notify specific receiver with custom tag
+
+StateChanged.Unpair(OnStateChangedSuccess);
+StateChanged.Unpair(OnStateChangedFailed);
+
+StateChanged.Emit();                                    // No receivers are notified
+```
+
 ### 2. `Receiver` as the Subscriber
 
 The `Receiver` function block listens for notifications from paired signals, using the **delegate pattern** to manage subscription behavior through the `I_Call` interface. This design allows the main function block to focus on business logic without needing to handle subscription details directly.
@@ -42,10 +63,23 @@ This approach supports **composition** over inheritance, allowing function block
 
 **Example**:
 ```structured-text
-someFbImplementingICall: Fb_ICall;
-OnReceive: Receiver(someFbImplementingICall);
+someFbImplementingICall : Fb_ICall;
+OnReceive               : Receiver(someFbImplementingICall);
 ```
 
 ### 3. `I_Call` Interface for Event Handling
 
-The `I_Call` interface allows users to define custom behaviors upon receiving a signal in function blocks that implement `I_Call`.
+The `I_Call` interface allows users to define custom behaviours upon receiving a signal in function blocks that implement `I_Call`.
+
+**Example**:
+```structured-text
+FUNCTION_BLOCK Fb_ICall IMPLEMENTS I_Call
+METHOD Call
+VAR_INPUT
+    iTag : Tags.I_Tag;
+END_VAR
+    // Custom behaviour upon receive.
+END_METHOD
+```
+
+> **Note**: For information on `I_Tag` refer to _Stage's_ Tags library.
