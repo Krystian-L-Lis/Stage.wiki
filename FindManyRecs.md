@@ -19,7 +19,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 TYPE ST_ReceiverStruct :
 STRUCT 
     iReceiver1 : I_Receiver;
