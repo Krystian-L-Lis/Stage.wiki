@@ -1,4 +1,4 @@
-## Broadcast
+## [`Broadcast`](https://github.com/Krystian-L-Lis/Stage/wiki/Broadcast)
 
 ### `Param.nChannelSize`
 Defines the size of maximum number of Signal-Receiver pairings.
