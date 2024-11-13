@@ -34,8 +34,8 @@ The `Signal` function block acts as the publisher, responsible for broadcasting 
 **Example**:
 ```structured-text
 StateChanged           : Signal;
-OnStateChangedSuccess  : Receiver(Fb_OnSuccess);
-OnStateChangedFailed   : Receiver(Fb_OnFailed);
+OnStateChangedSuccess  : Receiver(fbOnSuccess);
+OnStateChangedFailed   : Receiver(fbOnFailed);
 customTag              : Tags.Tag;
 
 StateChanged.Pair(OnStateChangedSuccess);               // Pair receiver with the signal
