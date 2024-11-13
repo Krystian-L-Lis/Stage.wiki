@@ -33,7 +33,6 @@ receiver : ARRAY[1..3] OF Receiver;
 stResult : ST_ReceiverStruct; // This can also be an array, depending on requirements.
 sTagsToFind : ARRAY[1..3] OF Strings.Str := ['receiver[1]', 'receiver[2]', 'receiver[3]']; 
 
-// Push receivers to the list for demonstration
 receiverList.Push(receiver[1]);
 receiverList.Push(receiver[2]);
 receiverList.Push(receiver[3]);
