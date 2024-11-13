@@ -3,6 +3,7 @@
 The `FindManySignals` function is an **experimental** method designed to search for multiple signals in a given signal list (`iSignalList`) based on an array of specified tags (`sToFind`). It retrieves matches and stores references to the found signals in the provided result structure (`nResultPou`). The function returns an error if any specified tag is unfound or if the input parameters do not meet the expected format and size requirements.
 
 > **Warning**: This function is experimental, and its behavior, interface, or results may vary as it undergoes further testing and refinement.  
+
 > **Warning**: This function mutates its inputs even if it returns an error! Specifically, the `sToFind` array is modified during execution, with matched tags marked as empty strings.
 
 **Definition**
