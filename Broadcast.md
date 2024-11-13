@@ -226,6 +226,70 @@ IF bInit THEN
 END_IF
 ```
 
+### Signal/Receiver Lookup
+
+To locate a specific signal within a list, use the `GetByPos` method combined with `TagCmp`. This approach allows you to iterate over the list, check each signal’s tag, and pair the desired signal with a receiver. Here’s an example:
+
+```
+WHILE IsOk(safety.ShareSignals().GetByPos(i.Next(), iSignal => iSignal)) DO
+    cmp.Set(iSignal.Tag);
+    IF cmp.MatchPrtId('StateStart').IsOk() THEN
+        iSignal.Pair(machine.GetOnSafetyChange());
+        EXIT;
+    END_IF
+END_WHILE
+```
+
+For a more streamlined approach, the `FindSignal` and `FindRec` functions handle the lookup directly:
+
+```
+IF IsOk(FindSignal(safety.ShareSignals(), 'StateStart', iSignal => iSignal)) THEN
+    iSignal.Pair(machine.GetOnSafetyChange());
+END_IF
+```
+
+This simplified version locates the signal by tag and pairs it in a single step, making the code cleaner and easier to read.
+
+This can be simplified using already defined `FindSignal` and `FindRec` functions.
+
+For cases where you need to locate multiple signals or receivers, `FindManySignals` and `FindManyRecs` provide a more optimized solution, reducing the number of lookups needed. These functions can retrieve multiple items in a single search operation, which may improve performance when working with larger lists. However, note that these functions are still experimental and have not been fully tested.
+
 ### Nested Collections
 
+In more complex setups, a function block might contain nested lists, where a parent block has a `SignalList` or `ReceiverList` that aggregates signals or receivers from child blocks. This structure can simplify access to nested lists, especially when working with external components that need to pair signals with child receivers.
 
+Consider a scenario where:
+- The parent function block has a SignalList and a ReceiverList.
+- Each child function block also maintains its own SignalList or ReceiverList.
+- An external object needs to pair its signals with the receivers in one of the child blocks.
+
+Without nested aggregation, you would need to expose each child’s list separately from the parent. However, by adding each child’s signals directly into the parent’s `SignalList`, you can achieve the same effect with less complexity. This way, you only need to expose the parent’s list, making the pairing process more straightforward.
+
+***Example: ***
+
+```
+FUNCTION_BLOCK ProductionLineSafety
+VAR
+    signalList           : SignalList<50>;
+    estops               : ARRAY[1..10] OF SafetyStateController;
+END_VAR
+
+METHOD OnInit
+VAR
+    i : USINT;
+END_VAR
+    FOR i := 1 TO 10 DO
+        signalList.Extend(estops[i].ShareSignals().Release());
+    END_FOR
+END_METHOD
+
+METHOD ShareSignals : I_SignalList
+    ShareSignals := signalList;
+END_METHOD
+```
+
+It’s a good place to mention the **ownership system**, which enhances lookup efficiency in `SignalList` and `ReceiverList`. Each tag within a `Signal` or `Receiver` can **cache its index** when owned by a list, allowing O(1) lookup times.
+
+- **Ownership**: By default, lists own the tags of their signals or receivers, storing each tag’s position in the list for fast access.
+- **Release**: When `Release` is called, the list gives up ownership of its tags but retains the items, only clearing their cached indexes.
+- **Tag Constraints**: Lists with ownership can only contain tags they own, while lists without ownership can contain any tag—owned or unowned.
