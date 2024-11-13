@@ -1,3 +1,5 @@
+<div style="font-size: 1.1em;">
+
 <details>
 <summary><strong>Broadcast</strong></summary>
 
@@ -139,3 +141,4 @@
 </details>
 
 </details>
+</div>
