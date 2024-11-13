@@ -129,7 +129,13 @@
 + [`Push`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#push)
 + [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
 + [`ToDebug`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#todebug)
-
+</details>
 </details>
 
+<details>
+<summary><h1>Flags</h1></summary>
+</details>
+
+<details>
+<summary><h1>States</h1></summary>
 </details>
