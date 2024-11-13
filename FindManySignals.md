@@ -18,7 +18,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 TYPE ST_SignalStruct :
 STRUCT 
     iSignal1 : I_Signal;
@@ -32,7 +32,6 @@ signal : ARRAY[1..3] OF Signal;
 stResult : ST_SignalStruct; // This can also be an array, depending on requirements.
 sTagsToFind : ARRAY[1..3] OF Strings.Str := ['signal[1]', 'signal[2]', 'signal[3]']; 
 
-// Push signals to the list for demonstration
 signalList.Push(signal[1]);
 signalList.Push(signal[2]);
 signalList.Push(signal[3]);
