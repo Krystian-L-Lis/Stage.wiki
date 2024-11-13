@@ -1,6 +1,5 @@
 <details>
 <summary><h1>Broadcast</h1></summary>
-
 <details>
 <summary><h2><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></h2></summary>
 + [`Pair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
