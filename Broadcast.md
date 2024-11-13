@@ -43,13 +43,14 @@ StateChanged.Pair(OnStateChangedFailed);
 
 StateChanged.Emit();                                    // Notify all paired receivers with internal tag
 StateChanged.Emit(customTag);                           // Notify all paired receivers with custom tag
-StateChanged.EmitTo(OnStateChangedSuccess);             // Notify specific receiver with internal tag
-StateChanged.EmitTo(OnStateChangedSuccess, customTag);  // Notify specific receiver with custom tag
 
 StateChanged.Unpair(OnStateChangedSuccess);
 StateChanged.Unpair(OnStateChangedFailed);
 
 StateChanged.Emit();                                    // No receivers are notified
+
+StateChanged.EmitTo(OnStateChangedSuccess);             // Notify specific receiver with internal tag
+StateChanged.EmitTo(OnStateChangedSuccess, customTag);  // Notify specific receiver with custom tag
 ```
 
 ### 2. `Receiver` as the Subscriber
