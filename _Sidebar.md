@@ -1,5 +1,5 @@
 <details>
-<summary><strong>Broadcast</strong></summary>
+<summary><h1>Broadcast</h1></summary>
 
 <details>
 <summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></strong></summary>
