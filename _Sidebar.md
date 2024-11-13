@@ -1,5 +1,5 @@
 <details>
-<summary><h1>Broadcast</h1></summary>
+<summary><strong>Broadcast</strong></summary>
 <details>
 <summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></strong></summary>
 + [`Pair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
@@ -133,9 +133,9 @@
 </details>
 
 <details>
-<summary><h1>Flags</h1></summary>
+<summary><strong>Flags</strong></summary>
 </details>
 
 <details>
-<summary><h1>States</h1></summary>
+<summary><strong>States</strong></summary>
 </details>
