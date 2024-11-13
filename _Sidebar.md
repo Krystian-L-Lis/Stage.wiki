@@ -3,15 +3,11 @@
 
 <details>
 <summary><h2><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></h2></summary>
-
 + [`Pair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
 + [`Unpair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#unpair)
-
 </details>
-
 <details>
 <summary><h2><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">Signal</a></h2></summary>
-
 + [`Emit`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emit)
 + [`EmitTo`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emitto)
 + [`Option`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#option)
@@ -19,7 +15,6 @@
 + [`Unpair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#unpair)
 + [`Tag`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#tag)
 + [`ToDebug`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#todebug)
-
 </details>
 
 <details>
