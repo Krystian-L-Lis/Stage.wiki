@@ -15,7 +15,7 @@ END_VAR
 ```
 
 **Example**
-```pascal
+```
 iSignal : I_Signal;
 iReceiver : I_Receiver;
 receiverList : ReceiverList<3>;
@@ -24,6 +24,6 @@ someReceiver : Receiver;
 receiverList.Push(someReceiver);
 
 IF IsOk(FindRec(receiverList, 'someReceiver', iReceiver => iReceiver)) THEN
-    iSignal.Pair(iReceiver);
+    iReceiver.Pair(iSignal);
 END_IF
 ```
