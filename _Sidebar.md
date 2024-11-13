@@ -1,4 +1,5 @@
-## Broadcast
+<details>
+<summary><strong>Broadcast</strong></summary>
 
 <details>
 <summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></strong></summary>
@@ -73,3 +74,5 @@
 + [`IsReleased`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#isreleased)
 + [`Length`](https://github.com/Krystian-L-Lis/Stage/wiki/SignalList#length)
 + [`Release`](https://
+
+</details>
