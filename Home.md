@@ -103,19 +103,21 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 + [`Release(): ReceiverListExtender`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
 + [`ToDebug(): Debug.I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#todebug)
 
-### `FindSignal`
-+ `FindSignal(IN I_SignalList iSignalList, IN Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`
+### [`FindSignal`](https://github.com/Krystian-L-Lis/Stage/wiki/FindSignal)
++ [`FindSignal(IN I_SignalList iSignalList, IN Strings.Str sToFind, OUT I_Signal iSignal): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/FindSignal#findsignal)
 
-### `FindRec`
-+ `FindRec(IN I_ReceiverList iReceiverList, IN Strings.Str sToFind, OUT I_Receiver iRec): Results.Result`
+### [`FindRec`](https://github.com/Krystian-L-Lis/Stage/wiki/FindRec)
++ [`FindRec(IN I_ReceiverList iReceiverList, IN Strings.Str sToFind, OUT I_Receiver iReceiver): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/FindRec#findrec)
 
-### `FindManyRecs`
-+ `FindManyRecs(IN I_ReceiverList iReceiverList, IN ANY nResultPou, IN ARRAY[*] OF Strings.Str sToFind): Results.Result`
-> Experimental
+### [`FindManySignals`](https://github.com/Krystian-L-Lis/Stage/wiki/FindManySignals)
++ [`FindManySignals(IN I_SignalList iSignalList, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/FindManySignals#findmanysignals)
 
-### `FindManyRecs`
-+ `FindManyRecs(IN I_ReceiverList iReceiverList, IN ANY nResultPou, IN ARRAY[*] OF Strings.Str sToFind): Results.Result`
-> Experimental
+> **Warning**: This function is experimental and may modify `sToFind` even if an error is returned.
+
+### [`FindManyRecs`](https://github.com/Krystian-L-Lis/Stage/wiki/FindManyRecs)
++ [`FindManyRecs(IN I_ReceiverList iReceiverList, IN ANY nResultPou, IN_OUT ARRAY[*] OF Strings.Str sToFind): Results.Result`](https://github.com/Krystian-L-Lis/Stage/wiki/FindManyRecs#findmanyrecs)
+
+> **Warning**: This function is experimental and may modify `sToFind` even if an error is returned.
 
 ## Debug
 
