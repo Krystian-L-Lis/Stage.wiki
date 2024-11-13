@@ -53,6 +53,7 @@ StateChanged.Unpair(OnStateChangedFailed);
 
 StateChanged.Emit();                                    // No receivers are notified
 
+// EmitTo method doesn't require pairing.
 StateChanged.EmitTo(OnStateChangedSuccess);             // Notify specific receiver with internal tag
 StateChanged.EmitTo(OnStateChangedSuccess, customTag);  // Notify specific receiver with custom tag
 ```
@@ -109,7 +110,7 @@ CASE nState OF
     0: // Init
         stateChangeSignals.Push(StateStart);
         stateChangeSignals.Push(StateStop);
-        StateStop.Option('Stop').Emit();
+        StateStop.Emit();
         nState := 1;
     1: // Stop
        IF bChangeState THEN
@@ -119,9 +120,9 @@ CASE nState OF
     2: // Stop falling edge
        IF NOT bChangeState THEN
            nState := 3;
-           StateStart.Option('Star').Emit();
+           StateStart.Emit();
        END_IF
-    3: Start
+    3: // Start
        IF bChangeState THEN
            nState := 4;
        END_IF
@@ -129,7 +130,7 @@ CASE nState OF
     4: // Start falling edge
        IF NOT bChangeState THEN
            nState := 0;
-           StateStart.Option('Stop').Emit();
+           StateStart.Emit();
        END_IF
 END_CASE
 METHOD ShareSignals    : I_SignalList
@@ -166,7 +167,7 @@ VAR
     A_StateStart       : A_Signal(stateChangeSignals, StateStart);
 
     StateStop          : Signal;
-    A_StateStart       : A_Signal(stateChangeSignals, StateStop);
+    A_StateStop        : A_Signal(stateChangeSignals, StateStop);
 
     nState             : USINT;
     bChangeState       : BOOL;
@@ -293,3 +294,5 @@ It’s a good place to mention the **ownership system**, which enhances lookup e
 - **Ownership**: By default, lists own the tags of their signals or receivers, storing each tag’s position in the list for fast access.
 - **Release**: When `Release` is called, the list gives up ownership of its tags but retains the items, only clearing their cached indexes.
 - **Tag Constraints**: Lists with ownership can only contain tags they own, while lists without ownership can contain any tag—owned or unowned.
+
+> **Note:** An In-depth explanation of the ownership model can be found in the Tags library.
