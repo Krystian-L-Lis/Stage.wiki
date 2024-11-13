@@ -17,13 +17,14 @@ END_VAR
 **Example**
 ```
 iReceiver : I_Receiver;
+iSignal : I_Receiver;
 signalList : SignalList<1>;
 someSignal : Signal;
 
 signalList.Push(someSignal);
 
 IF IsOk(FindSignal(signalList, 'someSignal', iSignal => iSignal) THEN
-    SomeReceiver.Pair(iSignal);
+    iSignal.Pair(iReceiver);
 END_IF
 ```
 
