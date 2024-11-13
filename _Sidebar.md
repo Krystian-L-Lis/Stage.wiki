@@ -136,6 +136,23 @@
 + [`Release`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#release)
 + [`ToDebug`](https://github.com/Krystian-L-Lis/Stage/wiki/ReceiverList#todebug)
 </details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/FindSignal">FindSignal</a></strong></summary>
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/FindRec">FindRec</a></strong></summary>
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/FindManySignals">FindManySignals</a></strong></summary>
+</details>
+
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/FindManyRecs">FindManyRecs</a></strong></summary>
+</details>
+
 </details>
 
 <details>
