@@ -2,11 +2,13 @@
 <summary><strong>Broadcast</strong></summary>
 <details>
 <summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">I_Signal</a></strong></summary>
+<details>
 + [`Pair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#pair)
 + [`Unpair`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#unpair)
 </details>
 <details>
 <summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Signal">Signal</a></strong></summary>
+<details>
 + [`Emit`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emit)
 + [`EmitTo`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#emitto)
 + [`Option`](https://github.com/Krystian-L-Lis/Stage/wiki/Signal#option)
