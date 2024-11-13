@@ -2,7 +2,7 @@
 
 This library implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs. The core principle here is a **separation of concerns**: by decoupling components, the publisher can emit events without needing to know specifics about who or what is receiving them. This setup is particularly useful in modular applications where different parts of the program respond to events independently.
 
-> **Note**: For information on `I_Tag` refer to _Stage's_ Tags library.
+> **Note**: For information on `I_Tag` refer to _Stage's_ [Tags](https://github.com/Krystian-L-Lis/Stage/wiki/Tags) library.
 
 ## Purpose and Use Cases
 
