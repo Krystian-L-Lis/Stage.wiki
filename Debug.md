@@ -1,13 +1,12 @@
 ## Getting Started
 
-The `Stage.Debug` library provides a lightweight and efficient solution for error logging and tracing during development. It is designed to work seamlessly in the early stages of program execution, such as `FB_Init`, without relying on ADS or logging to files. The `I_Debug` interface enables developers to trace and identify the source of incorrect behaviour directly in TwinCAT XAE.
+During the development phase, verifying if function blocks are properly initialized can become a tedious and time-consuming process, especially when dealing with multiple blocks. Manually inspecting initialization through TwinCAT XAE or triggering sequences manually is often inefficient and prone to oversight. While writing simulations or unit tests can help, these approaches are not always practical during rapid development cycles. The `Stage.Debug` library streamlines this process by providing an easy-to-use mechanism to notify developers of initialization failures or programming errors, enabling quicker debugging and error resolution without the need for extensive manual intervention.
 
 > **Note**: It is recommended to reserve the use of this library for the development stage and critical programming errors.
 
 > **Warning**: The examples and use cases provided are for illustrative purposes and may require adaptation to your specific application.
 
 ## Overview
-
 ### `I_Debug` Interface
 
 The `I_Debug` interface is a central component of the library. It provides a mechanism to trace which object caused an error. Objects implementing `I_Debug` can be passed into debug functions like `DebugMsg`.
