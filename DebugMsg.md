@@ -31,7 +31,7 @@ PROGRAM MAIN
 END_PROGRAM
 ```
 
-***Result:***
+***Result from TwinCAT XAE:***
 
 ![Debug Result](https://github.com/Krystian-L-Lis/Stage/blob/main/Examples/Images/DbgResult.png)
 
