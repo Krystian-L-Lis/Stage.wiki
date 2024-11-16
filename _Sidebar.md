@@ -173,5 +173,5 @@
 </details>
 
 <details>
-<summary><strong>Domain</strong></summary>
+<summary><strong>Tag</strong></summary>
 </details>
