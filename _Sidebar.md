@@ -156,9 +156,9 @@
 </details>
 
 <details>
-<summary><strong>Flags</strong></summary>
+<summary><strong>Debug</strong></summary>
 </details>
 
 <details>
-<summary><strong>States</strong></summary>
+<summary><strong>Domain</strong></summary>
 </details>
