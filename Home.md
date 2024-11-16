@@ -1,7 +1,7 @@
 ## [`Broadcast`](https://github.com/Krystian-L-Lis/Stage/wiki/Broadcast)
 
 ### `Param.nChannelSize`
-Defines the size of maximum number of Signal-Receiver pairings.
+Defines the size of the maximum number of Signal-Receiver pairings.
 
 Default value: 100.
 
@@ -122,6 +122,10 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 ## Debug
 
 ### `Param.nMaxDebugArraySize`
+
+Defines the size of the maximum number of debug messages pairings.
+
+Default value: 100.
 
 ### `DebugMsg`
 + `DebugMsg(IN I_Debug iDebug, IN Strings.Str sInfo)`
