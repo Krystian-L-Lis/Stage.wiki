@@ -1,4 +1,4 @@
-## Getting Started
+## Overview
 
 During the development phase, verifying if function blocks are properly initialized can become a tedious and time-consuming process, especially when dealing with multiple blocks. Manually inspecting initialization through TwinCAT XAE or triggering sequences manually is often inefficient and prone to oversight. While writing simulations or unit tests can help, these approaches are not always practical during rapid development cycles. The `Stage.Debug` library streamlines this process by providing an easy-to-use mechanism to notify developers of initialization failures or programming errors, enabling quicker debugging and error resolution without the need for extensive manual intervention.
 
@@ -6,7 +6,7 @@ During the development phase, verifying if function blocks are properly initiali
 
 > **Warning**: The examples and use cases provided are for illustrative purposes and may require adaptation to your specific application.
 
-## Overview
+## Components
 ### `I_Debug` Interface
 
 The `I_Debug` interface is a central component of the library. It provides a mechanism to trace which object caused an error. Objects implementing `I_Debug` can be passed into debug functions like `DebugMsg`.
