@@ -119,24 +119,24 @@ _Implements `I_ReceiverList`, `I_MutReceiverList`_
 
 > **Warning**: This function is experimental and may modify `sToFind` even if an error is returned.
 
-## Debug
+## [`Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/Debug)
 
 ### `Param.nMaxDebugArraySize`
 
 Defines the size of the maximum number of debug messages pairings.
 
-Default value: 100.
+Default value: 10.
 
-### `DebugMsg`
+### [`DebugMsg`](https://github.com/Krystian-L-Lis/Stage/wiki/DebugMsg)
 + `DebugMsg(IN I_Debug iDebug, IN Strings.Str sInfo)`
 
-### `I_Debug`
+### [`I_Debug`](https://github.com/Krystian-L-Lis/Stage/wiki/I_Debug)
 + `ToDebug(): I_Debug`
 
-### `DebugLen`
+### [`DebugLen`](https://github.com/Krystian-L-Lis/Stage/wiki/DebugLen)
 + `DebugLen(): UDINT`
 
-### `DebugList`
+### [`DebugList`](https://github.com/Krystian-L-Lis/Stage/wiki/DebugList)
 
 ## Domain
 ### `I_Domain`
