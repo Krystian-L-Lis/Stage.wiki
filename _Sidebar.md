@@ -156,7 +156,20 @@
 </details>
 
 <details>
-<summary><strong>Debug</strong></summary>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Debug">Debug</a></strong></summary>
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/DebugMsg">DebugMsg</a></strong></summary>
+</details>
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/I_Debug">I_Debug</a></strong></summary>
+</details>
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/DebugLen">DebugLen</a></strong></summary>
+</details>
+<details>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/DebugList">DebugList</a></strong></summary>
+</details>
+
 </details>
 
 <details>
