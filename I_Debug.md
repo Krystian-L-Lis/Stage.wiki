@@ -1,6 +1,6 @@
 ## Description
 
-The I_Debug interface provides an address to the object that caused incorrect behaviour, enabling developers to trace issues through TwinCAT XAE.
+The `I_Debug` interface provides an error tracing mechanism through TwinCAT XAE. By itself, it has no functionality and must be used together with other tools provided by the `Stage.Debug` library.
 
 ## Definition
 
