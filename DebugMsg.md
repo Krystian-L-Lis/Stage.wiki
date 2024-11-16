@@ -14,7 +14,26 @@ END_VAR
 ## Example
 
 ```
-smgr : StateManager(0,0,0);
+FUNCTION_BLOCK Example IMPLEMENTS I_Debug
+END_FUNCTION_BLOCK
 
-DebugMsg(stateMachine, 'Incorrect initialization!');
+PROGRAM MAIN
+  VAR
+    example : Example;
+    debugList: DebugList;
+    bInit : BOOL := TRUE;
+  END_VAR
+  
+  IF bInit THEN
+    DebugMsg(example, ': Example message!');
+    bInit := FALSE;
+  END_IF
+END_PROGRAM
 ```
+
+***Result:***
+
+![Debug Result](https://github.com/Krystian-L-Lis/Stage/blob/main/Examples/Images/DbgResult.png)
+
+
+
