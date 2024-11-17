@@ -505,7 +505,6 @@ _Implements `I_Tag`_
 + `GetId(): Strings.Str`
 + `Join(IN I_TagOwner iOwner, IN UDINT nCache): Results.Result`
 + `Leave(IN I_TagOwner iOwner): Results.Result`
-+ `FB_init(IN BOOL bInitRetains, IN BOOL bInCopyCode): BOOL`
 
 ### `I_Tagged`
 + `Tag: I_Tag`
