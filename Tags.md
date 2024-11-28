@@ -272,6 +272,20 @@ IF cmp.IsFalse() THEN
 END_IF
 ```
 
+***Example:***
+
+This example showcases how Stage.Results, Tags, and Stage.Broadcast functionalities come nicely together.
+
+```
+WHILE IsOk(safety.ShareSignals().GetByPos(i.Next(), iSignal => iSignal)) DO
+    cmp.Set(iSignal.Tag);
+    IF cmp.MatchPrtId('StateStart').IsOk() THEN
+        iSignal.Pair(machine.GetOnSafetyChange());
+        EXIT;
+    END_IF
+END_WHILE
+```
+
 ## Advanced Example: Managing Service States with Tags
 
 Let's explore a practical example that demonstrates how tags can simplify managing service states.
