@@ -2,9 +2,9 @@
 
 Managing and identifying multiple objects within collections can be challenging. These objects may serve different purposes and have various utilities but still implement the same interface (e.g., `I_ObjectType`), allowing them to be stored in the same collection. When we need to extract or interact with a particular object from this collection, we require an effective identification mechanism.
 
-### Common Identification Methods and Their Limitations
+## Common Identification Methods and Their Limitations
 
-#### Numerical IDs
+### Numerical IDs
 
 One approach is to assign numerical IDs to each object:
 
@@ -31,7 +31,7 @@ selectedObject := objectList[MOTOR_ID];
 
 Numerical IDs, even when using constants, may not convey sufficient context about the object, making the code less understandable. Maintaining a large list of constant values can become cumbersome, especially in extensive systems with many components. Every addition or removal of an object requires updating the constants and ensuring consistency throughout the codebase. Finally, it's easy to use the wrong ID by mistake, leading to bugs that are hard to trace.
 
-#### Unique Names or Strings
+### Unique Names or Strings
 
 Another method is to assign unique names or strings to each object:
 
@@ -51,7 +51,7 @@ END_FOR
 
 While using unique strings can improve readability, this approach has its own drawbacks, such as string comparisons being slower than numerical comparisons, affecting system performance, and the approach being prone to typos.
 
-### Introducing Tags as an Improved Solution
+## Introducing Tags as an Improved Solution
 
 Tags provide an alternative that overcomes the limitations of numerical IDs and strings. They offer similar capabilities but with several enhancements:
 
@@ -59,7 +59,7 @@ Tags provide an alternative that overcomes the limitations of numerical IDs and 
 - **Meaningful Identification:** Tags carry the object's context through their modified instance paths.
 - **Performance Efficiency:** Cached tags enable faster lookups and comparisons.
 
-#### How Tags Work
+### How Tags Work
 
 The core of the `Tag` type is its modified string path provided by the `{attribute 'instance-path'}` compiler attribute. This path represents the location of the tag in the program hierarchy. The `Tag` instance removes from the path the solution and PLC project segments and the tag name itself, so what's left is the parent path. An example path may look like this: `MAIN.tank.pump`, whereas the unmodified version may look like this: `Solution.PlcProj.MAIN.tank.pump._tag`. This approach helps with lookups when we know the name or partial name of an object and want to check if it's present within the collection. It also strips away any unnecessary information.
 
@@ -74,7 +74,7 @@ VAR
 END_VAR
 
 cmp.Set(tag)
-   .MatchPrtId('Motor');
+   .MatchId('Motor'); // Updated method name
 
 IF cmp.IsTrue() THEN
     // Tag matches 'Motor'
@@ -85,9 +85,9 @@ ELSE
 END_IF
 ```
 
-> **Note:** In the upcoming version of the Tags library (WIP), the methods `IsOk()`, `Default()`, and `IsErr()` are replaced with `IsTrue()`, `IsFalse()`, and `IsErr()`, and `MatchId()` functionality is replaced with `MatchPrtId()` functionality. This change provides a clearer distinction between a successful comparison (`IsTrue()`), an unsuccessful comparison (`IsFalse()`), and an error condition (`IsErr()`), such as incorrect arguments provided to `TagCmp`.
+> **Note:** In the upcoming version of the Tags library (WIP), the methods `IsOk()`, `Default()`, and `IsErr()` are replaced with `IsTrue()`, `IsFalse()`, and `IsErr()`, and `MatchPrtId()` functionality is replaced with `MatchId()` functionality. This change provides a clearer distinction between a successful comparison (`IsTrue()`), an unsuccessful comparison (`IsFalse()`), and an error condition (`IsErr()`), such as incorrect arguments provided to `TagCmp`.
 
-#### Caching for Performance
+### Caching for Performance
 
 Tags have a `Cache` property that allows storing a `UDINT` value, such as an index in an array. When a tag is "owned" by a collection, this cache enables quick access to the associated object.
 
@@ -212,24 +212,28 @@ Even though both `motor1` and `motor2` are instances of `Motor`, their tags are 
 
 - `Set(tag)`: Initializes the comparison with a base tag.
 - `Match(otherTag)`: Checks if the base tag matches another tag.
-- `MatchId(id)`: Checks if the base tag's ID matches an absolute ID.  
-  > **Note:** In the next version replaced by `MatchPrtId()`.
-- `MatchPrtId(id)`: Checks if the base tag's ID matches some relative ID.  
-  > **Note:** In the next version, this method is removed.
-- `MatchWcdId(id)`: Checks if the base tag's ID matches a relative ID with wildcards.  
-  > **Note:** Introduced in the next version.
+- `MatchId(id)`: Checks if the base tag's ID matches an absolute ID.
+
+  > **Note:** In the next version, `MatchId()` replaces `MatchPrtId()` with updated functionality.
+
+- `MatchWcdId(id)`: Checks if the base tag's ID matches a relative ID with wildcards.
+
+  > **Note:** Introduced in the next version for wildcard matching.
+
 - Logical Operations (Method Chaining):
   - `AndIf(condition)`: Combines conditions with logical AND.
   - `OrIf(condition)`: Combines conditions with logical OR.
   - `XorIf(condition)`: Combines conditions with logical XOR.
 - Result Methods:
-  - `IsOk()`: Returns `TRUE` if the comparison is successful.
-  - `Default()`: Returns `TRUE` if the comparison is not successful.
+  - `IsTrue()`: Returns `TRUE` if the comparison is successful.
+ 
+  > **Note:** Replaces `IsOk()`.
+
+  - `IsFalse()`: Returns `TRUE` if the comparison is not successful.
+
+  > **Note:** Replaces `Default()`.
+
   - `IsErr()`: Returns `TRUE` if there was an error during comparison (e.g., incorrect arguments).
-  - `IsTrue()`: Returns `TRUE` if the comparison is successful.  
-    > **Note:** Introduced in the next version. Replaces `IsOk()`.
-  - `IsFalse()`: Returns `TRUE` if the comparison is not successful.  
-    > **Note:** Introduced in the next version. Replaces `Default()`.
 
 **Behavior of `TagCmp`:**
 
@@ -272,14 +276,15 @@ IF cmp.IsFalse() THEN
 END_IF
 ```
 
-***Example:***
+**Example:**
 
-This example showcases how Stage.Results, Tags, and Stage.Broadcast functionalities come nicely together.
+This example showcases how `Stage.Results`, `Tags`, and `Stage.Broadcast` functionalities come together effectively.
 
-```
+```structured-text
 WHILE IsOk(safety.ShareSignals().GetByPos(i.Next(), iSignal => iSignal)) DO
     cmp.Set(iSignal.Tag);
-    IF cmp.MatchPrtId('StateStart').IsOk() THEN
+    IF cmp.MatchId('StateStart').IsTrue() THEN
+        // Pair the signal with the machine's safety change handler
         iSignal.Pair(machine.GetOnSafetyChange());
         EXIT;
     END_IF
