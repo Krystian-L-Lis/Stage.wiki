@@ -173,5 +173,8 @@
 </details>
 
 <details>
-<summary><strong>Tag</strong></summary>
+<summary><strong><a href="https://github.com/Krystian-L-Lis/Stage/wiki/Tags">Tags</a></strong></summary>
+
+
+
 </details>
