@@ -1,7 +1,8 @@
-
 # Getting Started with the Tags Library
 
 Managing and identifying multiple objects within collections can be challenging. These objects may serve different purposes and have various utilities but still implement the same interface (e.g., `I_ObjectType`), allowing them to be stored in the same collection. When we need to extract or interact with a particular object from this collection, we require an effective identification mechanism.
+
+> **Warning**: The code examples provided are intended to illustrate typical use cases for this library. They focus on demonstrating concepts and usage patterns and may not be syntactically perfect or complete.
 
 ## Common Identification Methods
 
@@ -167,7 +168,7 @@ The `Tag` function block implements the `I_Tag` interface and is what you'll use
 **Example:**
 
 ```structured-text
-FUNDTION_BLOCK Motor
+FUNCTION_BLOCK Motor
 VAR
     motorTag : Tags.Tag;
 END_VAR
@@ -308,7 +309,7 @@ BEGIN
 
     IF _count >= nMax THEN
         InsertMotor := FALSE;
-        RETURN FALSE;
+        RETURN;
     END_IF
 
     // Take ownership of the motor's tag
@@ -350,7 +351,7 @@ BEGIN
         index := iTag.Cache;
         IF index < _count THEN
             GetMotorByTag := _motors[index];
-            REUTURN;
+            RETURN;
         END_IF
     END_IF
 
@@ -397,10 +398,10 @@ BEGIN
             IF _index <> _lastIndex THEN
                 // Move the last motor to the removed spot and rejoin
                 _motors[_index] := _motors[_lastIndex];
-                _motors[_index].Leave(_tagOwner);
-                _motors[_index].Join(_tagOwner, _index);
+                _motors[_index].Tag.Leave(_tagOwner);
+                _motors[_index].Tag.Join(_tagOwner, _index);
             END_IF
-            _motors[lastIndex] := 0;
+            _motors[_lastIndex] := 0;
             _count := _count - 1;
             RemoveMotorByTag := TRUE;
             RETURN; // Success
