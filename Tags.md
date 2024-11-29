@@ -1,8 +1,9 @@
+
 # Getting Started with the Tags Library
 
 Managing and identifying multiple objects within collections can be challenging. These objects may serve different purposes and have various utilities but still implement the same interface (e.g., `I_ObjectType`), allowing them to be stored in the same collection. When we need to extract or interact with a particular object from this collection, we require an effective identification mechanism.
 
-## Common Identification Methods and Their Limitations
+## Common Identification Methods
 
 ### Numerical IDs
 
@@ -85,9 +86,9 @@ ELSE
 END_IF
 ```
 
-> **Note:** In the upcoming version of the Tags library (WIP), the methods `IsOk()`, `Default()`, and `IsErr()` are replaced with `IsTrue()`, `IsFalse()`, and `IsErr()`, and `MatchPrtId()` functionality is replaced with `MatchId()` functionality. This change provides a clearer distinction between a successful comparison (`IsTrue()`), an unsuccessful comparison (`IsFalse()`), and an error condition (`IsErr()`), such as incorrect arguments provided to `TagCmp`.
+> **Note:** In the upcoming version of the Tags library, the methods `IsOk()`, `Default()`, and `IsErr()` are replaced with `IsTrue()`, `IsFalse()`, and `IsErr()`, and `MatchPrtId()` functionality is replaced with `MatchId()` functionality. This change provides a clearer distinction between a successful comparison (`IsTrue()`), an unsuccessful comparison (`IsFalse()`), and an error condition (`IsErr()`), such as incorrect arguments provided to `TagCmp`.
 
-### Caching for Performance
+### Caching
 
 Tags have a `Cache` property that allows storing a `UDINT` value, such as an index in an array. When a tag is "owned" by a collection, this cache enables quick access to the associated object.
 
@@ -115,7 +116,39 @@ END_IF
 
 By caching the index within the tag, you avoid the need to search through the collection each time, improving performance, especially in large systems.
 
-## Core Concepts
+### Uniqueness of Tags
+
+Because each tag is unique, you can confidently compare them knowing that only identical instances will match.
+
+**Example:**
+
+```structured-text
+FUNCTION_BLOCK Motor IMPLEMENTS Tags.I_Tagged
+VAR
+    _tag           : Tags.Tag;
+    A_tagInterface : Tags.A_Tag(_tag, Tag); // Associates _tag with Tag interface
+END_VAR
+
+PROPERTY Tag : Tags.I_Tag
+GET
+    Tag := _tag;
+END_PROPERTY
+```
+
+```structured-text
+VAR
+    motor1 : Motor;
+    motor2 : Motor;
+END_VAR
+
+IF motor1.Tag = motor2.Tag THEN
+    // This will never be true since motor1 and motor2 have unique tags
+END_IF
+```
+
+Even though both `motor1` and `motor2` are instances of `Motor`, their tags are unique, so the comparison will not match unless they reference the same instance.
+
+## Core Members
 
 ### The `I_Tag` Interface
 
@@ -134,6 +167,7 @@ The `Tag` function block implements the `I_Tag` interface and is what you'll use
 **Example:**
 
 ```structured-text
+FUNDTION_BLOCK Motor
 VAR
     motorTag : Tags.Tag;
 END_VAR
@@ -165,48 +199,16 @@ iTag := Tag;
 ```structured-text
 VAR
     Tag     : Tags.Tag;
-    A_iTag  : Tags.A_Tag(Tag, iTag);
+    iTag    : Tags.I_Tag;
+    A_Tag   : Tags.A_Tag(Tag, iTag);
 END_VAR
 ```
 
 In this example, `A_Tag` takes care of associating the `Tag` with its `I_Tag` interface `iTag` within the declaration block.
 
-### Uniqueness of Tags
-
-Because each tag is unique, you can confidently compare them knowing that only identical instances will match.
-
-**Example:**
-
-```structured-text
-FUNCTION_BLOCK Motor IMPLEMENTS Tags.I_Tagged
-VAR
-    _tag           : Tags.Tag;
-    A_tagInterface : Tags.A_Tag(_tag, Tag); // Associates _tag with Tag interface
-END_VAR
-
-PROPERTY Tag : Tags.I_Tag
-GET
-    Tag := _tag;
-END_PROPERTY
-```
-
-```structured-text
-VAR
-    motor1 : Motor;
-    motor2 : Motor;
-    tagCmp : Tags.TagCmp;
-END_VAR
-
-IF tagCmp.Set(motor1.Tag).Match(motor2.Tag).IsTrue() THEN
-    // This will never be true since motor1 and motor2 have unique tags
-END_IF
-```
-
-Even though both `motor1` and `motor2` are instances of `Motor`, their tags are unique, so the comparison will not match unless they reference the same instance.
-
 ### The `TagCmp` Function Block
 
-`TagCmp` allows you to compare tags using method chaining, making your code more readable and expressive.
+`TagCmp` allows you to compare tags using method chaining, making your code more readable.
 
 **Key Methods:**
 
@@ -235,9 +237,7 @@ Even though both `motor1` and `motor2` are instances of `Motor`, their tags are 
 
   - `IsErr()`: Returns `TRUE` if there was an error during comparison (e.g., incorrect arguments).
 
-**Behavior of `TagCmp`:**
-
-- Once you call `IsTrue()`, `IsFalse()`, or `IsErr()`, the result is fixed until you call `Set()` again to start a new comparison. This function block is intended to work as a more advanced `CASE` statement.
+> **Note:** Once you call `IsTrue()`, `IsFalse()`, or `IsErr()`, the result is fixed until you call `Set()` again to start a new comparison. This function block is intended to work as a more advanced `CASE` statement.
 
 **Example:**
 
@@ -275,8 +275,148 @@ IF cmp.IsFalse() THEN
     // No match found
 END_IF
 ```
+### Ownership through `TagOwner`
 
-**Example:**
+Let's consider a collection that manages multiple motors implementing an `I_Motor` interface. We want to efficiently insert and remove motors from the collection and quickly access them using their tags.
+
+#### Defining the MotorCollection
+
+```structured-text
+FUNCTION_BLOCK MotorCollection
+VAR
+    _motors     : ARRAY[0..nMax] OF I_Motor;
+    _count      : UDINT;
+    _tagOwner   : Tags.TagOwner;
+END_VAR
+```
+#### Inserting Motors into the Collection with Ownership
+
+When inserting a motor into the collection, we take ownership of its tag, allowing us to use the tag's cache for fast access.
+
+```structured-text
+METHOD InsertMotor : BOOL
+VAR_INPUT
+    iMotor : I_Motor;
+END_VAR
+VAR
+    index  : UDINT;
+BEGIN
+    IF iMotor = 0 THEN
+        InsertMotor := FALSE;
+        RETURN; // Invalid motor interface
+    END_IF
+
+    IF _count >= nMax THEN
+        InsertMotor := FALSE;
+        RETURN FALSE;
+    END_IF
+
+    // Take ownership of the motor's tag
+    IF Results.IsErr(iMotor.Tag.Join(_tagOwner, _count)) THEN
+        InsertMotor := FALSE;
+        RETURN; // Failed to take ownership
+    END_IF
+
+    // Add the motor to the collection
+    _motors[_count] := iMotor;
+    _count := _count + 1;
+    InsertMotor := TRUE;
+    RETURN;
+END_METHOD
+```
+
+In this method:
+
+- We validate the motor interface and ensure there is space in the collection.
+- We call `iMotor.Tag.Join(_tagOwner, _count)` to take ownership of the motor's tag.
+  - The tag's `Owner` is set to `_tagOwner`.
+  - The tag's `Cache` is set to `_count`, the index where the motor will be stored.
+- We store the motor in the `_motors` array and increment the count.
+
+#### Accessing Motors Using Tags
+
+Since we own the tags and have their cache set, we can access motors directly using their tags.
+
+```structured-text
+METHOD GetMotorByTag : I_Motor
+VAR_INPUT
+    iTag : Tags.I_Tag;
+END_VAR
+VAR
+    index : UDINT;
+BEGIN
+    IF iTag.Owner = _tagOwner.Self THEN
+        // Use the cached index
+        index := iTag.Cache;
+        IF index < _count THEN
+            GetMotorByTag := _motors[index];
+            REUTURN;
+        END_IF
+    END_IF
+
+    // Tag not owned or invalid index; perform linear search
+    FOR index := 0 TO _count - 1 DO
+        IF iTag = _motors[index].Tag THEN
+            GetMotorByTag := _motors[index] 
+            RETURN;
+        END_IF
+    END_FOR
+
+    RETURN; // Motor not found
+END_METHOD
+```
+
+In this method:
+
+- We check if the tag's `Owner` matches our `_tagOwner.Self`.
+- If it does, we use the cached `index` to access the motor directly.
+- If not, we perform a linear search through the collection.
+
+#### Removing Motors from the Collection
+
+When removing a motor, we need to release ownership of its tag and update the collection accordingly.
+
+```structured-text
+METHOD RemoveMotorByTag : BOOL
+VAR_INPUT
+    iTag : Tags.I_Tag;
+END_VAR
+VAR
+    _index     : UDINT;
+    _lastIndex : UDINT;
+BEGIN
+    IF iTag.Owner = _tagOwner.Self THEN
+        // Use the cached index
+        _index := iTag.Cache;
+        IF _index < _count THEN
+            // Release ownership of the tag
+            iTag.Leave(_tagOwner);
+
+            // Remove the motor and compact the array
+            _lastIndex := _count - 1;
+            IF _index <> _lastIndex THEN
+                // Move the last motor to the removed spot and rejoin
+                _motors[_index] := _motors[_lastIndex];
+                _motors[_index].Leave(_tagOwner);
+                _motors[_index].Join(_tagOwner, _index);
+            END_IF
+            _motors[lastIndex] := 0;
+            _count := _count - 1;
+            RemoveMotorByTag := TRUE;
+            RETURN; // Success
+        END_IF
+    END_IF
+
+    // Motor not found
+    RemoveMotorByTag := FALSE;
+    RETURN;
+END_METHOD
+```
+
+
+## Examples
+
+### Example 1: Accessing items within Stage library
 
 This example showcases how `Stage.Results`, `Tags`, and `Stage.Broadcast` functionalities come together.
 
@@ -291,11 +431,11 @@ WHILE IsOk(safety.ShareSignals().GetByPos(i.Next(), iSignal => iSignal)) DO
 END_WHILE
 ```
 
-## Advanced Example: Managing Service States with Tags
+### Example 2: Managing Service States with Tags
 
 Let's explore a practical example that demonstrates how tags can simplify managing service states.
 
-### Scenario
+#### Scenario
 
 You have a service that can be in one of several states:
 
@@ -304,7 +444,7 @@ You have a service that can be in one of several states:
 - **IsConnected**
 - **IsDisconnected**
 
-### Defining a State Structure with Tags
+#### Defining a State Structure with Tags
 
 First, create a structure that holds all possible state tags. With this, we can add more states later if we want, without introducing additional interfaces or properties.
 
@@ -319,7 +459,7 @@ END_STRUCT
 END_TYPE
 ```
 
-### Inside the Service Scope
+#### Inside the Service Scope
 
 Within your service function block:
 
@@ -359,7 +499,7 @@ END_VAR
 END_METHOD
 ```
 
-### Outside the Service Scope
+#### Outside the Service Scope
 
 In your main program or another function block:
 
