@@ -278,7 +278,7 @@ END_IF
 
 **Example:**
 
-This example showcases how `Stage.Results`, `Tags`, and `Stage.Broadcast` functionalities come together effectively.
+This example showcases how `Stage.Results`, `Tags`, and `Stage.Broadcast` functionalities come together.
 
 ```structured-text
 WHILE IsOk(safety.ShareSignals().GetByPos(i.Next(), iSignal => iSignal)) DO
