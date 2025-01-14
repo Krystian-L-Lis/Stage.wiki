@@ -1,10 +1,10 @@
 # `Core`
 
-- `Arg` - Data arguments
-- `Broadcast` - Publisher-Subscriber system
-- `Callable` - Callable interface
-- `Debug` - Debugging system
-- `EC` - Entity-Component system
+- `Arg` - Data arguments _(DONE)
+- `Broadcast` - Publisher-Subscriber system _(DONE)
+- `Callable` - Callable interface _(DONE)
+- `Debug` - Debugging system _(DONE)
+- `EC` - Entity-Component system _(DONE)
 - `Iter` - Iterators
 - `Result` - Result system
 - `Runtime` - Runtime system

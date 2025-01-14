@@ -19,6 +19,7 @@ The library keeps track of **Signal-Receiver pairings** through a globally manag
 
 > **Note**: For instructions on modifying library parameters, refer to [Beckhoff Infosys](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/3470837515.html&id=).
 
+> **Warning**: This library uses **1-based indexing**. Ensure all parameters and queries are set accordingly to avoid errors or unexpected behaviour.
 ## Core Elements
 
 ### `Signal` as the Publisher
@@ -156,8 +157,21 @@ END_VAR
 # Summary
 
 - `Param.SIGNAL_CAP` - maximum number of `Signal` instances.
-- `Param.SIGNAL_CAP` - maximum number of `Signal`-`Receiver` pairings.
+- `Param.RECEIVER_CAP` - maximum number of `Signal`-`Receiver` pairings.
 - `Signal` - Publishes events to paired receivers. Through `Pair`, `Unpair`, `Emit`, `EmitTo`.
 - `Receiver` - Subscribes to signals and handles events via the `I_Callable` interface.
 - `I_Arg` - Provides contextual information for events.
 - `SignalProxy` - Simplifies signal-to-interface assignment during initialization.
+
+Additionally, this library provides:
+- **`ArgList`** - Manages `I_Arg` instances in a list with bounded capacity.
+- **`ArgQueueProxy`** - Assigns `I_MutArgQueue` upon initialization.
+- **`ArgToIRealtArg`** - Casts `I_Arg` to `I_RealArg`.
+- **`ArgToIDwordArg`** - Casts `I_Arg` to `I_DwordArg`.
+- **`ArgToIBoolArg`** - Casts `I_Arg` to `I_BoolArg`.
+- **`I_RealArg`** - Wrapper for `REAL` values with mutability control.
+- **`I_DwordArg`** - Wrapper for `DWORD` values with mutability control.
+- **`I_BoolArg`** - Wrapper for `BOOL` values with mutability control.
+- **`BoolArg`** - Wrapper for `REAL` values with mutability control.
+- **`DwordArg`** - Wrapper for `DWORD` values with mutability control.
+- **`BoolArg`** - Wrapper for `BOOL` values with mutability control.
