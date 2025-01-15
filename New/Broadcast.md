@@ -1,4 +1,4 @@
-# Getting Started
+# Overview
 
 This library implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs. The core principle here is a **separation of concerns**: by decoupling components, the publisher can emit events without needing to know specifics about who or what is receiving them. This setup is particularly useful in modular applications where different parts of the program respond to events independently.
 

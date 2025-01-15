@@ -1,4 +1,4 @@
-# Getting Started with EC Library
+# Overview
 
 **Entity-Component-System (ECS)** is a design pattern widely used in game development, and what is a game if not a real-time system? In ECS, **entities** are unique identifiers that act as identifiers for **components**. Components are stored in a continuous arrays of the same component type which decrease querying time and increase performance. **Systems** operate on these components, processing relevant data without being tightly coupled to specific entities. This is a Data Oriented Design(DOD).
 

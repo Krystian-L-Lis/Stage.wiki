@@ -1,8 +1,56 @@
 # Overview
 
-The `Debug` system streamlines the software development process by providing an easy-to-use mechanism for notifying developers of initialization failures or programming errors. This enables quicker debugging and error resolution without requiring extensive manual intervention. It provides the `DebugMsg` function, which allows associating any function block implementing `I_Debug` with a string value that can be viewed in the IDE. This makes it easy to identify exactly where an error occurred and what caused it, without requiring additional information.
+The `TwinCAT` environment lacks a proper console. `ADSLOGSTR` and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. `Debug` is a tool that provides this functionality. It has a very simple concept: it provides an `I_Debug` interface. Any function block that implements this interface, or other interfaces that extend it, can be sent to the debug buffer as additional context for a debug string. This can then be viewed through the IDE, just as you view any PLC variable. This interface does not provide any additional functionality.
 
-Use `Param.DEBUGMSG_CAP` and `Param.DEBUGSTR_CAP` to set how many messages can be stored in the corresponding ring buffers.
+Additional functions include:
 
-> **Warning**: The examples and use cases provided are for illustrative purposes and may require adaptation to your specific application.
+- `DebugMsg(I_Debug, Str)` - a function that allows sending messages to the buffer.
+- `DebugStr(Str)` - a function that allows sending messages to the buffer without `I_Debug` context.
+- `DebugInfo` - a function block that allows viewing the content of the debug buffers.
+    - `DebugInfo._msg` - `DebugMsg` buffer.
+    - `DebugInfo._str` - `DebugStr` buffer.
+    - `DebugInfo._lastMsgIdx` - the last entry in `DebugInfo._msg`.
+    - `DebugInfo._lastStrIdx` - the last entry in `DebugInfo._str`.
 
+Both buffers are ring buffers, meaning that when they are full, they will wrap to the first position.
+
+**Example:**
+
+```
+PROGRAM Main
+VAR
+	signal		: Signal;
+	entity		: Entity;
+	tag			: Tag('');
+	boolArg		: BoolArg;
+	
+	bInit		: BOOL := TRUE;
+
+	dbgInfo		: DebugInfo;
+END_VAR
+
+IF bInit THEN
+	DebugMsg(signal, 'Any FB...');
+	DebugMsg(tag, '...that implements "I_Debug"...');
+	DebugMsg(boolArg, '...can be sent...');
+	DebugMsg(entity, '...to debug buffer.');
+
+	// Check IDE.
+	// Now "dbgInfo" should contain 4 entries
+	// with a message and corresponding contexts.
+
+	bInit := FALSE;
+END_IF
+```
+
+> **Note:** Use `Param.DEBUGMSG_CAP` and `Param.DEBUGSTR_CAP` to set how many messages can be stored in the corresponding ring buffers. For instructions on modifying library parameters, refer to [Beckhoff Infosys](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/3470837515.html&id=).
+
+> **Warning:** The examples and use cases provided are for illustrative purposes and may require adaptation to your specific application.
+
+# Summary
+
+- `Param.DEBUGSTR_CAP` - maximum number of debug string messages.
+- `Param.DEBUGMSG_CAP` - maximum number of debug contextual messages.
+- `DebugMsg` - register debug message and its context.
+- `DebugStr` - register raw debug message.
+- `DebugInfo` - view debug messages.
