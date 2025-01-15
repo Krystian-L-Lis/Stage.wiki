@@ -490,6 +490,14 @@ A circular queue implementation for managing `I_Arg` with mutation capabilities.
 
 ---
 ### Method: `Pop`
+**Description:** Clears the queue.
+	**Signature**
+```
+METHOD Clear
+```
+
+---
+### Method: `Pop`
 **Description:** Retrieves and removes the next argument from the queue. Advances the tail pointer, ensuring cyclic operation within the queue's capacity.  
 **Results:**
 - **`Ok`** - Returns `I_Arg`.
@@ -547,6 +555,14 @@ PROPERTY Tail : UDINT
 
 ```
 PROPERTY List : I_ArgList  
+```
+
+---
+### Method: `Pop`
+**Description:** Clears the queue.
+	**Signature**
+```
+METHOD Clear
 ```
 
 ---
