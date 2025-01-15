@@ -124,8 +124,6 @@ These functions are:
 - `IsNone` - Check for `None` value.
 - `IsSome` - Check for either success or failure.
 
-> **Note:** A function to check for both `Error` and `None` is missing. Since a suitable name for this function that fits the naming convention hasn't been found, `NOT IsOk` should suffice for now.
-
 The result functions take `Result` as input and optionally output the same result for further processing.
 
 ```structured-text

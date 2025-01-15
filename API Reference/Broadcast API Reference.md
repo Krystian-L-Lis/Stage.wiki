@@ -502,7 +502,6 @@ METHOD Clear
 **Results:**
 - **`Ok`** - Returns `I_Arg`.
 - **`None`** - Returns null, queue empty.
-- **`Err.Idx`** - Returns null, the underlying list empty.  
     **Signature:**
 ```
 METHOD Pop : Result  
@@ -571,7 +570,6 @@ METHOD Clear
 **Results:**
 - **`Ok`** - Successfully retrieves and removes `I_Arg`.
 - **`None`** - Returns null, queue empty.
-- **`Err.Idx`** - Returns null, the underlying list is empty.  
     **Signature:**
 ```
 METHOD Pop : Result  
@@ -618,12 +616,11 @@ END_VAR
 A list implementation for managing `I_Arg`.
 
 ---
-### Method: `Append`
+### Method: `Set`
 **Description:** Adds, updates, or removes an argument in the list at the specified index.  
 **Results:**
 - **`Ok`** - Successfully adds, modifies, or removes an entry.
-- **`None`** - Replacing a null entry with another null entry.
-- **`Err.Ovf`** - Index is out of bounds.  
+- **`Err.Idx`** - Index is out of bounds.  
     **Signature:**
 ```
 METHOD Append : Result  
@@ -639,8 +636,7 @@ END_VAR
 **Description:** Retrieves the `I_Arg` at the specified index.  
 **Results:**
 - **`Ok`** - Successfully retrieves the `I_Arg`.
-- **`Err.Idx`** - The list is empty.
-- **`Err.Ovf`** - Index is out of bounds.  
+- **`Err.Idx`** - Index is out of bounds.  
     **Signature:**
 ```
 METHOD Get : Result  
@@ -678,8 +674,7 @@ A list implementation for managing `I_Arg`.
 **Description:** Retrieves the `I_Arg` at the specified index.  
 **Results:**
 - **`Ok`** - Successfully retrieves the `I_Arg`.
-- **`Err.Idx`** - The list is empty.
-- **`Err.Ovf`** - Index is out of bounds.  
+- **`Err.Idx`** - Index is out of bounds.  
     **Signature:**
 
 ```
@@ -701,11 +696,23 @@ PROPERTY Cap : UDINT
 ```
 
 ---
-### Property: `Length`
-**Description:** Returns the current number of elements in the list.  
-**Signature:**
+# Interface: `I_MutArgList`
+### Description
+A list implementation for managing `I_Arg`.
+
+---
+### Method: `Set`
+**Description:** Adds, updates, or removes an argument in the list at the specified index.  
+**Results:**
+- **`Ok`** - Successfully adds, modifies, or removes an entry.
+- **`Err.Idx`** - Index is out of bounds.  
+    **Signature:**
 ```
-PROPERTY Length : UDINT  
+METHOD Append : Result  
+VAR_INPUT  
+    iArg   : I_Arg;  
+    nIndex : UDINT;  
+END_VAR  
 ```
 
 ---
