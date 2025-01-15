@@ -22,6 +22,19 @@ TYPE Str : STRING(255); END_TYPE
 Keeps various formatting functions under one program to namespace pollution.
 
 ---
+### Method: `Fmt`
+**Description:** Formats a string using Tc2_Utilities.FB_FormatString with a single argument. This covers all kinds of number formatting.
+
+**Signature:**
+```
+METHOD Fmt : Str
+VAR_INPUT
+	sFormat			: Str; // Format. Check Format Specification on Beckhoff infosys.
+	tcArg			: Tc2_Utilities.T_Arg;
+END_VAR
+```
+
+---
 ### Method: `Padding`
 **Description:** Adds padding to an input string. The user can provide the amount of padding on both sides and the character that will be used for this operation.
 

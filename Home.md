@@ -9,9 +9,9 @@
 - `EC` - Entity-Component system _(DONE)
 - `Iter` - Iterators _(DONE)_
 - `Result` - Result system _(DONE)_
-- `Runtime` - Runtime system
+- `Runtime` - Runtime system _(DONE)_
 - `State` - State Pattern
-- `Strings` - Operations on strings
+- `Strings` - Operations on strings _(DONE)_
 - `Tags` - Object Identification
 
 ## `Utils`
