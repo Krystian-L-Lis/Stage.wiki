@@ -17,6 +17,40 @@ TYPE Str : STRING(255); END_TYPE
 ```
 
 ---
+# Program: `Strf
+### Description
+Keeps various formatting functions under one program to namespace pollution.
+
+---
+### Method: `Padding`
+**Description:** Adds padding to an input string. The user can provide the amount of padding on both sides and the character that will be used for this operation.
+
+**Signature:**
+```
+METHOD Padding : Str
+VAR_INPUT
+    sValue       : Str;  // The original string
+    nLeftPadding : USINT := 0; // Number of padding characters to add to the left
+    nRightPadding: USINT := 0; // Number of padding characters to add to the right
+    sFillChar    : Ch := ' ';  // Character used for padding
+END_VAR
+```
+
+---
+### Method: `SimpleTime`
+**Description:** Formats a time variable for better readability using the format `000d 00h 00m 00s 000ms`. The user can specify a minimum and maximum unit to display. The maximum unit is “soft,” meaning if the input value exceeds that unit, the formatter will automatically include the next unit.
+
+**Signature:**
+```
+METHOD SimpleTime : Str
+VAR_INPUT
+    tValue   : TIME;  // Time value to convert
+    sMinUnit : Str := 'MS'; // Minimum unit (e.g., MS, S, M, H, D)
+    sMaxUnit : Str := 'S';  // Maximum unit (e.g., MS, S, M, H, D)
+END_VAR
+```
+
+---
 # Function Block: `Strb`
 ### Description
 A string builder utility that allows for manipulation of a string up to 255 characters. Implements the `I_Strb` interface for method chaining.
@@ -200,193 +234,6 @@ END_VAR
 VAR_OUTPUT  
     sLeft  : Strb;  
     sRight : Strb;  
-END_VAR  
-```
-
----
-# Function: `MatchSymPathPattern`
-### Description
-Returns whether the symbol's path matches the provided pattern. Supports wildcards (`*`) that can cover multiple segments.  
-**Example pattern:** `*.functionBlock.*.bBool`
-### Results
-- **`Ok`** - Path matches the pattern.
-- **`None`** - Path does not match the pattern.
-### Signature
-```
-FUNCTION MatchSymPathPattern : Result  
-VAR_INPUT  
-    sAddress : Str;  // The symbol's path to evaluate  
-    sPattern : Str;  // The pattern to match against  
-END_VAR  
-```
-
----
-
-# Function Block: `SymPath`
-### Description
-Manages symbolic paths, supporting segment-based navigation, validation, and modification.  
-**Example path:** `MAIN.functionBlock.5.bBool`
-
----
-### Method: `AddNext`
-**Description:** Adds a new segment to the path after the current segment.
-**Results:**
-
-- **`Ok`** - Segment added successfully.
-- **`None`** - Invalid segment or operation.
-**Signature:**
-```
-METHOD AddNext : Result  
-VAR_INPUT  
-    sToAdd : Str;  // Segment to add  
-END_VAR  
-```
-
----
-### Method: `AddPrev`
-**Description:** Adds a new segment to the path before the current segment.
-**Results:**
-- **`Ok`** - Segment added successfully.
-- **`None`** - Invalid segment or operation.
-**Signature:**
-
-```
-METHOD AddPrev : Result  
-VAR_INPUT  
-    sToAdd : Str;  // Segment to add  
-END_VAR  
-```
-
----
-### Method: `Get`
-**Description:** Retrieves the current segment from the path.
-**Results:**
-- **`Ok`** - Segment retrieved successfully.
-- **`None`** - No segment found.
-**Signature:**
-```
-METHOD Get : Result  
-VAR_OUTPUT  
-    sSeg : Str;  // Current segment  
-END_VAR  
-```
-
----
-### Method: `Next`
-**Description:** Moves to the next segment in the path and retrieves it.
-**Results:**
-- **`Ok`** - Next segment retrieved successfully.
-- **`None`** - No next segment exists.
-**Signature:**
-```
-METHOD Next : Result  
-VAR_OUTPUT  
-    sSeg : Str;  // Next segment  
-END_VAR  
-```
-
----
-### Method: `Peek`
-**Description:** Retrieves the next segment without moving the segment pointer.
-**Results:**
-- **`Ok`** - Next segment retrieved successfully.
-- **`None`** - No next segment exists.
-**Signature:**
-```
-METHOD Peek : Result  
-VAR_OUTPUT  
-    sSeg : Str;  // Next segment  
-END_VAR  
-```
----
-### Method: `PeekBack`
-**Description:** Retrieves the previous segment without moving the segment pointer.
-**Results:**
-
-- **`Ok`** - Previous segment retrieved successfully.
-- **`None`** - No previous segment exists.
-**Signature:**
-```
-METHOD PeekBack : Result  
-VAR_OUTPUT  
-    sSeg : Str;  // Previous segment  
-END_VAR  
-```
-
----
-### Method: `Prev`
-**Description:** Moves to the previous segment in the path and retrieves it.
-**Results:**
-
-- **`Ok`** - Previous segment retrieved successfully.
-- **`None`** - No previous segment exists.
-**Signature:**
-```
-METHOD Prev : Result  
-VAR_OUTPUT  
-    sSeg : Str;  // Previous segment  
-END_VAR  
-```
-
----
-### Method: `Read`
-**Description:** Reads and returns the entire symbolic path as a string.
-**Signature:**
-
-```
-METHOD Read : Str  
-```
-
----
-### Method: `RemoveAndNext`
-**Description:** Removes the current segment and moves to the next segment.
-**Results:**
-
-- **`Ok`** - Segment removed successfully.
-- **`None`** - No segment to remove.
-**Signature:**
-```
-METHOD RemoveAndNext : Result  
-```
-
----
-### Method: `RemoveAndPrev`
-**Description:** Removes the current segment and moves to the previous segment.
-**Results:**
-
-- **`Ok`** - Segment removed successfully.
-- **`None`** - No segment to remove.
-**Signature:**
-```
-METHOD RemoveAndPrev : Result  
-```
-
----
-### Method: `Set`
-**Description:** Sets the symbolic path to a new value and validates its correctness.
-**Results:**
-- **`Ok`** - Path set successfully.
-- **`None`** - Invalid path.
-**Signature:**
-```
-METHOD Set : Result  
-VAR_INPUT  
-    sNewPath : Str;  // New path to set  
-END_VAR  
-```
-
----
-### Method: `Swap`
-**Description:** Replaces the current segment with a new segment.
-**Results:**
-- **`Ok`** - Segment replaced successfully.
-- **`None`** - Invalid segment or operation.
-**Signature:**
-
-```
-METHOD Swap : Result  
-VAR_INPUT  
-    sToSwap : Str;  // New segment to replace the current segment  
 END_VAR  
 ```
 
