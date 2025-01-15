@@ -489,7 +489,7 @@ PROPERTY List : I_ArgList
 A circular queue implementation for managing `I_Arg` with mutation capabilities.
 
 ---
-### Method: `Pop`
+### Method: `Clear`
 **Description:** Clears the queue.
 	**Signature**
 ```
@@ -558,7 +558,7 @@ PROPERTY List : I_ArgList
 ```
 
 ---
-### Method: `Pop`
+### Method: `Clear`
 **Description:** Clears the queue.
 	**Signature**
 ```
