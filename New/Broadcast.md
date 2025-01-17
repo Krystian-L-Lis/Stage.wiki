@@ -164,6 +164,10 @@ END_VAR
 - `SignalProxy` - Simplifies signal-to-interface assignment during initialization.
 
 Additionally, this library provides:
+- `GetSignal` - Retrieves specific `I_Signal` from `I_Entity` on its `Id`. Supports wildcards.
+- `GetReceiver` - Retrieves specific `I_Receiver` from `I_Entity` on its `Id`. Supports wildcards.
+- `ICompToISignal` - Converts `I_Component` to `I_Signal`.
+- `ICompToIRec` - Converts `I_Component` to `I_Receiver`.
 - **`ArgList`** - Manages `I_Arg` instances in a list with bounded capacity.
 - **`ArgQueueProxy`** - Assigns `I_MutArgQueue` upon initialization.
 - **`ArgToIRealtArg`** - Casts `I_Arg` to `I_RealArg`.

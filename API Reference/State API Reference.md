@@ -221,7 +221,7 @@ PROPERTY Owner : I_Entity
 ---
 # Function Block: `State`
 ### Description
-An abstract representation of a system state, providing the foundation for implementing state-specific behavior.
+An abstract representation of a system state, providing the foundation for implementing state-specific behaviour.
 
 ---
 ### Property: `Owner`
