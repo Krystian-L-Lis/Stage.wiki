@@ -1,8 +1,7 @@
 ### **Guide
 
 1. **Rationale**  
-    Explains the motivation behind the library and its philosophy.
-	    Also check: Conventions.
+    Explains the motivation behind the library and its philosophy. Also check: Conventions.
     
 2. **Debug**  
     Introduces tools for structured logging, debugging, and context-aware messaging.
