@@ -6,7 +6,7 @@ Explains the motivation behind the library and its philosophy. Also check: Conve
 ### 2. [Debug](https://github.com/Krystian-L-Lis/Stage/wiki/2.-Debug)
 Introduces tools for structured logging, debugging, and context-aware messaging.
 
-### 3. [Core Tools: Result and Iter](https://github.com/Krystian-L-Lis/Stage/wiki/3.-Result-and-Iter)
+### 3. [Core Tools: Result and Iter](https://github.com/Krystian-L-Lis/Stage/wiki/3.-Iter-and-Result)
 Describes the lightweight error handling system (Result) and simplifies loop management with Iter.
 
 ### 4. [Runtime](https://github.com/Krystian-L-Lis/Stage/wiki/4.-Runtime)
@@ -24,7 +24,7 @@ Highlights the identification mechanism for EC and path-based reflection.
 ### 8. [Broadcast](https://github.com/Krystian-L-Lis/Stage/wiki/8.-Broadcast)
 Describes decoupled, event-driven communication with Signal and Receiver.
 
-### 9. [States](https://github.com/Krystian-L-Lis/Stage/wiki/9.-States)
+### 9. [States](https://github.com/Krystian-L-Lis/Stage/wiki/9.-State)
 Outlines the modular state pattern for predictable and scalable system behaviour.
 
 ### 10. [Example Project](https://github.com/Krystian-L-Lis/Stage/wiki/10.-Example-Project)
