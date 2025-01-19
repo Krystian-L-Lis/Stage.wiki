@@ -1,6 +1,6 @@
 ### **Guide**
 
-1. **[[Rationale](https://github.com/Krystian-L-Lis/Stage/wiki/2.-Rationale)](https://github.com/Krystian-L-Lis/Stage/wiki/2.-Rationale)**  
+1. **[Rationale](https://github.com/Krystian-L-Lis/Stage/wiki/2.-Rationale)**  
     Explains the motivation behind the library and its philosophy. Also check: Conventions.
     
 2. **[[Debug](https://github.com/Krystian-L-Lis/Stage/wiki/Debug)](https://github.com/Krystian-L-Lis/Stage/wiki/Debug)**  
