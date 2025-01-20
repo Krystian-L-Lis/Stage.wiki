@@ -41,3 +41,5 @@ Walks through a real-world project that combines all features of the library.
 - [Strings](https://github.com/Krystian-L-Lis/Stage/wiki/Strings-API-Reference): String builder and formatter utilities.
 - [Tags](https://github.com/Krystian-L-Lis/Stage/wiki/Tags-API-Reference): Tools for identification and reflection.
 - [Utils](https://github.com/Krystian-L-Lis/Stage/wiki/Utils-API-Reference): Miscellaneous helper functions and utilities.
+
+### 12. [Changelog](https://github.com/Krystian-L-Lis/Stage/wiki/10.-Example-Project)
