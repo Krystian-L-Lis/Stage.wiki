@@ -165,10 +165,14 @@ Enables pairing with receivers and emitting but does not support casting to `I_C
 
 ---
 ### Method: `Emit`
-**Description:** Emits an argument through the signal's broadcasting system. If no argument is provided, it defaults to emitting the associated tag.  
+**Description:** Emits an argument through the signal's broadcasting system. If no argument is provided, it defaults to emitting the associated tag.
+**Results:**
+- **`Ok`** - Emission successful.
+- **`Err.InfLoop`** - A recursive call - potential infinite loop.
+  
 **Signature:**
 ```
-METHOD Emit  
+METHOD Emit : Result 
 VAR_INPUT  
     iArg : I_Arg := 0;  
 END_VAR  
@@ -179,7 +183,9 @@ END_VAR
 **Description:** Emits an argument to a specified receiver.  
 **Results:**
 - **`Ok`** - Emission successful.
-- **`Err.Itf0`** - Invalid receiver interface.  
+- **`Err.Itf0`** - Invalid receiver interface.
+- **`Err.InfLoop`** - A recursive call - potential infinite loop.
+
     **Signature:**
 ```
 METHOD EmitTo : Result  
@@ -293,10 +299,13 @@ Represents a signal node within the broadcast system. Enables the emission of ev
 
 ---
 ### Method: `Emit`
-**Description:** Emits an argument through the signal's broadcasting system. Defaults to emitting the associated tag if no argument is provided.  
+**Description:** Emits an argument through the signal's broadcasting system. Defaults to emitting the associated tag if no argument is provided.
+**Results:**
+- **`Ok`** - Emission successful.
+- **`Err.InfLoop`** - A recursive call - potential infinite loop. 
 **Signature:**
 ```
-METHOD Emit  
+METHOD Emit : Result
 VAR_INPUT  
     iArg : I_Arg := 0;  
 END_VAR  
@@ -307,7 +316,8 @@ END_VAR
 **Description:** Emits an argument to a specified receiver.  
 **Results:**
 - **`Ok`** - Emission successful.
-- **`Err.Itf0`** - Invalid receiver interface.  
+- **`Err.Itf0`** - Invalid receiver interface. 
+- **`Err.InfLoop`** - A recursive call - potential infinite loop.
     **Signature:**
 ```
 METHOD EmitTo : Result  
