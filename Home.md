@@ -6,7 +6,7 @@ Explains the motivation behind the library and its philosophy. Also check: [Conv
 ### 2. [Debug](https://github.com/Krystian-L-Lis/Stage/wiki/Debug)
 Introduces tools for structured logging, debugging, and context-aware messaging.
 
-### 3. [Result and Iter](https://github.com/Krystian-L-Lis/Stage/wiki/IterandResult)
+### 3. [Result and Iter](https://github.com/Krystian-L-Lis/Stage/wiki/Result-And-Iter)
 Describes the lightweight error handling system (Result) and simplifies loop management.
 
 ### 4. [Runtime](https://github.com/Krystian-L-Lis/Stage/wiki/Runtime)
