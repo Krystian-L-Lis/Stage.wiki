@@ -6,7 +6,7 @@ Let's imagine a hotel with multiple rooms, each equipped with its own heating te
 The state diagram below illustrates how the `HeatingEntity` interacts with both the `SafetyEntity` and `RoomEntity`, showing the transitions between states and their interconnections.
 
 **State diagram: `HeatingEntity`**
-[![Heating Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Heating.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Heating.png)
+[![Heating Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Heating.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Heating.png)
 *Click to open in a new window for better resolution.*
 
 The `HeatingEntity` is structured into three key scopes that govern its operational behaviour:
@@ -64,7 +64,7 @@ The `RoomEntity` is an **abstract entity**, designed to support various room con
 
 **State diagram: `RoomEntity`**  
 **State diagram: `RoomEntity`**  
-[![Room Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Room.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Room.png)  
+[![Room Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Room.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Room.png)  
 *Click to open in a new window for better resolution.*
 
 The `RoomEntity` comprises two scopes: **DisabledScope** and **FaultScope**, which function similarly to those in the `HeatingEntity`.
@@ -94,7 +94,7 @@ The `RoomEntity` transitions through several key operational states:
 The `SafetyEntity` is responsible for safe operation by monitoring EStops and managing system recovery.
 
 **State diagram: `SafetyEntity`**  
-[![Safety Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Safety.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Safety.png)  
+[![Safety Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Safety.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Safety.png)  
 *Click to open in a new window for better resolution.*
 
 ### Core Operational States
