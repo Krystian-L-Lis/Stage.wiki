@@ -6,7 +6,7 @@ PLC programming is a domain with unique challenges. It’s common to see widely 
 
 The framework is inspired by game engines like Unity or Godot. After all, what is a real-time system if not a game? A typical game targeting 60 frames per second operates with an execution window of approximately 16.67 milliseconds per frame. In this time it handles multiple tasks: logic, rendering, physics simulation, and more. In comparison, PLC programs operating on a similar task length do significantly less within this time. Since rendering and simulation are unnecessary, the execution window is entirely dedicated to logic. This leaves room for framework-related logic, which modern IPCs can easily handle without sacrificing performance.
 
-FAANG and other major companies invest heavily in **open-source projects** like TensorFlow, React and Apache Kafka. Open source allows engineers worldwide to contribute to and maintain a shared codebase, reducing development and maintenance costs. It also helps engineers familiarise themselves with these technologies before joining these companies, significantly lowering training overhead. The fragmented automation field could benefit from a similar mindset, encouraging standardization and collaboration.
+FAANG and other major companies invest heavily in **open-source projects** like TensorFlow, React and Apache Kafka. Open source allows engineers worldwide to contribute to and maintain a shared codebase, reducing development and maintenance costs. It also helps engineers familiarise themselves with these technologies before joining these companies, significantly lowering training overhead. The fragmented automation field could benefit from a similar mindset.
 
 # Key Principles
 
