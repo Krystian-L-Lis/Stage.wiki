@@ -54,3 +54,11 @@ END_IF
 - `DebugMsg` - register debug message and its context.
 - `DebugStr` - register raw debug message.
 - `DebugInfo` - view debug messages.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Conventions">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Result-and-Iter">Next &gt;</a>
+</p>
