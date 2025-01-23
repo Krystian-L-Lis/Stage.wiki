@@ -185,5 +185,5 @@ Additionally, this framework provides:
 <p align="center">
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Tags">&lt; Previous</a> | 
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
-  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/States">Next &gt;</a>
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/State">Next &gt;</a>
 </p>
