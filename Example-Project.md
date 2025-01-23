@@ -121,3 +121,6 @@ The `SafetyEntity` is responsible for safe operation by monitoring EStops and ma
 
 ### Adding new room type
 
+---
+
+
