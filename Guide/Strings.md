@@ -95,3 +95,11 @@ sOutput := Strf.SimpleTime(tInput, 'S', 'M');
 - `Strf` - A collection of string formatting functions.
 - `Str` - Alias for `String(255)` .
 - `Ch` - Alias for `String(1)` .
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Entities-and-Components">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Strings">Next &gt;</a>
+</p>
