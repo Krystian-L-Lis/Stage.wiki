@@ -1,3 +1,5 @@
+These are the conventions used in the provided examples, and the framework in general.
+
 # Primitives and Basic Types
 
 To align with existing Beckhoff conventions, this framework continues to use Hungarian notation for primitive types. The conventions are as follows:
