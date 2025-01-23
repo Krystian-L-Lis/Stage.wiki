@@ -173,3 +173,11 @@ Additionally, this framework provides:
 - `StateManagerProxy` - Caches the `I_StateManager` instance.
 - `ICompToIState` - Converts `I_Component` to `I_State`.
 - `StateProxy` - Caches the `I_State` instance.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Broadcast">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Next &gt;</a>
+</p>
