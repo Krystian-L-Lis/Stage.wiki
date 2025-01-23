@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a>
+</p>
+
 # Function: `GetReceiver`
 ### Description
 Searches an `I_Entity` for an `I_Receiver` component matching the provided ID pattern.
