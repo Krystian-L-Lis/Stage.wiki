@@ -123,4 +123,8 @@ The `SafetyEntity` is responsible for safe operation by monitoring EStops and ma
 
 ---
 
-
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/State">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  Next >
+</p>
