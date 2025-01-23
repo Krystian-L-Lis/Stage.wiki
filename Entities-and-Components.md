@@ -129,3 +129,11 @@ Additionally, this framework provides:
 - `CompList` - an managed array of `I_Component`.
 - `GetOwner` - an function to find `I_Component`'s owner.
 - `RegComp` - Registers a component within an `Entity`.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Entities-and-Components">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Strings">Next &gt;</a>
+</p>
