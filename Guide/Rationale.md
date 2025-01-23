@@ -141,3 +141,9 @@ If these limits are exceeded during execution, the system will return an error v
 The algorithms governing memory assignments within the **Stage** are designed to greedily save space. Unlike traditional allocators that might double the size of allocations to accommodate growth, **Stage** increases the reserved space for an entity or signal by a single element when needed. This approach minimises memory overhead and reduces the time required to check for free space.
 
 This design decision assumes that, especially in systems like the **Entity subsystem**, the internal memory layout will not change significantly after initial setup. Perhaps there may be a time when this will change, but for now it is a valid approach. By focusing on a **static and stable layout**, the system avoids the need for constant optimisation of its internal structure.
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Conventions">Next &gt;</a>
+</p>
