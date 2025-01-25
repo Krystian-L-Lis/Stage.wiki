@@ -118,6 +118,23 @@ The `SafetyEntity` is responsible for safe operation by monitoring EStops and ma
 
 **HMI**  
 [![HMI: Safety Stop](https://github.com/Krystian-L-Lis/Stage/wiki/Images/HMI/HMI.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/HMI/HMI.png)  
+The HMI shown above has been created using **TwinCAT HMI PLC (TF1800/TF1810).**
+
+1. Click **`Safety Ok`** to simulate the Emergency Stop button state. Green (`TRUE`) indicates that the EStops are OK.
+2. The system may display a status text that explains the current state and the requirements for transition. It may also change colour depending on the system state.
+3. When **`Safety Ok`** is `TRUE`, the Reset button should appear. Click it to reset the safety and trigger the Safety Restart event.
+4. **Heating system settings:** Operators can change these values to adjust temperature and pressure thresholds.
+5. **Burner Overload, Burner, Pump Overload, Pump** – These indicators show whether the corresponding inputs are `TRUE` or `FALSE`. For simulation purposes, they are clickable to manually trigger faults such as an overload.
+6. **Heating system universal button:** In fault state, it functions as a reset button; in disabled state, it enables the system; in a Safety Stop state, the button is inactive. In any other state, it disables the system.
+7. **Simulation parameters:** The tick value (in milliseconds) determines how often the simulation values are updated. The tick can also be toggled off to disable the simulation.
+8. Each room has its own control frame, displaying various information and settings related to the given room.
+9. **Fault reset button:** Used to reset the room to an idle state if it is in a fault state. It only appears when a fault occurs.
+10. **Enable/Disable button:** Allows the user to enable or disable the room manually.
+11. **Room timeout setting:** Specifies the maximum time allowed for the heating state to complete its process.
+12. **Heating indicator:** Displays whether the room is currently being heated by the system.
+13. **Demand-based heating setting:** These options are available if the room entity includes an on-demand heating component.
+14. **Low-temperature heating setting:** These options are available if the room entity includes a low-temperature component.
+15. **Room information display:** Shows demand timeout, current temperature, and any additional room-specific information.
 
 ### Program overview
 
