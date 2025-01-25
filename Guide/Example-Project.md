@@ -63,7 +63,6 @@ Apart from the core heating cycle, the system includes states that address broad
 The `RoomEntity` is an **abstract entity**, designed to support various room configurations within the heating system. Different rooms may operate under unique modes, heating strategies, and control logic. The state diagram below illustrates the structure and interactions within the `RoomEntity`, highlighting state transitions and its connection with the `HeatingEntity`.
 
 **State diagram: `RoomEntity`**  
-**State diagram: `RoomEntity`**  
 [![Room Entity](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Room.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/Diagrams/Room.png)  
 *Click to open in a new window for better resolution.*
 
@@ -113,9 +112,12 @@ The `SafetyEntity` is responsible for safe operation by monitoring EStops and ma
     - Checks if E-Stops are still triggered.
     - If all E-Stops are cleared, the system transitions to `SafeRun`. Otherwise, it returns to `SafeStop`.
 
-## PLC Project Overview
+## PLC Project
 
-### Working example
+### HMI Overview
+
+**HMI**  
+[![HMI: Safety Stop](https://github.com/Krystian-L-Lis/Stage/wiki/Images/HMI/HMI.png)](https://github.com/Krystian-L-Lis/Stage/wiki/Images/HMI/HMI.png)  
 
 ### Program overview
 
