@@ -237,3 +237,11 @@ Additionally, this framework provides:
 - `TagProxy`- Simplifies tag-to-interface assignment during initialization.
 - `TagPath` - Manages path, supporting segment-based navigation, validation, and modification.
 - `MatchTagPathPattern` - Returns whether the symbol's path matches the provided pattern.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Strings">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Broadcast">Next &gt;</a>
+</p>

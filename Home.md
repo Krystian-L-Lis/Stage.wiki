@@ -34,7 +34,7 @@ Walks through a real-world project that combines all features of the library.
 
 - [Broadcast](https://github.com/Krystian-L-Lis/Stage/wiki/API-Broadcast): Methods for event-driven programming.
 - [Debug](https://github.com/Krystian-L-Lis/Stage/wiki/API-Debug): Tools for logging and troubleshooting.
-- [EC](https://github.com/Krystian-L-Lis/Stage/wiki/API-EC): APIs for entities, components, and object management.
+- [Entities and Components](https://github.com/Krystian-L-Lis/Stage/wiki/API-Entities-and-Components): APIs for entities, components, and object management.
 - [Result and Iter](https://github.com/Krystian-L-Lis/Stage/wiki/API-Result-and-Iter): Core tools for error handling and iteration.
 - [Runtime](https://github.com/Krystian-L-Lis/Stage/wiki/API-Runtime): Initialisation and cyclic execution tools.
 - [State](https://github.com/Krystian-L-Lis/Stage/wiki/API-State): State management and transition APIs.

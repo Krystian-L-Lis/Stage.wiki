@@ -1,3 +1,5 @@
+These are the conventions used in the provided examples, and the framework in general.
+
 # Primitives and Basic Types
 
 To align with existing Beckhoff conventions, this framework continues to use Hungarian notation for primitive types. The conventions are as follows:
@@ -48,3 +50,11 @@ Loop iterators (`i`, `j`, `k`, `l`) do not follow Hungarian notation.
 - Use the prefix `on` for receivers (event handlers).
 - Use the suffix `Event` for signals.
 - Use name `_this : Entity;` if there is only one `Entity` instance in the scope.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Rationale">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Debug">Next &gt;</a>
+</p>

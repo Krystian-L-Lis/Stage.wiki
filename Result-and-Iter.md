@@ -168,3 +168,11 @@ END_CASE
 - `IsNone` -  Checks for neutral (`None`) values in `Result`.
 - `IsSome` - Checks for non-neutral (`Ok` or `Err`) values in `Result`.
 - `Iter` - Wrapper over `UDINT` for 1-based iteration with methods (`Next`, `Prev`, `Peek`, etc.).
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Debug">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Runtime">Next &gt;</a>
+</p>

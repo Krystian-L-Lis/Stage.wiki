@@ -179,3 +179,11 @@ Additionally, this framework provides:
 - **`BoolArg`** - Wrapper for `REAL` values with mutability control.
 - **`DwordArg`** - Wrapper for `DWORD` values with mutability control.
 - **`BoolArg`** - Wrapper for `BOOL` values with mutability control.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Tags">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/State">Next &gt;</a>
+</p>

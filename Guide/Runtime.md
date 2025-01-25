@@ -138,3 +138,11 @@ That's all! There is no need to modify any parameters. Everything works without 
 - `Init` - Executes a function block during the first program iteration.
 - `I_Init` - Interface for function blocks requiring initialization.
 - `Runtime` - Core function block managing cyclic execution and initialization.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Result-and-Iter">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Entities-and-Components">Next &gt;</a>
+</p>

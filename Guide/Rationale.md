@@ -6,7 +6,7 @@ PLC programming is a domain with unique challenges. It’s common to see widely 
 
 The framework is inspired by game engines like Unity or Godot. After all, what is a real-time system if not a game? A typical game targeting 60 frames per second operates with an execution window of approximately 16.67 milliseconds per frame. In this time it handles multiple tasks: logic, rendering, physics simulation, and more. In comparison, PLC programs operating on a similar task length do significantly less within this time. Since rendering and simulation are unnecessary, the execution window is entirely dedicated to logic. This leaves room for framework-related logic, which modern IPCs can easily handle without sacrificing performance.
 
-FAANG and other major companies invest heavily in **open-source projects** like TensorFlow, React and Apache Kafka. Open source allows engineers worldwide to contribute to and maintain a shared codebase, reducing development and maintenance costs. It also helps engineers familiarise themselves with these technologies before joining these companies, significantly lowering training overhead. The fragmented automation field could benefit from a similar mindset, encouraging standardization and collaboration.
+FAANG and other major companies invest heavily in **open-source projects** like TensorFlow, React and Apache Kafka. Open source allows engineers worldwide to contribute to and maintain a shared codebase, reducing development and maintenance costs. It also helps engineers familiarise themselves with these technologies before joining these companies, significantly lowering training overhead. The fragmented automation field could benefit from a similar mindset.
 
 # Key Principles
 
@@ -141,3 +141,9 @@ If these limits are exceeded during execution, the system will return an error v
 The algorithms governing memory assignments within the **Stage** are designed to greedily save space. Unlike traditional allocators that might double the size of allocations to accommodate growth, **Stage** increases the reserved space for an entity or signal by a single element when needed. This approach minimises memory overhead and reduces the time required to check for free space.
 
 This design decision assumes that, especially in systems like the **Entity subsystem**, the internal memory layout will not change significantly after initial setup. Perhaps there may be a time when this will change, but for now it is a valid approach. By focusing on a **static and stable layout**, the system avoids the need for constant optimisation of its internal structure.
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Conventions">Next &gt;</a>
+</p>

@@ -2,7 +2,7 @@
 
 The **Entity-Component** architecture in this library differs significantly from the standard **Entity-Component-System (ECS)** setup. Typically, an ECS stores its components as raw data in arrays dedicated to each component type, rather than as pointers. Systems(essentially functions) then operate on these components in a decoupled manner.
 
-This approach, simplifies things by storing pointers to components within one flat array, with each index corresponding to a specific entity. The primary similarities between this EC and the traditional ECS lie in their naming conventions and the use of the composition pattern. This design also avoids dynamic memory allocation, meaning entities cannot add or remove components once they’ve been initialised. Additionally, many components in our framework assume roles typically handled by systems, performing actions instead of merely holding data. The main objective is to maintain **loose coupling** between entities, freeing developers from architectural complexities and allowing them to focus more on implementing business logic.
+The approach eployed in this framework, simplifies things by storing pointers to components within one flat array, with each index corresponding to a specific entity. The primary similarities between this EC and the traditional ECS lie in their naming conventions and the use of the composition pattern. This design also avoids dynamic memory allocation, meaning entities cannot add or remove components once they’ve been initialised. Additionally, many components in our framework assume roles typically handled by systems, performing actions instead of merely holding data. The main objective is to maintain **loose coupling** between entities, freeing developers from architectural complexities and allowing them to focus more on implementing business logic.
 
 > **Warning**: The code examples provided are intended to illustrate typical use cases for this framework. They focus on demonstrating concepts and usage patterns and may not be syntactically correct.
 ## Purpose and Use cases
@@ -129,3 +129,11 @@ Additionally, this framework provides:
 - `CompList` - an managed array of `I_Component`.
 - `GetOwner` - an function to find `I_Component`'s owner.
 - `RegComp` - Registers a component within an `Entity`.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Runtime">&lt; Previous</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Strings">Next &gt;</a>
+</p>
