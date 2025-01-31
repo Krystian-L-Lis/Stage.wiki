@@ -10,58 +10,6 @@ FAANG and other major companies invest heavily in **open-source projects** like 
 
 # Key Principles
 
-## **Components Composition**
-
-Inheritance often leads to rigid hierarchies that oftentimes are difficult to refactor without introducing breaking changes. The solution lies in adopting **composition over inheritance**. Instead of relying on vertical inheritance, program structures should be designed horizontally. Function blocks, or even structs, could be composed of modular behaviours and elements rather than inheriting them.
-
-**Example:**
-```structured-text
-FUNCTION_BLOCK composedFb IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
-    VAR
-        _exe      : Execute(THIS^);
-        _init     : Init(THIS^);
-        _rec      : Receiver(THIS^);
-        _custom   : Custom(THIS^);
-
-        _logic        : SomeLogic;
-        _otherLogic   : SomeLogic2;
-    END_VAR
-END_FUNCTION_BLOCK
-```
-
-In this example:
-
-- The function block `composedFb` implements multiple behaviours (`I_Execute`, `I_Init`, `I_Receiver`, `I_Custom`) through interfaces and **delegate** their execution to corresponding function blocks.
-- The specific behaviours are encapsulated as components (`_exe`, `_init`, `_rec`, `_custom`), allowing each to be customised or replaced independently.
-
-If a similar function block is needed, with slight variations in logic, it can be achieved effortlessly by composing different components:
-
-```structured-text
-FUNCTION_BLOCK composedFb2 IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
-    VAR
-        _exe      : Execute(THIS^);
-        _init     : Init(THIS^);
-        _rec      : Receiver(THIS^);
-        _custom   : Custom(THIS^);
-
-        _logic        : SomeLogic;
-        _otherLogic   : SomeLogic2;
-        _yetAnother   : SomeLogic3;
-    END_VAR
-END_FUNCTION_BLOCK
-```
-
-In this example:
-
-- The `composedFb2` function block retains its core behaviours (`Execute`, `Init`, etc.), but introduces an additional logic component (`_yetAnother`).
-- This modular approach makes it easy to extend functionality without altering the base behaviours.
-
-The components like `Execute` and `Init` provide base behaviours akin to using `SUPER^` in inheritance-based designs. However, the methods required by the corresponding interfaces (`I_Execute`, `I_Init`) allow for fully customised implementations.
-
-While composition offers numerous advantages over inheritance, it is not without its drawbacks. Among the most notable are performance overhead and verbosity. Let’s address these:
-- **Verbosity**: Composition often requires some boilerplate code, especially in the context of TwinCAT XAE, where developers may find themselves navigating through multiple files. While some developers appreciate the clarity this brings, others may find it cumbersome. **Stage** strives to minimise boilerplate code wherever possible.
-- **Performance Overhead**: As mentioned earlier in the Introduction section, the performance impact of composition in most applications is negligible. The **Stage** framework has been designed with performance in mind, ensuring that all operations aim for O(1) time complexity. While there may be some overhead in framework-related logic, modern PLC hardware should handle these operations without any noticeable performance loss.
-
 ## Codebase Cohesion
 
 PLC software typically controls machinery or groups of machines, and the structure of the program should reflect this reality. A well-structured PLC program allows engineers to quickly infer which function block is responsible for what behaviour. **Domain-Driven Design (DDD)** is an approach that organises program structures around the physical or logical systems they represent.
@@ -123,6 +71,60 @@ The **Stage** framework provides tools and frameworks that align naturally with 
 3. The **State** management system provides a structured approach to handling in-domain logic.
 
 Apart from mentioned earlier scalability and maintainability of the codebase, this also allows for different teams to work on different domains, and thus reducing the developing time.
+
+## **Components Composition**
+
+Inheritance allows one function block to extend another, reusing code while still allowing modifications. Composition, on the other hand, means that instead of extending an FB, you include an instance of it as a component inside another FB.
+
+Inheritance often leads to rigid hierarchies that oftentimes are difficult to refactor without introducing breaking changes. The solution lies in adopting **composition over inheritance**. Instead of relying on vertical inheritance, program structures should be designed horizontally. Function blocks, or even structs, could be composed of modular behaviours and elements rather than inheriting them. A great external explanation of these concepts can be found in [this video](https://www.youtube.com/watch?v=hxGOiiR9ZKg), though keep in mind that it focuses on general OOP, not PLC programming.
+
+**Example:**
+```structured-text
+FUNCTION_BLOCK composedFb IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
+    VAR
+        _exe      : Execute(THIS^);
+        _init     : Init(THIS^);
+        _rec      : Receiver(THIS^);
+        _custom   : Custom(THIS^);
+
+        _logic        : SomeLogic;
+        _otherLogic   : SomeLogic2;
+    END_VAR
+END_FUNCTION_BLOCK
+```
+
+In this example:
+
+- The function block `composedFb` implements multiple behaviours (`I_Execute`, `I_Init`, `I_Receiver`, `I_Custom`) through interfaces and **delegate** their execution to corresponding function blocks.
+- The specific behaviours are encapsulated as components (`_exe`, `_init`, `_rec`, `_custom`), allowing each to be customised or replaced independently.
+
+If a similar function block is needed, with slight variations in logic, it can be achieved effortlessly by composing different components:
+
+```structured-text
+FUNCTION_BLOCK composedFb2 IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
+    VAR
+        _exe      : Execute(THIS^);
+        _init     : Init(THIS^);
+        _rec      : Receiver(THIS^);
+        _custom   : Custom(THIS^);
+
+        _logic        : SomeLogic;
+        _otherLogic   : SomeLogic2;
+        _yetAnother   : SomeLogic3;
+    END_VAR
+END_FUNCTION_BLOCK
+```
+
+In this example:
+
+- The `composedFb2` function block retains its core behaviours (`Execute`, `Init`, etc.), but introduces an additional logic component (`_yetAnother`).
+- This modular approach makes it easy to extend functionality without altering the base behaviours.
+
+The components like `Execute` and `Init` provide base behaviours akin to using `SUPER^` in inheritance-based designs. However, the methods required by the corresponding interfaces (`I_Execute`, `I_Init`) allow for fully customised implementations.
+
+While composition offers numerous advantages over inheritance, it is not without its drawbacks. Among the most notable are performance overhead and verbosity. Let’s address these:
+- **Verbosity**: Composition often requires some boilerplate code, especially in the context of TwinCAT XAE, where developers may find themselves navigating through multiple files. While some developers appreciate the clarity this brings, others may find it cumbersome. **Stage** strives to minimise boilerplate code wherever possible.
+- **Performance Overhead**: As mentioned earlier in the Introduction section, the performance impact of composition in most applications is negligible. The **Stage** framework has been designed with performance in mind, ensuring that all operations aim for O(1) time complexity. While there may be some overhead in framework-related logic, modern PLC hardware should handle these operations without any noticeable performance loss.
 ## Memory Management
 
 One of the core principles of the **Stage** is its reliance on **static memory allocation**. This by itself mitigates the whole range of bugs related to dynamic memory allocation such as memory leaks, unpredictable execution times and invalid pointers.
