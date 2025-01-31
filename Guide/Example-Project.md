@@ -230,6 +230,51 @@ The example project follows a modular structure, separating different functional
   |- Safety_Hmi (FB)
 ```
 
+The `MAIN` folder contains **all entry points** to the program, including:
+
+- **`MAIN (PRG)`** – The primary execution logic.
+- **`MAIN (VISU)`** – The primary HMI visualization.
+- **Global variables: CST, COL, SIM** – Shared resources such as colours, constants, and simulation parameters.
+
+The MAIN program is responsible for defining all entities and executing the runtime. The entire system operates through the following lines:
+
+**Code:**
+```structured-text
+PROGRAM MAIN
+VAR
+	safety				: Safety<CST.MAX_ESTOP>;
+	heating				: Heating<CST.MAX_ROOM>;	
+	stdRoom				: ARRAY[1..3] OF StandardRoom;
+	reception			: ReceptionRoom;
+
+	dbgInfo				: DebugInfo;
+	
+	rtTick				: R_TRIG;
+END_VAR
+rtTick(CLK :=  Tick(sim.param.nTick), Q => sim.bTick);
+sim.bTick := sim.bTick AND sim.param.bToggleSim;
+
+Runtime();
+```
+
+The first two lines in the implementation section are only required for simulation and can be omitted in a real hardware deployment. Ideally, the code running on the actual hardware should consist solely of the `Runtime()` call.
+
+Adding a new room is extremely simple. Just declare another instance of a room entity in the declaration section. The system automatically handles all necessary connections, requiring no additional configuration.
+
+**Example:**
+```structured-text
+	// ...
+	reception			: ReceptionRoom;
+	
+	specialRoom			: StandardRoom; // New room instance added.
+	
+	dbgInfo				: DebugInfo;
+	// ...
+```
+
+No further modifications are needed. Once declared, the system will automatically integrate the new room into the heating request process.
+
+
 
 ### Adding new room type
 
