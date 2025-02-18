@@ -164,13 +164,6 @@ VAR_INPUT
 END_VAR
 ```
 
----
-# Function: `Random`
-
-## Description
-Returns a random value in range 0.0 - 1.0. Uses different seed for each call.
-## Signature:
-
 ```
 FUNCTION GetUnixTime : LREAL
 ```
@@ -186,3 +179,47 @@ FUNCTION GetUnixTime : ULINT
 ```
 
 ---
+# Program: `Math`
+
+### Description
+Aggregate of various mathematical methods.
+
+---
+## Method: `Random`
+### Description
+Returns a random value in range 0.0 - 1.0. Uses different seed for each call.
+### Signature:
+```
+METHOD Random : LREAL
+```
+
+---
+## Method: `LowPassFilter`
+### Description
+Low pass filter.
+### Signature:
+```
+METHOD LowPassFilter : LREAL
+VAR_INPUT
+	rX		: LREAL; // Input value
+	rPrvY		: LREAL; // Previous value
+	
+	rCoefficient	: LREAL; // Weight coefficient
+END_VAR
+```
+
+---
+## Method: `Normalization`
+### Description
+Normalize value.
+### Signature:
+```
+METHOD Normalization : LREAL
+VAR_INPUT
+	rX	: LREAL; // Input value.
+	rMinX	: LREAL; // Min input value.
+	rMaxX	: LREAL; // Max input value.
+	rMinY	: LREAL := 0; // Min output value.
+	rMaxY	: LREAL := 1; // Max output value.
+END_VAR
+```
