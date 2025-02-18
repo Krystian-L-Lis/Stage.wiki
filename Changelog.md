@@ -8,6 +8,9 @@
 
 # Utils
 
+## 1.1.0
+- Added Math feature that aggregates various math related functionality such as `LowPassFilter`, `Random` or `Normalization`.
+
 ## 1.0.2
 - Fix: `GetUnixTime` now returns the correct timestamp. Previous timestamp returned value 78 seconds in the future.
 - Fix: Removed obsolete dependences.
