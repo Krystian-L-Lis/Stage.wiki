@@ -172,17 +172,17 @@ Returns a random value in range 0.0 - 1.0. Uses different seed for each call.
 ## Signature:
 
 ```
-FUNCTION GetSysTime : LREAL
+FUNCTION GetUnixTime : LREAL
 ```
 
 ---
-# Function: `GetSysTime`
+# Function: `GetUnixTime`
 ### Description
 Fetches the current system time in Unix timestamp format (microseconds since January 1, 1970).
 ### Signature
 
 ```
-FUNCTION GetSysTime : ULINT
+FUNCTION GetUnixTime : ULINT
 ```
 
 ---
