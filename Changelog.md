@@ -1,5 +1,22 @@
 # Core:
 
+## 1.1.0
+
+- **Feature:** **Entity Scopes** – Introduced a seamless and automatic way to assign components to entities using `EntityStart`, `EntityEnd`, and `EntityExtend(I_Entity)`. Components are now automatically linked when declared within these function blocks.  
+- **Refactor:** Removed all `...Proxy` function blocks. Their functionality has been integrated into the `Proxy` property of corresponding function blocks. Example:  
+  ```
+  signal: Signal := (Proxy := iSignalEmit1, Proxy := iSignalEmit2);
+  ```
+- **Refactor:** `Tag` has been split into `TagBase` and `Tag`.  
+  - `TagBase` is **not** a component.  
+  - `Tag` **is** a component and will be added to the entity automatically.  
+- **Refactor:** `TagBase` and `Tag` no longer require an `Option` upon initialization. This property can now be set optionally:  
+  ```iec
+  tag: Tag := (Option := 'SomeOption');
+  ```
+- **Refactor:** `_tag: Tag` in `State` function blocks is now accessible in derived function blocks.
+- **Refactor:** Runtime execution will be disabled if the `DebugMsg` table contains any entries.
+
 ## 1.0.1
 - Update project to 4026.13
 
