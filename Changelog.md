@@ -1,6 +1,6 @@
 # Core:
 
-## 1.1.0
+## 1.1.0 - WIP
 
 - New Feature: Entity Scopes – Introduced a seamless and automatic way to assign components to entities using `EntityStart`, `EntityEnd`, and `EntityExtend(I_Entity)`. Components are now automatically linked when declared within these function blocks.  
 - Removed all `...Proxy` function blocks. Their functionality has been integrated into the `Proxy` property of corresponding function blocks. Example:  
