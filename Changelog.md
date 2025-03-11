@@ -19,6 +19,7 @@
 - Change visibility of all State methods to protected.
 - Change visibility of all FB_Init methods with attribute 'hide'.
 - Exposed `Option` of `Receiver` and `Signal` function block tags.
+- Added `IsFail` function, that returns `TRUE` if the `Result` is NOT Ok.
 
 ## 1.0.1
 - Update project to 4026.13
