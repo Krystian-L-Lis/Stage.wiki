@@ -168,7 +168,7 @@ END_CASE
 - `ResultToStr` - Converts `Result` values to strings.
 - `IsOk` - Checks for success values in `Result`.
 - `IsErr` - Checks for failure values in `Result`.
-- `IsFail` -  Checks for not Ok values in `Result`.
+- `IsFail` -  Checks for not `Ok` values in `Result`.
 - `IsNone` -  Checks for neutral (`None`) values in `Result`.
 - `IsSome` - Checks for non-neutral (`Ok` or `Err`) values in `Result`.
 - `Iter` - Wrapper over `UDINT` for 1-based iteration with methods (`Next`, `Prev`, `Peek`, etc.).
