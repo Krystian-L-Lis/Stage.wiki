@@ -20,8 +20,8 @@ Both buffers are ring buffers, meaning that when they are full, they will wrap t
 PROGRAM Main
 VAR
 	signal		: Signal;
-	entity		: Entity;
-	tag			: Tag('');
+	entity		: EntityStart;
+	tag		: Tag;
 	boolArg		: BoolArg;
 	
 	bInit		: BOOL := TRUE;
