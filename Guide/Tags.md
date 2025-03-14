@@ -26,7 +26,7 @@ The `Tag` instance includes an optional `Option` segment, which is internally pa
 ```structured-text
 FUNCTION_BLOCK TaggedFb IMPLEMENTS I_Tagged
 VAR
-	_tag : Tag('Tagged'); // Tag instance with 'Tagged' as the Option
+	_tag : Tag := (Option := 'Tagged'); // Tag instance with 'Tagged' as the Option
 END_VAR
 PROPERTY Tag : I_Tag
 GET:
@@ -174,7 +174,7 @@ This pattern indicates that the system will ignore any number of segments betwee
 ```structured-text
 FUNCTION_BLOCK TaggedFb IMPLEMENTS I_Tagged
 VAR
-	_tag : Tag('Tagged'); // Tag instance with 'Tagged' as the Option
+	_tag : Tag := (Option := 'Tagged'); // Tag instance with 'Tagged' as the Option
 END_VAR
 PROPERTY Tag : I_Tag
 GET:
