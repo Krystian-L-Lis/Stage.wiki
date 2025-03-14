@@ -129,31 +129,6 @@ bBool.BlockMut();
 bPrimitive := iBool.Get;
 ```
 
-### `SignalProxy` for Private Sharing
- `SignalProxy` ensures that signals are assigned to their corresponding interface representation directly within the declaration block during initialization, guaranteeing proper setup and reducing the risk of errors while simplifying code verification.
-
-***Example:***
-```
-TYPE System_Ctx :
-STRUCT
-	// Other variables
-	// This interface can be used to share full Signal functionality across different 		// function blocks.
-	iStateChangeEvent	: I_SignalEmit;
-	// Other variables
-END_STRUCT
-END_TYPE
-
-VAR
-	ctx						: System_Ctx;
-	systemUser1				: SystemUser1(ctx);
-	systemUser2				: SystemUser2(ctx);
-
-	stateChangeEvent		: Signal;
-	// The proxy is declared below the signal declaration, so it's easy to remember.
-	proxStateChangeEvent	: SignalProxy(stateChangeEvent, ctx.iStateChangeEvent);
-END_VAR
-```
-
 # Summary
 
 - `Param.SIGNAL_CAP` - maximum number of `Signal` instances.
@@ -161,7 +136,6 @@ END_VAR
 - `Signal` - Publishes events to paired receivers. Through `Pair`, `Unpair`, `Emit`, `EmitTo`.
 - `Receiver` - Subscribes to signals and handles events via the `I_Callable` interface.
 - `I_Arg` - Provides contextual information for events.
-- `SignalProxy` - Simplifies signal-to-interface assignment during initialization.
 
 Additionally, this framework provides:
 - `GetSignal` - Retrieves specific `I_Signal` from `I_Entity` on its `Id`. Supports wildcards.
@@ -169,10 +143,9 @@ Additionally, this framework provides:
 - `ICompToISignal` - Converts `I_Component` to `I_Signal`.
 - `ICompToIRec` - Converts `I_Component` to `I_Receiver`.
 - **`ArgList`** - Manages `I_Arg` instances in a list with bounded capacity.
-- **`ArgQueueProxy`** - Assigns `I_MutArgQueue` upon initialization.
-- **`ArgToIRealtArg`** - Casts `I_Arg` to `I_RealArg`.
-- **`ArgToIDwordArg`** - Casts `I_Arg` to `I_DwordArg`.
-- **`ArgToIBoolArg`** - Casts `I_Arg` to `I_BoolArg`.
+- **`IArgToIRealtArg`** - Casts `I_Arg` to `I_RealArg`.
+- **`IArgToIDwordArg`** - Casts `I_Arg` to `I_DwordArg`.
+- **`IArgToIBoolArg`** - Casts `I_Arg` to `I_BoolArg`.
 - **`I_RealArg`** - Wrapper for `REAL` values with mutability control.
 - **`I_DwordArg`** - Wrapper for `DWORD` values with mutability control.
 - **`I_BoolArg`** - Wrapper for `BOOL` values with mutability control.

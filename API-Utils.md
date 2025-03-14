@@ -164,18 +164,17 @@ VAR_INPUT
 END_VAR
 ```
 
-```
-FUNCTION GetUnixTime : LREAL
-```
-
 ---
 # Function: `GetUnixTime`
 ### Description
-Fetches the current system time in Unix timestamp format (microseconds since January 1, 1970).
+Fetches the current system time in Unix timestamp format (100ns since January 1, 1970). 
 ### Signature
 
 ```
 FUNCTION GetUnixTime : ULINT
+VAR_INPUT
+	nOffset: LINT := 0;
+END_VAR
 ```
 
 ---

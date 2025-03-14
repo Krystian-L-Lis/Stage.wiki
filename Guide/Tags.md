@@ -234,7 +234,6 @@ Additionally, this framework provides:
 - `GetTagOpt`- Retrieves specific `I_Tag` from `I_Entity` based on its `Option`.
 - `ICompToITagged` - Converts `I_Arg` to `I_Tagged`.
 - `I_Tagged` - Indicates that a component can provide `I_Tag`.
-- `TagProxy`- Simplifies tag-to-interface assignment during initialization.
 - `TagPath` - Manages path, supporting segment-based navigation, validation, and modification.
 - `MatchTagPathPattern` - Returns whether the symbol's path matches the provided pattern.
 

@@ -3,8 +3,9 @@
 Searches an `I_Entity` for an `I_Receiver` component matching the provided ID pattern.
 ### Results
 - **`Ok`** - Returns `I_Receiver`.
-- **`None`** - Returns `null`.
-- **`Err.Itf0`** - Returns `null`; `I_Entity = 0`.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 
 ```
@@ -12,9 +13,7 @@ FUNCTION GetReceiver : Result
 VAR_INPUT  
     iEntity : I_Entity;  
     sTagId  : Str;  
-END_VAR  
-VAR_OUTPUT  
-    iRec    : I_Receiver;  
+	iOut	: REFERENCE TO I_Receiver;
 END_VAR  
 ```
 
@@ -24,8 +23,9 @@ END_VAR
 Searches an `I_Entity` for an `I_Signal` component matching the provided ID pattern.
 ### Results
 - **`Ok`** - Returns `I_Signal`.
-- **`None`** - Returns `null`.
-- **`Err.Itf0`** - Returns `null`; `I_Entity = 0`.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 
 ```
@@ -33,9 +33,7 @@ FUNCTION GetSignal : Result
 VAR_INPUT  
     iEntity : I_Entity;  
     sTagId  : Str;  
-END_VAR  
-VAR_OUTPUT  
-    iSignal : I_Signal;  
+	iOut	: REFERENCE TO I_Signal;
 END_VAR  
 ```
 
@@ -51,12 +49,10 @@ Casts an `I_Component` to an `I_Receiver`.
 
 ```
 FUNCTION ICompToIRec : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Receiver;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_Receiver;
+END_VAR
 ```
 
 ---
@@ -71,12 +67,10 @@ Casts an `I_Component` to an `I_Signal`.
 
 ```
 FUNCTION ICompToISignal : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Signal;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_Signal;
+END_VAR
 ```
 
 ---
@@ -94,8 +88,8 @@ Represents a receiver in the broadcast system. Implements methods for receiving 
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
 - **`Err.Ovf`** - No space for another pairing.  
-    **Signature:**
 
+**Signature:**
 ```
 METHOD Pair : Result  
 VAR_INPUT  
@@ -111,8 +105,8 @@ END_VAR
 - **`Err.Itf0`** - Invalid receiver interface.
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-    **Signature:**
 
+**Signature:**
 ```
 METHOD Unpair : Result  
 VAR_INPUT  
@@ -134,7 +128,8 @@ Enables pairing with receivers and casting to `I_Component`, but does not allow 
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
 - **`Err.Ovf`** - No space for another pairing.  
-    **Signature:**
+
+**Signature:**
 ```
 METHOD Pair : Result  
 VAR_INPUT  
@@ -150,7 +145,8 @@ END_VAR
 - **`Err.Itf0`** - Invalid receiver interface.
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-    **Signature:**
+
+**Signature:**
 ```
 METHOD Unpair : Result  
 VAR_INPUT  
@@ -186,7 +182,7 @@ END_VAR
 - **`Err.Itf0`** - Invalid receiver interface.
 - **`Err.InfLoop`** - A recursive call - potential infinite loop.
 
-    **Signature:**
+**Signature:**
 ```
 METHOD EmitTo : Result  
 VAR_INPUT  
@@ -196,11 +192,11 @@ END_VAR
 ```
 
 ---
-### Method: `Option`
-**Description:** Sets a `Tag.Option` property of an internal tag. Chainable.  
+### Property: `Option`
+**Description:** Allow access to `Tag.Option` property of an internal tag.  
 **Signature:**
 ```
-METHOD Option : REFERENCE TO Signal  
+METHOD Option : Str  
 VAR_INPUT  
     sOption : Str;  
 END_VAR  
@@ -215,7 +211,8 @@ END_VAR
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
 - **`Err.Ovf`** - No space for another pairing.  
-    **Signature:**
+
+**Signature:**
 ```
 METHOD Pair : Result  
 VAR_INPUT  
@@ -231,7 +228,8 @@ END_VAR
 - **`Err.Itf0`** - Invalid receiver interface.
 - **`Err.IncArg`** - Invalid `I_Receiver`.
 - **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-    **Signature:**
+
+**Signature:**
 ```
 METHOD Unpair : Result  
 VAR_INPUT  
@@ -328,11 +326,11 @@ END_VAR
 ```
 
 ---
-### Method: `Option`
-**Description:** Sets a `Tag.Option` property of an internal tag. Chainable.  
+### Property: `Option`
+**Description:** Allow access to `Tag.Option` property of an internal tag.  
 **Signature:**
 ```
-METHOD Option : REFERENCE TO Signal  
+METHOD Option : Str  
 VAR_INPUT  
     sOption : Str;  
 END_VAR  
@@ -353,6 +351,23 @@ METHOD Pair : Result
 VAR_INPUT  
     iReceiver : I_Receiver;  
 END_VAR  
+```
+
+---
+### Property: `Proxy`
+**Description:** Allows initializing an external interface variable with an interface pointer to this instance within declaration block.
+
+**Signature:**
+```
+PROPERTY Proxy : REFERENCE TO I_SignalEmit 
+```
+
+
+**Example:**
+```
+iSignal: I_SignalEmit;
+signal: Signal := (Proxy := iSignal);
+// Result: iSignal <> 0
 ```
 
 ---
@@ -377,25 +392,6 @@ END_VAR
 	**Signature:**
 ```
 PROPERTY Tag : I_Tag  
-```
-
----
-# Function Block: `SignalProxy`
-
-### Description
-Assigns an interface pointer to an interface variable upon initialization.
-
----
-### Method: `FB_Init`
-**Signature:**
-```
-METHOD FB_Init: BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
-    iEmit        : I_SignalEmit;  
-    refEmitProxy : REFERENCE TO I_SignalEmit;  
-END_VAR  
 ```
 
 ---
@@ -436,12 +432,10 @@ Casts `I_Arg` to `I_Component`.
 ### Signature
 ```
 FUNCTION IArgAsIComp : Result  
-VAR_INPUT  
-    iSource : I_Arg;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Component;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Arg;
+	iOut	: REFERENCE TO I_Component;
+END_VAR 
 ```
 
 ---
@@ -455,11 +449,9 @@ Casts `I_Component` to `I_Arg`.
 ### Signature
 ```
 FUNCTION ICompToIArg : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Arg;  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_Arg;
 END_VAR  
 ```
 
@@ -511,12 +503,14 @@ METHOD Clear
 **Description:** Retrieves and removes the next argument from the queue. Advances the tail pointer, ensuring cyclic operation within the queue's capacity.  
 **Results:**
 - **`Ok`** - Returns `I_Arg`.
-- **`None`** - Returns null, queue empty.
-    **Signature:**
+- **`Err.NotFound`** - Returns null, queue empty.
+-  Check `I_MutArgList.Get` for more results.
+
+**Signature:**
 ```
 METHOD Pop : Result  
-VAR_OUTPUT  
-    iArg : I_Arg;  
+VAR_INPUT  
+    iOut : REFERENCE TO I_Arg;  
 END_VAR  
 ```
 
@@ -526,12 +520,14 @@ END_VAR
 **Description:** Adds a new argument to the queue. Advances the head pointer while maintaining a cyclic structure. Returns an overflow error if the queue is full.  
 **Results:**
 - **`Ok`** - Successful insertion.
-- **`Err.Ovf`** - The queue is full.  
-    **Signature:**
+- **`Err.Ovf`** - The queue is full. 
+-  Check `I_ArgList.Set` for more results.
+
+**Signature:**
 ```
 METHOD Push : Result  
 VAR_INPUT  
-    iArg : I_Arg;  
+    iIn : I_Arg;  
 END_VAR  
 ```
 
@@ -543,6 +539,7 @@ A circular queue implementation for managing `I_Arg`.
 ---
 ### Property: `Head`
 **Description:** Returns the current head index of the queue, indicating the next position for insertion.  
+
 **Signature:**
 ```
 PROPERTY Head : UDINT  
@@ -551,8 +548,8 @@ PROPERTY Head : UDINT
 ---
 ### Property: `Tail`
 **Description:** Returns the current tail index of the queue, indicating the next position for retrieval.  
-**Signature:**
 
+**Signature:**
 ```
 PROPERTY Tail : UDINT  
 ```
@@ -560,8 +557,8 @@ PROPERTY Tail : UDINT
 ---
 ### Property: `List`
 **Description:** Provides access to the underlying list structure that holds the queue's argument objects.  
-**Signature:**
 
+**Signature:**
 ```
 PROPERTY List : I_ArgList  
 ```
@@ -569,7 +566,8 @@ PROPERTY List : I_ArgList
 ---
 ### Method: `Clear`
 **Description:** Clears the queue.
-	**Signature**
+
+**Signature**
 ```
 METHOD Clear
 ```
@@ -579,12 +577,14 @@ METHOD Clear
 **Description:** Retrieves and removes the next argument from the queue. Advances the tail pointer, ensuring cyclic operation within the queue's capacity.  
 **Results:**
 - **`Ok`** - Successfully retrieves and removes `I_Arg`.
-- **`None`** - Returns null, queue empty.
-    **Signature:**
+- **`Err.NotFound`** - Returns null, queue empty.
+-  Check `I_MutArgList.Get` for more results.
+
+**Signature:**
 ```
 METHOD Pop : Result  
-VAR_OUTPUT  
-    iArg : I_Arg;  
+VAR_INPUT  
+    iOut : REFERENCE TO I_Arg;  
 END_VAR  
 ```
 
@@ -593,34 +593,18 @@ END_VAR
 **Description:** Adds a new argument to the queue. Advances the head pointer while maintaining a cyclic structure. Returns an overflow error if the queue is full.  
 **Results:**
 - **`Ok`** - Successfully adds `I_Arg` to the queue.
-- **`Err.Ovf`** - The queue is full, insertion failed.  
-    **Signature:**
+- **`Err.Ovf`** - The queue is full, insertion failed. 
+-  Check `I_ArgList.Set` for more results.
+
+**Signature:**
 ```
 METHOD Push : Result  
 VAR_INPUT  
-    iArg : I_Arg;  
-END_VAR  
+    iIn : I_Arg;  
+END_VAR   
 ```
 
 ---
-# Function Block: `ArgQueueProxy`
-### Description
-Assigns an interface pointer to an interface variable upon `FB_Init`.
-
----
-### Method: `FB_Init`
-```
-METHOD FB_Init : BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
-    iQueue       : I_MutArgQueue;  
-    refQueue     : REFERENCE TO I_MutArgQueue;  
-END_VAR  
-```
-
----
-
 # Function Block: `ArgList`
 ### Description
 A list implementation for managing `I_Arg`.
@@ -631,12 +615,13 @@ A list implementation for managing `I_Arg`.
 **Results:**
 - **`Ok`** - Successfully adds, modifies, or removes an entry.
 - **`Err.Idx`** - Index is out of bounds.  
-    **Signature:**
+
+**Signature:**
 ```
 METHOD Append : Result  
-VAR_INPUT  
-    iArg   : I_Arg;  
+VAR_INPUT
     nIndex : UDINT;  
+    iIn   : I_Arg;  
 END_VAR  
 ```
 
@@ -646,15 +631,16 @@ END_VAR
 **Description:** Retrieves the `I_Arg` at the specified index.  
 **Results:**
 - **`Ok`** - Successfully retrieves the `I_Arg`.
-- **`Err.Idx`** - Index is out of bounds.  
-    **Signature:**
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+- `Err.Idx` - `iOut` = 0.
+
+**Signature:**
 ```
 METHOD Get : Result  
 VAR_INPUT  
     nIndex : UDINT;  
-END_VAR  
-VAR_OUTPUT  
-    iArg   : I_Arg;  
+	iOut   : REFERENCE TO I_Arg;
 END_VAR  
 ```
 
@@ -667,14 +653,6 @@ PROPERTY Cap : UDINT
 ```
 
 ---
-### Property: `Length`
-**Description:** Returns the current number of elements in the list.  
-**Signature:**
-```
-PROPERTY Length : UDINT  
-```
-
----
 # Interface: `I_ArgList`
 ### Description
 A list implementation for managing `I_Arg`.
@@ -684,16 +662,16 @@ A list implementation for managing `I_Arg`.
 **Description:** Retrieves the `I_Arg` at the specified index.  
 **Results:**
 - **`Ok`** - Successfully retrieves the `I_Arg`.
-- **`Err.Idx`** - Index is out of bounds.  
-    **Signature:**
-
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+- `Err.Idx` - `iOut` = 0.
+- 
+**Signature:**
 ```
 METHOD Get : Result  
 VAR_INPUT  
     nIndex : UDINT;  
-END_VAR  
-VAR_OUTPUT  
-    iArg   : I_Arg;  
+	iOut   : REFERENCE TO I_Arg;
 END_VAR  
 ```
 
@@ -719,14 +697,14 @@ A list implementation for managing `I_Arg`.
     **Signature:**
 ```
 METHOD Append : Result  
-VAR_INPUT  
-    iArg   : I_Arg;  
+VAR_INPUT
     nIndex : UDINT;  
+    iIn   : I_Arg;  
 END_VAR  
 ```
 
 ---
-# Function: `ArgToIRealtArg`
+# Function: `IArgToIRealtArg`
 ### Description
 Casts `I_Arg` as `I_RealArg`.
 ### Results
@@ -734,13 +712,11 @@ Casts `I_Arg` as `I_RealArg`.
 - **`None`** - Returns `null`, cast failed.
 ### Signature
 ```
-FUNCTION ArgToIRealtArg : Result  
-VAR_INPUT  
-    iArg : I_Arg;  
-END_VAR  
-VAR_OUTPUT  
-    iVal : I_RealArg;  
-END_VAR  
+FUNCTION IArgToIRealtArg : Result  
+VAR_INPUT
+	iIn		: I_Arg;
+	iOut	: REFERENCE TO I_RealArg;
+END_VAR 
 ```
 
 ---
@@ -841,21 +817,19 @@ END_VAR
 ```
 
 ---
-# Function: `ArgToIDwordArg`
+# Function: `IArgToIDwordArg`
 ### Description
 Casts `I_Arg` as `I_DwordArg`.
 ### Results
 - **`Ok`** - Successful cast.
-- **`None`** - Returns `null`, cast failed.
+- **`Error`** - Returns `null`, cast failed.
 ### Signature
 ```
-FUNCTION ArgToIDwordArg : Result  
-VAR_INPUT  
-    iArg : I_Arg;  
-END_VAR  
-VAR_OUTPUT  
-    iVal : I_DwordArg;  
-END_VAR  
+FUNCTION IArgToIDwordArg : Result  
+VAR_INPUT
+	iIn		: I_Arg;
+	iOut	: REFERENCE TO I_DwordArg;
+END_VAR   
 ```
 
 ---
@@ -956,7 +930,7 @@ END_VAR
 ```
 
 ---
-# Function: `ArgToIBoolArg`
+# Function: `IArgToIBoolArg`
 ### Description
 Casts `I_Arg` as `I_BoolArg`.
 ### Results
@@ -964,12 +938,10 @@ Casts `I_Arg` as `I_BoolArg`.
 - **`None`** - Returns `null`, cast failed.
 ### Signature
 ```
-FUNCTION ArgToIBoolArg : Result  
-VAR_INPUT  
-    iArg : I_Arg;  
-END_VAR  
-VAR_OUTPUT  
-    iVal : I_BoolArg;  
+FUNCTION IArgToIBoolArg : Result  
+VAR_INPUT
+	iIn		: I_Arg;
+	iOut	: REFERENCE TO I_BoolArg;
 END_VAR  
 ```
 

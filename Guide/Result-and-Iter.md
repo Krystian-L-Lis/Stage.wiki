@@ -107,6 +107,7 @@ An alias over `INT` value. The idea is that any value larger than `0` means succ
     InfLoop         : Result := -12; // Potential infinity loop
     IncArg          : Result := -13; // Incorrect input argument
     Init            : Result := -14; // Initialization error
+    NotFound		: Result := -15; // Item not found
 ```
 
 ## `ResultToStr`
@@ -121,6 +122,7 @@ These functions are:
 
 - `IsOk` - Check for success values.
 - `IsErr` - Check for failure values.
+- `IsFail` - Check for not Ok values.
 - `IsNone` - Check for `None` value.
 - `IsSome` - Check for either success or failure.
 
@@ -132,6 +134,7 @@ IF IsErr(Failable(), nOut => nResult) THEN
 END_IF
 ```
 
+> **Note:** `None`  should be used for outcomes that are not covered by the programmer.
 ## Case statement
 
 To carry the result value into the `CASE` statement, use the following syntax:
@@ -165,6 +168,7 @@ END_CASE
 - `ResultToStr` - Converts `Result` values to strings.
 - `IsOk` - Checks for success values in `Result`.
 - `IsErr` - Checks for failure values in `Result`.
+- `IsFail` -  Checks for not Ok values in `Result`.
 - `IsNone` -  Checks for neutral (`None`) values in `Result`.
 - `IsSome` - Checks for non-neutral (`Ok` or `Err`) values in `Result`.
 - `Iter` - Wrapper over `UDINT` for 1-based iteration with methods (`Next`, `Prev`, `Peek`, etc.).

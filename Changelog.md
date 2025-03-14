@@ -1,6 +1,6 @@
 # Core:
 
-## 1.1.0 - WIP
+## 1.1.0
 
 - New Feature: Entity Scopes – Introduced a seamless and automatic way to assign components to entities using `EntityStart`, `EntityEnd`, and `EntityExtend(I_Entity)`. Components are now automatically linked when declared within these function blocks.  
 - Removed all `...Proxy` function blocks. Their functionality has been integrated into the `Proxy` property of corresponding function blocks. Example:  
@@ -20,6 +20,11 @@
 - Change visibility of all FB_Init methods with attribute 'hide'.
 - Exposed `Option` of `Receiver` and `Signal` function block tags.
 - Added `IsFail` function, that returns `TRUE` if the `Result` is NOT Ok.
+- Improved comments
+- Change `Result` of many methods that previously returned `None` to return `Err.NotFound` instead.
+- `GetUnixTime` now allows offset.
+- Fix typos `ArgToI*Arg` to `IArgToI*Arg`.
+- In all `Get*` methods/functions, replaced `VAR_OUTPUT` with `VAR_INPUT REFERENCE TO ...` to reduce boilerplate.
 
 ## 1.0.1
 - Update project to 4026.13

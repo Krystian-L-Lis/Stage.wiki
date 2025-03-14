@@ -45,11 +45,11 @@ Loop iterators (`i`, `j`, `k`, `l`) do not follow Hungarian notation.
 ---
 # Framework-Specific Conventions
 
-- Use the prefix `prox` for "proxy".
-- Use the prefix `comp` for "component".
 - Use the prefix `on` for receivers (event handlers).
 - Use the suffix `Event` for signals.
-- Use name `_this : Entity;` if there is only one `Entity` instance in the scope.
+- Use name `_entityStart : EntityStart;` to start the `Entity`.
+- Use name `_entityEnd : EntityEnd;` to close/end the `Entity`.
+- Use name `_entityExtend : EntityExtend(_entityStart);` to reopen the `Entity`.
 
 ---
 

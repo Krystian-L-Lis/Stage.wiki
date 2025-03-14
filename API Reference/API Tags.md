@@ -8,12 +8,10 @@ Casts `I_Arg` to `I_Tag`.
 ### Signature
 ```
 FUNCTION IArgToITag : Result  
-VAR_INPUT  
-    iSource : I_Arg;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Tag;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Arg;
+	iOut	: REFERENCE TO I_Tag;
+END_VAR
 ```
 
 ---
@@ -27,12 +25,10 @@ Casts `I_Component` to `I_Tag`.
 ### Signature
 ```
 FUNCTION ICompToITag : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Tag;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_Tag;
+END_VAR
 ```
 
 ---
@@ -47,11 +43,9 @@ Casts `I_Component` to `I_Tagged`.
 ### Signature
 ```
 FUNCTION ICompToITagged : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_Tagged;  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_Tagged;
 END_VAR  
 ```
 
@@ -61,37 +55,71 @@ END_VAR
 Searches an `I_Entity` for an `I_Tag` component matching the provided ID pattern.
 ### Results
 - **`Ok`** - Returns `I_Tag`.
-- **`None`** - No match found, returns null.
-- **`Err.Itf0`** - Null interface.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 ```
 FUNCTION GetTag : Result  
 VAR_INPUT  
     iEntity    : I_Entity;  
     sIdPattern : Str;  
-END_VAR  
-VAR_OUTPUT  
-    iTag       : I_Tag;  
+	iOut	   : REFERENCE TO I_Tag;
 END_VAR  
 ```
 
 ---
-# Function: `GetTagOpt`
+# Function: `GetTagOption`
 ### Description
 Searches an `I_Entity` for an `I_Tag` component with the specified `Option` value.
 ### Results
 - **`Ok`** - Returns `I_Tag`.
-- **`None`** - No match found, returns null.
-- **`Err.Itf0`** - Null interface.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 ```
 FUNCTION GetTagOpt : Result  
 VAR_INPUT  
     iEntity : I_Entity;  
     sOption : Str;  
+	iOut	: REFERENCE TO I_Tag;
 END_VAR  
-VAR_OUTPUT  
-    iTag    : I_Tag;  
+```
+
+---
+# Function: `HasTag`
+### Description
+Searches an `I_Entity` for an `I_Tag` component matching the provided ID pattern.
+### Results
+- **`Ok`** - `I_Tag` found.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
+### Signature
+```
+FUNCTION GetTag : Result  
+VAR_INPUT  
+    iEntity    : I_Entity;  
+    sIdPattern : Str;  
+	iOut	   : REFERENCE TO I_Tag;
+END_VAR  
+```
+
+---
+# Function: `HasTagOption`
+### Description
+Searches an `I_Entity` for an `I_Tag` component with the specified `Option` value.
+### Results
+- **`Ok`** -  `I_Tag` found.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.Itf0`** - Returns `null`, incorrect interface.
+### Signature
+```
+FUNCTION GetTagOpt : Result  
+VAR_INPUT  
+    iEntity : I_Entity;  
+    sOption : Str;  
+	iOut	: REFERENCE TO I_Tag;
 END_VAR  
 ```
 
@@ -127,7 +155,8 @@ PROPERTY Tag : I_Tag
 
 # Function Block: `Tag`
 ### Description
-An identifier that uses reflection to generate a unique symbol path. It simplifies the path by removing project, PLC, and tag segments.  
+An identifier that uses reflection to generate a unique symbol path. It simplifies the path by removing project, PLC, and tag segments.  `BaseTag` is not a component, whereas `Tag` is a component. This allows `BaseTag` to be used to describe other components and `Tag` to be used to describe entities.
+
 **Example:**
 - Reflection: `proj.plc.MAIN.functionBlock[5]._tag`
 - Path: `MAIN.functionBlock.5`
@@ -157,16 +186,20 @@ PROPERTY Self : I_Tag
 ```
 
 ---
-### Method: `FB_init`
-**Description:** Initializes the function block and processes the identifier to simplify the path.  
+### Property: `Proxy`
+**Description:** Allows initializing an external interface variable with an interface pointer to this instance within declaration block.
+
 **Signature:**
 ```
-METHOD FB_init : BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
-    sOptionInit  : Str;  
-END_VAR  
+PROPERTY Proxy : REFERENCE TO I_Tag 
+```
+
+
+**Example:**
+```
+iTag: I_Tag;
+tag: Tag := (Proxy := iTag);
+// Result: iTag <> 0
 ```
 
 ---
@@ -296,26 +329,6 @@ END_VAR
 METHOD XorIf : I_TagCmp  
 VAR_INPUT  
     bCondition : BOOL;  
-END_VAR  
-```
-
----
-# Function Block: `TagProxy`
-### Description
-
-Assigns an interface pointer to an interface variable upon `FB_Init`.
-
----
-### Method: `FB_Init`
-**Description:** Initializes the function block and assigns the provided interface pointer to the reference variable.  
-**Signature:**
-```
-METHOD FB_Init : BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  // TRUE: retain variables are initialized (reset warm/cold)  
-    bInCopyCode  : BOOL;  // TRUE: instance will be copied to the copy code afterward (online change)  
-    iTag         : I_Tag;  
-    refTag       : REFERENCE TO I_Tag;  
 END_VAR  
 ```
 
@@ -479,8 +492,8 @@ END_VAR
 **Results:**
 - **`Ok`** - Segment replaced successfully.
 - **`None`** - Invalid segment or operation.
+- 
 **Signature:**
-
 ```
 METHOD Swap : Result  
 VAR_INPUT  

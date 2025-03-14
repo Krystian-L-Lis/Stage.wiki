@@ -20,7 +20,7 @@ Below is a standard implementation of the `State` function block. Let’s first 
 ```
 TYPE Machine_Ctx:
 STRUCT
-	iMgr               : I_StateManager; // State manager interface
+	smgr               : StateManager;   // State manager interface
 	iOn                : I_State;        // Reference to the "On" state
 	iOff               : I_State;        // Reference to the "Off" state
 	bStartStopButton   : BOOL;           // Button to start/stop the motor
@@ -60,12 +60,12 @@ METHOD FB_Init : BOOL
 	_ctx.iOn := THIS^;
 END_METHOD
 
-METHOD OnEntry
+METHOD PROTECTED OnEntry
 	// Actions to perform when entering the "On" state
 	_ctx.bMotorRun := TRUE;
 END_METHOD
 
-METHOD OnExecute
+METHOD PROTECTED OnExecute
 	// Actions to perform during the "On" state
 	IF _ctx.bOverload THEN
 		_ctx.iMgr.Request(_ctx.iOff); // Request transition to "Off" state
@@ -75,7 +75,7 @@ METHOD OnExecute
 	END_IF
 END_METHOD
 
-METHOD CanActivate
+METHOD PROTECTED CanActivate
 	// Conditions to activate the "On" state
 	CanActivate := NOT _ctx.bOverload;
 END_METHOD
@@ -93,12 +93,12 @@ METHOD FB_Init : BOOL
 	_ctx.iOff := THIS^;
 END_METHOD
 
-METHOD OnEntry
+METHOD PROTECTED OnEntry
 	// Actions to perform when entering the "Off" state
 	_ctx.bMotorRun := FALSE;
 END_METHOD
 
-METHOD OnExecute
+METHOD PROTECTED OnExecute
 	// Actions to perform during the "Off" state
 	IF _ctx.bStartStopButton THEN
 		_ctx.bStartStopButton := FALSE; // Clear the button press
@@ -120,13 +120,14 @@ Now that the states are defined, a manager is needed to handle their lifecycle. 
 FUNCTION_BLOCK Machine
 
 VAR
-	_self       : Entity;                        // The entity managing this machine
-	_ctx        : Machine_Ctx;                   // Shared context
-	_smgr       : StateManager(_self);        // State manager with a buffer
-	_proxSmgr   : StateManagerProxy(_smgr, _ctx.iMgr); // Cache the state manager
+	_entityStart: EntityStart; // The entity managing this machine
+	_ctx        : Machine_Ctx; // Shared context
+	_smgr       : StateManager(_self) := (Proxy := _ctx.iSmgr) // State Manager. Proxy allows state manager isntance to be assigned to the interface variable within the declaration line.
 
-	_on         : Machine_State_On(_self, _ctx); // "On" state instance
-	_off        : Machine_State_Off(_self, _ctx); // "Off" state instance
+	_on         : Machine_State_On(_ctx); // "On" state instance
+	_off        : Machine_State_Off(_ctx); // "Off" state instance
+
+	_entityEnd: EntityEnd; // Finalize entity declaration
 END_VAR
 
 END_FUNCTION_BLOCK
@@ -170,9 +171,7 @@ Additionally, this framework provides:
 - `GetState` - Retrieves specific `I_State` from `I_Entity` on its `Id`. Supports wildcards.
 - `GetStateManager` - Retrieves specific `I_StateManager` from `I_Entity` on its `Id`. Supports wildcards.
 - `ICompToIStateMgr` - Converts `I_Component` to `I_StateManager.
-- `StateManagerProxy` - Caches the `I_StateManager` instance.
 - `ICompToIState` - Converts `I_Component` to `I_State`.
-- `StateProxy` - Caches the `I_State` instance.
 
 ---
 

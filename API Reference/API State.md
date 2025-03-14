@@ -3,18 +3,17 @@
 Searches an `I_Entity` for an `I_State` component matching the provided ID pattern.
 ### Results
 - **`Ok`** - Returns `I_State`.
-- **`None`** - Returns `null`.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
 - **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 ```
 FUNCTION GetState : Result  
-VAR_INPUT  
-    iEntity : I_Entity;  
-    sTagId  : Str;  
-END_VAR  
-VAR_OUTPUT  
-    iState  : I_State;  
-END_VAR  
+VAR_INPUT
+	iEntity		: I_Entity;
+	sTagId		: Str;
+	iOut		: REFERENCE TO I_State;
+END_VAR
 ```
 
 ---
@@ -23,17 +22,16 @@ END_VAR
 Searches an `I_Entity` for an `I_StateManager` component matching the provided ID pattern.
 ### Results
 - **`Ok`** - Returns `I_StateManager`.
-- **`None`** - Returns `null`.
+- **`Err.NotFound`** - Returns `null`.
+- **`Err.InvRef`** - Returns null.
 - **`Err.Itf0`** - Returns `null`, incorrect interface.
 ### Signature
 ```
 FUNCTION GetStateManager : Result  
-VAR_INPUT  
-    iEntity : I_Entity;  
-END_VAR  
-VAR_OUTPUT  
-    iSmgr   : I_StateManager;  
-END_VAR  
+VAR_INPUT
+	iEntity		: I_Entity;
+	iOut		: REFERENCE TO I_StateManager;
+END_VAR
 ```
 
 ---
@@ -47,12 +45,10 @@ Casts `I_Component` to `I_StateManager`.
 ### Signature
 ```
 FUNCTION ICompToIStateMgr : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_StateManager;  
-END_VAR  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_StateManager;
+END_VAR
 ```
 
 ---
@@ -76,6 +72,23 @@ PROPERTY Current : I_State
 
 ```
 PROPERTY Owner : I_Entity  
+```
+
+---
+### Property: `Proxy`
+**Description:** Allows initializing an external interface variable with an interface pointer to this instance within declaration block.
+
+**Signature:**
+```
+PROPERTY Proxy : REFERENCE TO I_StateManager 
+```
+
+
+**Example:**
+```
+iSmgr: I_StateManager;
+smgr: StateManager := (Proxy := iSmgr);
+// Result: iSmgr <> 0
 ```
 
 ---
@@ -166,26 +179,6 @@ END_VAR
 ```
 
 ---
-# Function Block: `StateManagerProxy`
-### Description
-Assigns an interface pointer to the interface variable upon `FB_Init`.
-
----
-### Method: `FB_Init`
-**Description:** Initializes the function block and assigns the interface pointer.  
-**Signature:**
-
-```
-METHOD FB_Init : BOOL  
-VAR_INPUT  
-    bInitRetains    : BOOL;  
-    bInCopyCode     : BOOL;  
-    iStateManager   : I_StateManager;  
-    refStateManager : REFERENCE TO I_StateManager;  
-END_VAR  
-```
-
----
 # Function: `ICompToIState`
 ### Description
 Casts `I_Component` to `I_State`.
@@ -196,11 +189,9 @@ Casts `I_Component` to `I_State`.
 ### Signature
 ```
 FUNCTION ICompToIState : Result  
-VAR_INPUT  
-    iSource : I_Component;  
-END_VAR  
-VAR_OUTPUT  
-    iDest   : I_State;  
+VAR_INPUT
+	iIn		: I_Component;
+	iOut	: REFERENCE TO I_State;
 END_VAR  
 ```
 
@@ -225,11 +216,28 @@ An abstract representation of a system state, providing the foundation for imple
 
 ---
 ### Property: `Owner`
-**Description:** Returns the entity that owns this state.  
-**Signature:**
+**Description:** Returns the entity that owns this state.
 
+**Signature:**
 ```
-PROPERTY FINAL Owner : I_Entity  
+PROPERTY Owner : I_Entity  
+```
+
+---
+### Property: `Proxy`
+**Description:** Allows initializing an external interface variable with an interface pointer to this instance within declaration block.
+
+**Signature:**
+```
+PROPERTY Proxy : REFERENCE TO I_State 
+```
+
+
+**Example:**
+```
+iState: I_State;
+state: SomeState := (Proxy := iState);
+Result: iState <> 0
 ```
 
 ---
@@ -238,66 +246,50 @@ PROPERTY FINAL Owner : I_Entity
 **Signature:**
 
 ```
-PROPERTY FINAL Tag : I_Tag  
+PROPERTY Tag : I_Tag  
 ```
 
 ---
 ### Method: `CanActivate`
 **Description:** Determines whether the state can be activated. Returns `TRUE` by default but can be overridden for specific activation conditions.  
+
 **Signature:**
 ```
-METHOD CanActivate : BOOL  
+METHOD PROTECTED CanActivate : BOOL  
 ```
 
 ---
 ### Method: `CanDeactivate`
 **Description:** Determines whether the state can be deactivated. Returns `TRUE` by default but can be overridden for specific deactivation conditions.  
+
 **Signature:**
 ```
-METHOD CanDeactivate : BOOL  
+METHOD PROTECTED CanDeactivate : BOOL  
 ```
 
 ---
 ### Method: `OnEntry`
 **Description:** Executed when the state is entered. Provides a hook for defining state-specific behavior during the transition into this state.  
+
 **Signature:**
 ```
-METHOD OnEntry  
+METHOD PROTECTED OnEntry  
 ```
 
 ---
 ### Method: `OnExecute`
 **Description:** Executed during the state's operation. Used to define state-specific logic that runs while the state is active.  
+
 **Signature:**
 ```
-METHOD OnExecute  
+METHOD PROTECTED OnExecute  
 ```
 
 ---
 ### Method: `OnExit`
 **Description:** Executed when the state transitions to another state. Provides a hook for defining clean-up or transition-specific behaviour.  
+
 **Signature:**
 ```
-METHOD OnExit  
+METHOD PROTECTED OnExit  
 ```
-
----
-# Function Block: `StateProxy`
-### Description
-Assigns an interface pointer to the interface variable upon `FB_Init`.
-
----
-### Method: `FB_Init`
-**Description:** Initializes the function block and assigns the interface pointer.  
-**Signature:**
-```
-METHOD FB_Init : BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
-    iState       : I_State;  
-    refState     : REFERENCE TO I_State;  
-END_VAR  
-```
-
----
