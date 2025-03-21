@@ -1,5 +1,9 @@
 # Core:
 
+## 1.2.0
+- The `I_Execute.Execute(nPhase: INT)` method now supports dynamic phase dispatch.
+Each execution node includes a `Phase` property, allowing the same `I_Execute` implementation to participate in multiple execution stages through a single method. The same feature has been added to `I_Init` and `Init`.
+
 ## 1.1.0
 
 - New Feature: Entity Scopes – Introduced a seamless and automatic way to assign components to entities using `EntityStart`, `EntityEnd`, and `EntityExtend(I_Entity)`. Components are now automatically linked when declared within these function blocks.  
