@@ -222,3 +222,25 @@ VAR_INPUT
 	rMaxY	: LREAL := 1; // Max output value.
 END_VAR
 ```
+
+---
+## Method: `ExptDecay`
+### Description
+Time-compensated smoothing coefficient. Alpha = 1 - (1 - B)^dt
+### Signature:
+```
+METHOD ExptDecay : LREAL
+VAR_INPUT
+    rBlendFactor : LREAL;   // In [0, 1] — how fast to blend toward input
+    rDeltaTime   : LREAL := 0.01;   // In seconds
+END_VAR
+```
+
+---
+## Method: `ExptDecay`
+### Description
+Get task cycle time in seconds.
+### Signature:
+```
+METHOD GetCycleTime : LREAL
+```
