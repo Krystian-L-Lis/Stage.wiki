@@ -38,6 +38,9 @@ Each execution node includes a `Phase` property, allowing the same `I_Execute` i
 
 # Utils
 
+## 1.2.0
+- Added `ExptDecay` and `GetCycleTime` methods to `Math` program.
+
 ## 1.1.0
 - Added Math feature that aggregates various math related functionality such as `LowPassFilter`, `Random` or `Normalization`.
 
