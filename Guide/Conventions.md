@@ -35,7 +35,7 @@ Loop iterators (`i`, `j`, `k`, `l`) do not follow Hungarian notation.
 ### Methods and Properties
 
 - Use PascalCase for all method and property names.
-- For **private**, **internal**, and **protected** Program Organisation Units (POUs), prefix the name with `_`. For **public** POUs, do not use any prefix.
+- For **private**, **internal**, and **protected** POUs declared in POUs main body, prefix the name with `_` to avoid shadowing issues.
 
 ### Arrays
 
