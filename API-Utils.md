@@ -540,14 +540,6 @@ PROPERTY Cap : UDINT
 ```
 
 ---
-### Property: `Cap`
-**Description:** Provides the maximum capacity of the list.  
-**Signature:**
-```
-PROPERTY Cap : UDINT  
-```
-
----
 # Function Block: `CompList`
 ### Description
 A list implementation for managing `I_Component`.
