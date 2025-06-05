@@ -553,11 +553,11 @@ A list implementation for managing `I_Component`.
 
 **Signature:**
 ```
-METHOD Append : Result  
+METHOD Set : Result
 VAR_INPUT
-    nIndex : UDINT;  
-    iIn   : I_Component;  
-END_VAR  
+	iIn	: I_Component;
+	nIndex  : UDINT;
+END_VAR 
 ```
 
 ---
@@ -577,6 +577,106 @@ VAR_INPUT
     nIndex : UDINT;  
 	iOut   : REFERENCE TO I_Component;
 END_VAR  
+```
+
+---
+# Interface: `I_CompSet`
+### Description
+A list simple set implementation for managing `I_Component`.
+
+---
+### Method: `Appends`
+**Description:** Adds a component to the end of the set.  
+**Results:**
+- **`Ok`** - Successfully added to the set.
+- **`Err.Ovf`** - Set overflow.  
+- **`Err.Itf0`** - Interface argument is 0.
+
+**Signature:**
+```
+METHOD Append : Result
+VAR_INPUT
+	iComp: I_Component;
+END_VAR 
+```
+
+---
+### Method: `Get`
+**Description:** Retrieves the `I_Component` at the specified index.  
+**Results:**
+- **`Ok`** - Successfully retrieves the `I_Component`.
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+
+**Signature:**
+```
+METHOD Get : Result  
+VAR_INPUT  
+    nIndex : UDINT;  
+	iOut   : REFERENCE TO I_Component;
+END_VAR  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
+```
+
+---
+# Interface: `CompSet`
+### Description
+A list simple set implementation for managing `I_Component`.
+
+---
+### Method: `Appends`
+**Description:** Adds a component to the end of the set.  
+**Results:**
+- **`Ok`** - Successfully added to the set.
+- **`Err.Ovf`** - Set overflow.  
+- **`Err.Itf0`** - Interface argument is 0.
+
+**Signature:**
+```
+METHOD Append : Result
+VAR_INPUT
+	iComp: I_Component;
+END_VAR 
+```
+
+---
+### Method: `Get`
+**Description:** Retrieves the `I_Component` at the specified index.  
+**Results:**
+- **`Ok`** - Successfully retrieves the `I_Component`.
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+
+**Signature:**
+```
+METHOD Get : Result  
+VAR_INPUT  
+    nIndex : UDINT;  
+	iOut   : REFERENCE TO I_Component;
+END_VAR  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
 ```
 
 ---
