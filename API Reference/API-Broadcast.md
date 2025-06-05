@@ -234,9 +234,10 @@ END_VAR
 PROPERTY Tag : I_Tag  
 ```
 ---
-# Function Block: `AbstractReceiver`
+# Function Block: `AbstractReceiver` 
 ### Description
 Merges functionality of a `Receiver` and function block implementing `I_Callable` interface.
+
 ---
 ### Method: `Call`
 **Description:** Method that can be overridden to implement custom functionality.  
