@@ -540,6 +540,14 @@ PROPERTY Cap : UDINT
 ```
 
 ---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
+```
+
+---
 # Function Block: `CompList`
 ### Description
 A list implementation for managing `I_Component`.
@@ -577,6 +585,14 @@ VAR_INPUT
     nIndex : UDINT;  
 	iOut   : REFERENCE TO I_Component;
 END_VAR  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
 ```
 
 ---
@@ -618,22 +634,7 @@ END_VAR
 ```
 
 ---
-### Property: `Cap`
-**Description:** Provides the maximum capacity of the list.  
-**Signature:**
-```
-PROPERTY Cap : UDINT  
-```
 
----
-### Property: `Cap`
-**Description:** Provides the maximum capacity of the list.  
-**Signature:**
-```
-PROPERTY Cap : UDINT  
-```
-
----
 # Interface: `CompSet`
 ### Description
 A list simple set implementation for managing `I_Component`.
@@ -670,21 +671,3 @@ VAR_INPUT
 	iOut   : REFERENCE TO I_Component;
 END_VAR  
 ```
-
----
-### Property: `Cap`
-**Description:** Provides the maximum capacity of the list.  
-**Signature:**
-```
-PROPERTY Cap : UDINT  
-```
-
----
-### Property: `Cap`
-**Description:** Provides the maximum capacity of the list.  
-**Signature:**
-```
-PROPERTY Cap : UDINT  
-```
-
----
