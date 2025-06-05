@@ -237,10 +237,10 @@ END_VAR
 ```
 
 ---
-## Method: `ExptDecay`
-### Description
+# Function: `GetCycleTime`
+## Description
 Get task cycle time in seconds.
-### Signature:
+## Signature:
 ```
 METHOD GetCycleTime : LREAL
 ```
