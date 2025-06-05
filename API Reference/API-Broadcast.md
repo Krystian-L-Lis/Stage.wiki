@@ -213,7 +213,40 @@ PROPERTY Tag : I_Tag
 # Function Block: `Receiver`
 ### Description
 Represents a receiver in the broadcast system. Implements the necessary methods for receiving events.
+---
+### Method: `FB_Init`
+**Description:** Initializes the receiver.  
+**Signature:**
+```
+METHOD FB_Init: BOOL
+VAR_INPUT
+    bInitRetains: BOOL;
+    bInCopyCode: BOOL;
 
+    iCallable: I_Callable;
+END_VAR
+```
+---
+### Property: `Tag`
+**Description:** Provides access to the tag associated with the signal.  
+**Signature:**
+```
+PROPERTY Tag : I_Tag  
+```
+---
+# Function Block: `AbstractReceiver`
+### Description
+Merges functionality of a `Receiver` and function block implementing `I_Callable` interface.
+---
+### Method: `Call`
+**Description:** Method that can be overridden to implement custom functionality.  
+**Signature:**
+```
+METHOD Call
+VAR_INPUT
+	iArg	: I_Arg;
+END_VAR
+```
 ---
 ### Property: `Tag`
 **Description:** Provides access to the tag associated with the signal.  
