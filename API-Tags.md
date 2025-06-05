@@ -502,16 +502,16 @@ END_VAR
 ```
 
 ---
-# Function: `MatchTagPathPattern`
+# Function: `MatchPath`
 ### Description
 Returns whether the symbol's path matches the provided pattern. Supports wildcards (`*`) that can cover multiple segments.  
 **Example pattern:** `*.functionBlock.*.bBool`
 ### Results
 - **`Ok`** - Path matches the pattern.
-- **`None`** - Path does not match the pattern.
+- **`Err.NoMatch`** - Path does not match the pattern.
 ### Signature
 ```
-FUNCTION MatchSymPathPattern : Result  
+FUNCTION MatchPath: Result  
 VAR_INPUT  
     sAddress : Str;  // The symbol's path to evaluate  
     sPattern : Str;  // The pattern to match against  
