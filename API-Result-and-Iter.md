@@ -134,8 +134,10 @@ Initialization error.
 ### **`NotFound`**
 **Value:** `-15`  
 Item not found.
+### **`InvItf`** 
 **Value:** `-16`  
-Invalid interface.
+Invalid interface. 
+
 ---
 # Generic Result Constants
 ### **`None`**
