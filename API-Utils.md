@@ -245,51 +245,6 @@ Get task cycle time in seconds.
 METHOD GetCycleTime : LREAL
 ```
 ---
-# Interface: `I_Arg`
-### Description
-A interface designed for transmitting data via a `Broadcast` system. Allows debugging and querying.
-
----
-### Signature
-```
-INTERFACE I_Arg EXTENDS __SYSTEM.IQueryInterface, I_Debug  
-```
-
----
-# Function: `IArgAsIComp`
-### Description
-Casts `I_Arg` to `I_Component`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Component`.
-- **`Err.Itf0`** - `iSource` is null.
-- **`Err.NoMatch`** - Cast fails; returns null.
-### Signature
-```
-FUNCTION IArgAsIComp : Result  
-VAR_INPUT
-	iIn		: I_Arg;
-	iOut	: REFERENCE TO I_Component;
-END_VAR 
-```
-
----
-# Function: `ICompToIArg`
-### Description
-Casts `I_Component` to `I_Arg`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Arg`.
-- **`Err.Itf0`** - `iSource` is null.
-- **`Err.NoMatch`** - Cast fails; returns null.
-### Signature
-```
-FUNCTION ICompToIArg : Result  
-VAR_INPUT
-	iIn		: I_Component;
-	iOut	: REFERENCE TO I_Arg;
-END_VAR  
-```
-
----
 # Interface: `I_ArgQueue`
 ### Description
 A circular queue implementation for managing `I_Arg`.
