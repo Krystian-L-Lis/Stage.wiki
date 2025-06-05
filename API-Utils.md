@@ -493,3 +493,98 @@ END_VAR
 ```
 
 ---
+# Interface: `I_CompList`
+### Description
+A list implementation for managing `I_Component`.
+
+---
+### Method: `Set`
+**Description:** Adds, updates, or removes an argument in the list at the specified index.  
+**Results:**
+- **`Ok`** - Successfully adds, modifies, or removes an entry.
+- **`Err.Idx`** - Index is out of bounds.  
+
+**Signature:**
+```
+METHOD Append : Result  
+VAR_INPUT
+    nIndex : UDINT;  
+    iIn   : I_Component;  
+END_VAR  
+```
+
+---
+### Method: `Get`
+**Description:** Retrieves the `I_Component` at the specified index.  
+**Results:**
+- **`Ok`** - Successfully retrieves the `I_Component`.
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+- `Err.Idx` - `iOut` = 0.
+
+**Signature:**
+```
+METHOD Get : Result  
+VAR_INPUT  
+    nIndex : UDINT;  
+	iOut   : REFERENCE TO I_Component;
+END_VAR  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
+```
+
+---
+# Function Block: `CompList`
+### Description
+A list implementation for managing `I_Component`.
+
+---
+### Method: `Set`
+**Description:** Adds, updates, or removes an argument in the list at the specified index.  
+**Results:**
+- **`Ok`** - Successfully adds, modifies, or removes an entry.
+- **`Err.Idx`** - Index is out of bounds.  
+
+**Signature:**
+```
+METHOD Append : Result  
+VAR_INPUT
+    nIndex : UDINT;  
+    iIn   : I_Component;  
+END_VAR  
+```
+
+---
+
+### Method: `Get`
+**Description:** Retrieves the `I_Component` at the specified index.  
+**Results:**
+- **`Ok`** - Successfully retrieves the `I_Component`.
+- `Err.Idx` - The specified index is out of bounds.
+- `Err.InvRef` - Invalid output reference.
+- `Err.Idx` - `iOut` = 0.
+
+**Signature:**
+```
+METHOD Get : Result  
+VAR_INPUT  
+    nIndex : UDINT;  
+	iOut   : REFERENCE TO I_Component;
+END_VAR  
+```
+
+---
+### Property: `Cap`
+**Description:** Provides the maximum capacity of the list.  
+**Signature:**
+```
+PROPERTY Cap : UDINT  
+```
+
+---
