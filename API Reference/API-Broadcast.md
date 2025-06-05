@@ -76,7 +76,7 @@ END_VAR
 ---
 # Interface: `I_Receiver`
 ### Description
-Represents a receiver in the broadcast system. Implements methods for receiving events and pairing signals. Extends `I_Tagged`.
+Represents a receiver in the broadcast system. Implements methods for receiving events. Extends `I_Tagged`.
 
 ---
 # Interface: `I_Signal`
@@ -212,40 +212,7 @@ PROPERTY Tag : I_Tag
 ---
 # Function Block: `Receiver`
 ### Description
-Represents a receiver in the broadcast system. Implements the necessary methods for receiving events and pairing signals.
-
----
-### Method: `Pair`
-**Description:** Pairs the receiver with a signal.  
-**Results:**
-- **`Ok`** - Pairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
-- **`Err.Ovf`** - No space for another pairing.  
-    **Signature:**
-```
-METHOD Pair : Result  
-VAR_INPUT  
-    iSignal : I_Signal;  
-END_VAR  
-```
-
----
-### Method: `Unpair`
-**Description:** Unpairs the signal from a specified receiver.  
-**Results:**
-- **`Ok`** - Unpairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-    **Signature:**
-```
-METHOD Unpair : Result  
-VAR_INPUT  
-    iSignal : I_Signal;  
-END_VAR  
-```
+Represents a receiver in the broadcast system. Implements the necessary methods for receiving events.
 
 ---
 ### Property: `Tag`
