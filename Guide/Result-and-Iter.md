@@ -107,7 +107,8 @@ An alias over `INT` value. The idea is that any value larger than `0` means succ
     InfLoop         : Result := -12; // Potential infinity loop
     IncArg          : Result := -13; // Incorrect input argument
     Init            : Result := -14; // Initialization error
-    NotFound		: Result := -15; // Item not found
+    NotFound	    : Result := -15; // Item not found
+    InvItf          : Result := -16; // Invalid interface
 ```
 
 ## `ResultToStr`
