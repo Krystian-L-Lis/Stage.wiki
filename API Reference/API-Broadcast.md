@@ -213,6 +213,7 @@ PROPERTY Tag : I_Tag
 # Function Block: `Receiver`
 ### Description
 Represents a receiver in the broadcast system. Implements the necessary methods for receiving events.
+
 ---
 ### Method: `FB_Init`
 **Description:** Initializes the receiver.  
