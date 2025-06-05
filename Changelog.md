@@ -1,5 +1,15 @@
 # Core:
 
+## 2.0.0
+- Renamed to `StageCore`.
+- Renamed `MatchTagPatternPath` to `MatchPath`.
+- `MatchPath` now returns `Err.NoMatch` upon fail instead of `None`.
+- Removed `List` and `Sets` to `StageUtils`.
+- Removed pairing and unpairing functionality from `I_Receiver`.
+- Added `AbstractReceiver` to streamline building custom receivers. This FB merges receiver and callable functionality.
+- Added `Err.InvItf` to cover scenarios when interface valid but incorrect.
+
+
 ## 1.2.0
 - The `I_Execute.Execute(nPhase: INT)` method now supports dynamic phase dispatch.
 Each execution node includes a `Phase` property, allowing the same `I_Execute` implementation to participate in multiple execution stages through a single method. The same feature has been added to `I_Init` and `Init`.
@@ -37,6 +47,12 @@ Each execution node includes a `Phase` property, allowing the same `I_Execute` i
 - Release
 
 # Utils
+
+## 2.0.0
+- Renamed to `StageUtils`.
+- Added lazy implementations: `ArgList`, `ArgQueue`, `CompList`, `CompSet`.
+- Fixed `GetCycleTime` and renamed it to `GetTaskCycleTime`.
+- Added `Random` to `Math`.
 
 ## 1.2.0
 - Added `ExptDecay` and `GetCycleTime` methods to `Math` program.
