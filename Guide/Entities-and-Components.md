@@ -81,15 +81,13 @@ _entityAEnd: EntityEnd;
 - `_componentA` belongs to `_entityA`, and `_componentB` belongs to `_entityB`.
 - The fact that `_entityB` is declared inside `_entityA` does **not** mean `_entityB` is a child of `_entityA`.
 - `EntityEnd` closes the scope of the most recently opened entity.
+
 ## Core Elements
 
 ### `EntityStart`
 
 The `EntityStart` function block serves as a **unique identifier** within the EC system, grouping and referencing a collection of components. It offers a flexible structure where the encapsulating function block doesn’t need to implement or extend any specific functionality. Instead, it can act as a **raw container** for one or more entity instances and their components. This allows for very modular design.
-#### Key Features:
 
-- **Component Management**: Entities can retrieve specific components using their index.
-- **Metadata Access**: Entities expose their unique identifier (`Id`) and the number of components (`Size`) they manage.
 ### `Component`
 
 The `Component` function block registers a component within the system and associates it with a specific entity during initialization, ensuring that the program structure is fully established upon the completion of the `FB_Init` cycle.  It implements `I_FatComponent` that allows its functionality and also stores some metadata regarding underlying raw `I_Component`.
@@ -131,12 +129,12 @@ PROGRAM MAIN
 VAR
 	customEntity		: CustomEntity;
 	iEntity				: I_Entity := customEntity.GetEntity();
-	iComp				: I_FatComponent;
+	iComp				: I_Component;
 	iCustom				: I_CustomComponent;
 END_VAR
 
 // Retrieve a component associated with an entity
-IF IsOk(iEntity.Get(1, iComp)) THEN
+IF IsOk(iEntity.GetNextEntity(iComp)) THEN
 	// Cast the I_Component to I_CustomComponent
 	IF __QUERYINTERFACE(iComp.Raw, iCustom) THEN
 		// This returns TRUE
@@ -145,9 +143,9 @@ END_IF
 
 ```
 
-### `GetEntity`
+### `GetNextEntity` and `GetPrevEntity`
 
-The `GetEntity` function allows you to browse through entities within the system. It accepts an **index** as input and returns an `I_Entity` interface pointer, enabling access to the corresponding entity for further operations or queries.
+These functions allow you to browse through entities within the system. They accept a reference to the `I_Entity` interface. If the passed reference is `0`, then `GetNextEntity` will return the first entity, and `GetPrevEntity` will return the last entity. Otherwise, they return the next or previous entity in relation to the passed entity.
 
 **Example Usage:**
 
@@ -155,13 +153,12 @@ The `GetEntity` function allows you to browse through entities within the system
 FUNCTION_BLOCK CustomEntity
 METHOD Init
 	VAR
-		i ,j	: Iter(1);
 		iEntity	: I_Entity;
-		iComp	: I_FatComponent;
+		iComp	: I_Component;
 	END_VAR
 	
-	WHILE IsOk(GetEntity(i.Next(), iEntity)) DO
-		WHILE IsOk(iEntity.Get(j.Next(), iComp)) DO
+	WHILE IsOk(GetNextEntity(iEntity)) DO
+		WHILE IsOk(iEntity.GetNextComp(iComp)) DO
 			// Operate on entity components
 		END_WHILE
 	END_WHILE
