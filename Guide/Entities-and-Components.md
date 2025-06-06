@@ -15,13 +15,9 @@ The EC is designed to facilitate the following:
 - **Loose coupling**: Track and modify the state of machines or subsystems with minimal interdependency.
 
 #### Internal Implementation
-In PLC programming, **dynamic memory allocation** is generally avoided due to its impact on timing predictability and potential for introducing errors in real-time systems. Instead, this framework uses **pre-allocated resources** to ensure stable and predictable memory usage. Users can adjust the resource parameters to fit their application needs. 
+In PLC programming, **dynamic memory allocation** is generally avoided due to its impact on timing predictability and potential for introducing errors in real-time systems. Instead, this framework uses **pre-allocated resources** to ensure stable and predictable memory usage.
 
-The framework keeps track of **Entity-Component pairings** through a globally managed array, with each entry representing a paired connection between a Entity and its Component(s). The array has a fixed size set by `Param.COMP_CAP`, with a default capacity of 100 pairs. If pairings exceed this limit, the framework will register a `DebugMsg` (see the `Debug` for more on message handling). Additionally, `Param.ENTITY_CAP` limits the maximum number of entities which can be present in the system.
-
-> **Note**: For instructions on modifying library parameters, refer to [Beckhoff Infosys](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/3470837515.html&id=).
-
-> **Warning**: This framework uses **1-based indexing**. Ensure all parameters and queries are set accordingly to avoid errors or unexpected behaviour.
+The framework keeps track of **Entity-Component pairings** through a globally managed linked list.
 
 ## Entity scopes
 
