@@ -179,6 +179,22 @@ END_VAR
 ```
 
 ---
+# Function: `IsEnd`
+### Description
+Returns `TRUE` for `Err.End` error (`Result = Err.End`). Optionally carries the value over to `nOut` for further processing.
+### Signature
+
+```
+FUNCTION IsErr : BOOL  
+VAR_INPUT  
+    nIn : Result;  // Result variable to check for an error  
+END_VAR  
+VAR_OUTPUT  
+    nOut : Result;  // Carries the input value for further use  
+END_VAR  
+```
+
+---
 # Function: `IsFail`
 ### Description
 Returns `TRUE` for NOT Ok values (`Result =< 0`). Optionally carries the value over to `nOut` for further processing.

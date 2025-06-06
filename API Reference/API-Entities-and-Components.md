@@ -33,9 +33,9 @@ PROPERTY Raw: I_Component
 ```
 
 ---
-# Interface: `I_FatComponent`
+# Interface: `I_Component`
 ### Description
-Stores raw `I_Component` value and additional metadata.
+Stores raw `I_RawComponent` value and additional metadata.
 
 ---
 ### Property: `Entity`
@@ -58,18 +58,36 @@ PROPERTY Raw: I_RawComponent
 ---
 # Function: `GetNextEntity`
 ### Description
-Retrieves the `I_Entity` instance at the given `nIndex` from the global entity list.
+Retrieves the `I_Entity` instance. It is either next entity in relation to the inputted one or first entity if passed interface pointer contains null.
 ### Results
-- **`Ok`** - Returns `I_Entity`.
-- `Err.NotFound` - Returns Null
-- `Err.InvRef` - Returns Null, invalid reference 
+- `Ok` - Success. Replaces value of `iEntity` with the first or following entity.
+- `Err.InvRef` - Invalid reference.
+- `Err.Itf0` - No entity. Nulls passed interface pointer.
+- `Err.End` - End of collection. Nulls passed interface pointer.
 
 **Signature:**
 ```
-FUNCTION GetEntity : Result  
+FUNCTION GetNextEntity : Result  
 VAR_INPUT  
-    nIndex : UDINT;  
-	iOut   : REFERENCE TO I_Entity;
+	iEntity   : REFERENCE TO I_Entity;
+END_VAR
+```
+
+---
+# Function: `GetPrevEntity`
+### Description
+Retrieves the `I_Entity` instance. It is either previous entity in relation to the inputted one or last entity if passed interface pointer contains null.
+### Results
+- `Ok` - Success. Replaces value of `iEntity` with the last or previous entity.
+- `Err.InvRef` - Invalid reference.
+- `Err.Itf0` - No entity. Nulls passed interface pointer.
+- `Err.End` - End of collection. Nulls passed interface pointer.
+
+**Signature:**
+```
+FUNCTION GetPrevEntity : Result  
+VAR_INPUT  
+	iEntity   : REFERENCE TO I_Entity;
 END_VAR
 ```
 
@@ -79,7 +97,7 @@ END_VAR
 Finds the owning entity of a given component in the Entity-Component system. This may involve a costly search operation, iterating through all components.
 ### Results
 - **`Ok`** - Successfully retrieves the `I_Entity` that owns the component.
-- `Err.Itf0` - `iIn` = 0.
+- `Err.Itf0` - `iIn = 0`.
 - `Err.InvRef` - Invalid output reference.
 - `Err.NotFound` - No owning entity is found, returning null. 
 
@@ -87,7 +105,7 @@ Finds the owning entity of a given component in the Entity-Component system. Thi
 ```
 FUNCTION GetOwnerFromRaw : Result  
 VAR_INPUT  
-    iIn: I_Component;  
+	iIn: I_RawComponent;
 	iOut: REFERENCE TO I_Entity;
 END_VAR
 ```
@@ -98,28 +116,43 @@ END_VAR
 Represents a registered entity in the Entity-Component system.
 
 ---
-### Method: `Get`
-**Description:** Retrieves a specific component from the entity based on the provided index. Returns `None` if the index is out of range or the entity size is zero. Returns `Err.InvRef` if the reference to interface variable is invalid. Otherwise returns `Ok`.
+### Method: `GetNextComp`
+**Description:** Retrieves a next component after the inputted one or first component if referenced value is `0`. 
+**Returns:
+- `Ok` - Returns upon success, updates referenced value with new component. 
+- `Err.InvRef` - Invalid output reference.
+- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
+- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
+- `Err.End` - No more components. Nulls reference.
 
 **Signature:**
 ```
-METHOD Get : Result  
+METHOD GetNextComp : Result  
 VAR_INPUT  
-    nIndex : UDINT;   
-    iOut	: REFERENCE TO I_FatComponent; 
+    iOut	: REFERENCE TO I_Component; 
 END_VAR  
 ```
 
 ---
-### Property: `Id`
-**Description:** Returns the unique identifier of the entity, used for tracking and referencing within the EC system.  
+### Method: `GetPrevComp`
+**Description:** Retrieves a previous component before the inputted one or last component if referenced value is `0`. 
+**Returns:
+- `Ok` - Returns upon success, updates referenced value with new component. 
+- `Err.InvRef` - Invalid output reference.
+- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
+- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
+- `Err.End` - No more components. Nulls reference.
 
 **Signature:**
 ```
-PROPERTY Id : UDINT  
+METHOD GetPrevComp : Result  
+VAR_INPUT  
+    iOut	: REFERENCE TO I_Component; 
+END_VAR  
 ```
 
 ---
+### 
 ### Property: `Size`
 **Description:** Provides the size of the entity, indicating the number of components it manages.  
 
@@ -135,25 +168,39 @@ Represents a registered entity in the Entity-Component system and start of its s
 Nested scopes are possible, components are always registered within most inner scope. Implements `I_Entity`.
 
 ---
-### Method: `Get`
-**Description:** Retrieves a specific component from the entity based on the provided index. Returns `None` if the index is out of range or the entity size is zero. Returns `Err.InvRef` if the reference to interface variable is invalid. Otherwise, returns `Ok`. 
+### Method: `GetNextComp`
+**Description:** Retrieves a next component after the inputted one or first component if referenced value is `0`. 
+**Returns:
+- `Ok` - Returns upon success, updates referenced value with new component. 
+- `Err.InvRef` - Invalid output reference.
+- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
+- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
+- `Err.End` - No more components. Nulls reference.
 
 **Signature:**
 ```
-METHOD Get : Result  
+METHOD GetNextComp : Result  
 VAR_INPUT  
-    nIndex : UDINT;  
-    iOut : REFERENCE TO I_FatComponent;  
+    iOut	: REFERENCE TO I_Component; 
 END_VAR  
 ```
 
 ---
-### Property: `Id`
-**Description:** Returns the unique identifier of the entity, used for tracking and referencing within the EC system.  
+### Method: `GetPrevComp`
+**Description:** Retrieves a previous component before the inputted one or last component if referenced value is `0`. 
+**Returns:
+- `Ok` - Returns upon success, updates referenced value with new component. 
+- `Err.InvRef` - Invalid output reference.
+- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
+- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
+- `Err.End` - No more components. Nulls reference.
 
 **Signature:**
 ```
-PROPERTY Id : UDINT  
+METHOD GetPrevComp : Result  
+VAR_INPUT  
+    iOut	: REFERENCE TO I_Component; 
+END_VAR  
 ```
 
 ---
