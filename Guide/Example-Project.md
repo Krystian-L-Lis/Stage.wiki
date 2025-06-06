@@ -274,10 +274,6 @@ Adding a new room is extremely simple. Just declare another instance of a room e
 
 No further modifications are needed. Once declared, the system will automatically integrate the new room into the heating request process.
 
-
-
-### Adding new room type
-
 ---
 
 <p align="center">
