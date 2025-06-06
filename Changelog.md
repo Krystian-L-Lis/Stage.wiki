@@ -1,5 +1,8 @@
 # Core:
 
+## 3.1.0
+- Optimized runtime behavior to consume less stack memory.
+
 ## 3.0.0
 - Refactored the Entity-Component system to remove reliance on external library parameters. The underlying implementation has been changed to a linked list.
 - Removed `GetEntity`.
