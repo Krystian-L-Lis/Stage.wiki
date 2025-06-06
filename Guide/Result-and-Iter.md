@@ -109,6 +109,7 @@ An alias over `INT` value. The idea is that any value larger than `0` means succ
     Init            : Result := -14; // Initialization error
     NotFound	    : Result := -15; // Item not found
     InvItf          : Result := -16; // Invalid interface
+    End             : Result := -17; // End of collection
 ```
 
 ## `ResultToStr`
@@ -126,6 +127,7 @@ These functions are:
 - `IsFail` - Check for not Ok values.
 - `IsNone` - Check for `None` value.
 - `IsSome` - Check for either success or failure.
+- `IsEnd` - Checks for end of collection errors
 
 The result functions take `Result` as input and optionally output the same result for further processing.
 
@@ -169,6 +171,7 @@ END_CASE
 - `ResultToStr` - Converts `Result` values to strings.
 - `IsOk` - Checks for success values in `Result`.
 - `IsErr` - Checks for failure values in `Result`.
+- `IsEnd` -  Checks for not `Err.End` values in `Result`.
 - `IsFail` -  Checks for not `Ok` values in `Result`.
 - `IsNone` -  Checks for neutral (`None`) values in `Result`.
 - `IsSome` - Checks for non-neutral (`Ok` or `Err`) values in `Result`.
