@@ -1,5 +1,14 @@
 # Core:
 
+## 3.0.0
+- Refactored the Entity-Component system to remove reliance on external library parameters. The underlying implementation has been changed to a linked list.
+- Removed `GetEntity`.
+- Added `GetNextEntity` and `GetPrevEntity`.
+- Removed `I_Entity.Id`, `I_Entity.Get`, and their corresponding implementations.
+- Added `I_Entity.GetNextComp` and `I_Entity.GetPrevComp`, along with their implementations.
+- Renamed `I_FatComponent` to `I_Component`, and `I_Component` to `I_RawComponent`, as `I_RawComponent` is used less frequently than `I_Component`.
+- Added `Err.End` error value and the `IsEnd` function.
+
 ## 2.0.0
 - Renamed to `StageCore`.
 - Renamed `MatchTagPatternPath` to `MatchPath`.
