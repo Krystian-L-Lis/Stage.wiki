@@ -167,21 +167,18 @@ END_METHOD
 
 ## Summary
 
-- **`Param.ENTITY_CAP`** - Maximum number of `Entity` instances.
-- **`Param.COMP_CAP`** - Maximum number of `Entity`-`Component` pairings.
 - **`EntityStart`** - Registers entity and opens its scope.
 - **`EntityEnd`** - Closes the scope of the most recently opened entity.
 - **`EntityExtend`** - Re-opens entity scope for further extension.
 - **`Component`** - Registers a component within an entity.
-- **`I_Component`** - Basic interface defining components.
-- **`I_FatComponent`** - Interface defining structure that manages raw component.
-- **`GetEntity`** - Allows browsing of the `Entity` register.
+- **`I_RawComponent`** - Basic interface defining components.
+- **`I_Component`** - Interface defining structure that manages raw component.
+- **`GetNextEntity`** - Allows browsing of the `Entity` register from first to last.
+- **`GetPrevEntity`** - Allows browsing of the `Entity` register from last to first.
 - **`I_Entity`** - An interface pointer to `Entity`.
 
 Additionally, this framework provides:
-- `CompList` - an managed array of `I_Component`.
 - `GetOwnerFromRaw` - an function to find `I_Component`'s owner.
-- `RegComp` - Registers a component within an `Entity`.
 
 ---
 
