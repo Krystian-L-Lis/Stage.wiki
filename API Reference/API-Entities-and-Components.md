@@ -1,6 +1,6 @@
 # Function Block: `Component`
 ### Description
-Allows registration of FB implementing `I_Component`. The framework will automatically add this function block to the entity's scope. Implements `I_FatComponent`.
+Allows registration of FB implementing `I_RawComponent`. The framework will automatically add this function block to the entity's scope. Implements `I_Component`.
 
 ---
 ### Method: `FB_Init`
@@ -10,7 +10,7 @@ METHOD FB_Init: BOOL
 VAR_INPUT  
     bInitRetains : BOOL;  
     bInCopyCode  : BOOL;  
-    iComponent   : I_Component; // Raw component to register
+    iComponent   : I_RawComponent; // Raw component to register
 END_VAR   
 ```
 
@@ -48,15 +48,15 @@ PROPERTY Entity: I_Entity
 
 ---
 ### Property: `Raw`
-**Description:** Returns raw `I_Component` pointer.
+**Description:** Returns raw `I_RawComponent` pointer.
 
 **Signature:**
 ```
-PROPERTY Raw: I_Component  
+PROPERTY Raw: I_RawComponent  
 ```
 
 ---
-# Function: `GetEntity`
+# Function: `GetNextEntity`
 ### Description
 Retrieves the `I_Entity` instance at the given `nIndex` from the global entity list.
 ### Results
