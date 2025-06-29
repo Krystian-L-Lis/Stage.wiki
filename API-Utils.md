@@ -242,5 +242,5 @@ END_VAR
 Get task cycle time in seconds.
 ## Signature:
 ```
-METHOD GetCycleTime : LREAL
+METHOD GetCycleTime : LREAL // Just assign _TaskInfo as _TaskInfo cannot be accessed from lib :(
 ```
