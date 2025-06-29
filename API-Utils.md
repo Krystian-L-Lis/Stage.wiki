@@ -210,7 +210,7 @@ END_VAR
 ---
 ## Method: `LinearScale`
 ### Description
-Normalize value.
+Scale value.
 ### Signature:
 ```
 METHOD LinearScale: LREAL
