@@ -208,12 +208,12 @@ END_VAR
 ```
 
 ---
-## Method: `Normalization`
+## Method: `LinearScale`
 ### Description
 Normalize value.
 ### Signature:
 ```
-METHOD Normalization : LREAL
+METHOD LinearScale: LREAL
 VAR_INPUT
 	rX	: LREAL; // Input value.
 	rMinX	: LREAL; // Min input value.
