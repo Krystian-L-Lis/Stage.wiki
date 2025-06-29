@@ -237,12 +237,12 @@ END_VAR
 ```
 
 ---
-# Function: `GetCycleTime`
+# Function: `GetTaskCycleTime`
 ## Description
 Get task cycle time in seconds.
 ## Signature:
 ```
-METHOD GetCycleTime : LREAL
+METHOD GetTaskCycleTime : LREAL
 VAR_IN_OUT CONSTANT
 	taskInfo: ARRAY[*] OF PlcTaskSystemInfo; // Just assign _TaskInfo as _TaskInfo cannot be accessed from lib :(
 END_VAR
