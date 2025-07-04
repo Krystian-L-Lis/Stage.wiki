@@ -1,4 +1,4 @@
-These are the conventions used in the provided examples, and the framework in general.
+These are the conventions used in the provided examples, and the framework in general. [GoHome](Home)
 
 # Primitives and Basic Types
 
