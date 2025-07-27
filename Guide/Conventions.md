@@ -43,15 +43,6 @@ Loop iterators (`i`, `j`, `k`, `l`) do not follow Hungarian notation.
 - All arrays must start from index **1** to maintain consistency with natural counting conventions. This approach ensures clarity across all applications, as real-world machines are never counted from zero. Mixing system-based indexing (starting at 0) with real-world logic (starting at 1) can lead to confusion and potential errors. By standardising array indexing to begin at **1**, we align with intuitive human practices and avoid discrepancies across different logic implementations.
 
 ---
-# Framework-Specific Conventions
-
-- Use the prefix `on` for receivers (event handlers).
-- Use the suffix `Event` for signals.
-- Use name `_entityStart : EntityStart;` to start the `Entity`.
-- Use name `_entityEnd : EntityEnd;` to close/end the `Entity`.
-- Use name `_entityExtend : EntityExtend(_entityStart);` to reopen the `Entity`.
-
----
 
 <p align="center">
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Rationale">&lt; Previous</a> | 

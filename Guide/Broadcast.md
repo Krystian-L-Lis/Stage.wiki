@@ -1,17 +1,9 @@
 # Overview
 
-This framework implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs. The core principle here is a **separation of concerns**: by decoupling components, the publisher can emit events without needing to know specifics about who or what is receiving them. This setup is particularly useful in modular applications where different parts of the program respond to events independently.
+This framework implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs.  The publisher can emit events without needing to know specifics about who or what is receiving them.
 
 > **Warning**: The code examples provided are intended to illustrate typical use cases for this framework. They focus on demonstrating concepts and usage patterns and may not be syntactically correct.
-
-## Purpose and Use Cases
-
-In a typical automation environment, you might need to:
-+ **React to sensor data** by notifying a control system when certain thresholds are met.
-+ **Trigger actions in response to machine states**, such as alerting a monitoring system when a machine enters a fault state.
-+ **Manage distributed communication** where multiple function blocks can subscribe to specific events.
-
-## Internal Implementation
+# Internal Implementation
 
 In PLC programming, **dynamic memory allocation** is generally avoided due to its impact on timing predictability and potential for introducing errors in real-time systems. Instead, this framework uses **pre-allocated resources** to ensure stable and predictable memory usage. Users can adjust the resource parameters to fit their application needs.
 

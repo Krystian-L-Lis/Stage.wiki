@@ -1,232 +1,235 @@
-# Function Block: `Component`
-### Description
-Allows registration of FB implementing `I_RawComponent`. The framework will automatically add this function block to the entity's scope. Implements `I_Component`.
+# `I_RawComponent`
+**Type:** Interface
+**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)
+**Description:**
+Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 
 ---
-### Method: `FB_Init`
+# `I_Component`
+**Type:** Interface  
+**Extends:** [`I_Debug`](API-Debug#I_Debug)
+**Description:**  
+Represents a component interface with metadata.
+### Members
+#### `Entity`
+**Type:** Property  
+**Description:** Returns the parent entity.  
+**Signature:** `PROPERTY Entity: I_Entity`
+
+---
+#### `Raw`
+**Type:** Property  
+**Description:** Returns the raw `I_RawComponent` pointer.  
+**Signature:** `PROPERTY Raw: I_RawComponent`
+
+---
+# `Component`
+**Type:** Function Block  
+**Implements:** [`I_Component`](API-Entities-and-Components#I_Component)
+**Description:**  
+Allows registration of a function block implementing `I_RawComponent`. The framework automatically adds this function block to the entity's scope.
+### Members
+#### `FB_Init`
+**Description:** Initializes the `Component` with the raw component reference.  
 **Signature:**
 ```
-METHOD FB_Init: BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
+METHOD FB_Init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;
+    bInCopyCode  : BOOL;
     iComponent   : I_RawComponent; // Raw component to register
-END_VAR   
-```
-
----
-### Property: `Entity`
-**Description:** Returns parent `I_Entity`.
-
-**Signature:**
-```
-PROPERTY Entity: I_Entity   
-```
-
----
-### Property: `Raw`
-**Description:** Returns raw `I_Component` pointer.
-
-**Signature:**
-```
-PROPERTY Raw: I_Component  
-```
-
----
-# Interface: `I_Component`
-### Description
-Stores raw `I_RawComponent` value and additional metadata.
-
----
-### Property: `Entity`
-**Description:** Returns parent `I_Entity`.
-
-**Signature:**
-```
-PROPERTY Entity: I_Entity   
-```
-
----
-### Property: `Raw`
-**Description:** Returns raw `I_RawComponent` pointer.
-
-**Signature:**
-```
-PROPERTY Raw: I_RawComponent  
-```
-
----
-# Function: `GetNextEntity`
-### Description
-Retrieves the `I_Entity` instance. It is either next entity in relation to the inputted one or first entity if passed interface pointer contains null.
-### Results
-- `Ok` - Success. Replaces value of `iEntity` with the first or following entity.
-- `Err.InvRef` - Invalid reference.
-- `Err.Itf0` - No entity. Nulls passed interface pointer.
-- `Err.End` - End of collection. Nulls passed interface pointer.
-
-**Signature:**
-```
-FUNCTION GetNextEntity : Result  
-VAR_INPUT  
-	iEntity   : REFERENCE TO I_Entity;
 END_VAR
 ```
 
 ---
-# Function: `GetPrevEntity`
-### Description
-Retrieves the `I_Entity` instance. It is either previous entity in relation to the inputted one or last entity if passed interface pointer contains null.
-### Results
-- `Ok` - Success. Replaces value of `iEntity` with the last or previous entity.
-- `Err.InvRef` - Invalid reference.
-- `Err.Itf0` - No entity. Nulls passed interface pointer.
-- `Err.End` - End of collection. Nulls passed interface pointer.
+#### `Entity`
+**Type:** Property  
+**From:** [`I_Component`](API-Entities-and-Components#I_Component)
+**Description:** Returns the parent entity.  
+**Signature:** `PROPERTY Entity: I_Entity`
 
+---
+#### `Raw`
+**Type:** Property  
+**From:** [`I_Component`](API-Entities-and-Components#I_Component)
+**Description:** Returns the raw `I_Component` pointer.  
+**Signature:** `PROPERTY Raw: I_Component`
+
+---
+# `GetNextEntity`
+**Type:** Function  
+**Description:**  
+Retrieves the next `I_Entity` relative to the input, or the first entity if input is null.  
+**Returns:**
+- `Ok` – Success. Replaces `iEntity` with the next or first entity.
+- `Err.InvRef` – Invalid reference.
+- `Err.Itf0` – Null input; no entity found.
+- `Err.End` – End of collection reached.
 **Signature:**
 ```
-FUNCTION GetPrevEntity : Result  
-VAR_INPUT  
-	iEntity   : REFERENCE TO I_Entity;
+FUNCTION GetNextEntity : Result
+VAR_INPUT
+    iEntity : REFERENCE TO I_Entity;
 END_VAR
 ```
-
 ---
-# Function: `GetOwnerFromRaw`
-### Description
-Finds the owning entity of a given component in the Entity-Component system. This may involve a costly search operation, iterating through all components.
-### Results
-- **`Ok`** - Successfully retrieves the `I_Entity` that owns the component.
-- `Err.Itf0` - `iIn = 0`.
-- `Err.InvRef` - Invalid output reference.
-- `Err.NotFound` - No owning entity is found, returning null. 
-
+# `GetPrevEntity`
+**Type:** Function  
+**Description:**  
+Retrieves the previous `I_Entity` relative to the input, or the last entity if input is null.  
+**Returns:**
+- `Ok` – Success. Replaces `iEntity` with the previous or last entity.
+- `Err.InvRef` – Invalid reference.
+- `Err.Itf0` – Null input; no entity found.
+- `Err.End` – Start of collection reached.
 **Signature:**
 ```
-FUNCTION GetOwnerFromRaw : Result  
-VAR_INPUT  
-	iIn: I_RawComponent;
-	iOut: REFERENCE TO I_Entity;
+FUNCTION GetPrevEntity : Result
+VAR_INPUT
+    iEntity : REFERENCE TO I_Entity;
 END_VAR
 ```
-
-
-# Interface: `I_Entity`
-### Description
-Represents a registered entity in the Entity-Component system.
-
 ---
-### Method: `GetNextComp`
-**Description:** Retrieves a next component after the inputted one or first component if referenced value is `0`. 
-**Returns:
-- `Ok` - Returns upon success, updates referenced value with new component. 
-- `Err.InvRef` - Invalid output reference.
-- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
-- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
-- `Err.End` - No more components. Nulls reference.
-
+# `GetOwnerFromRaw`
+**Type:** Function  
+**Description:**  
+Finds the owning entity of a given component. Costly.  
+**Returns:**
+- `Ok` – Owning entity successfully found.
+- `Err.Itf0` – Null input.
+- `Err.InvRef` – Invalid output reference.
+- `Err.NotFound` – No owning entity found; `iOut` is null.
 **Signature:**
 ```
-METHOD GetNextComp : Result  
-VAR_INPUT  
-    iOut	: REFERENCE TO I_Component; 
-END_VAR  
+FUNCTION GetOwnerFromRaw : Result
+VAR_INPUT
+    iIn  : I_RawComponent;
+    iOut : REFERENCE TO I_Entity;
+END_VAR
 ```
-
 ---
-### Method: `GetPrevComp`
-**Description:** Retrieves a previous component before the inputted one or last component if referenced value is `0`. 
-**Returns:
-- `Ok` - Returns upon success, updates referenced value with new component. 
-- `Err.InvRef` - Invalid output reference.
-- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
-- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
-- `Err.End` - No more components. Nulls reference.
-
+# `I_Entity`
+**Type:** Interface  
+**Extends:** [`I_Debug`](API-Debug#I_Debug)
+**Description:**  
+Represents a registered entity within the Entity-Component system.
+### Members
+#### `GetNextComp`
+**Type:** Method  
+**Description:**  
+Retrieves the next component or the first if the input is null.  
+**Returns:**
+- `Ok` – Success. Updates `iOut`.
+- `Err.InvRef` – Invalid reference.
+- `Err.ItfEq` – Component does not belong to entity.
+- `Err.NotFound` – No components found.
+- `Err.End` – End of component list.
 **Signature:**
 ```
-METHOD GetPrevComp : Result  
-VAR_INPUT  
-    iOut	: REFERENCE TO I_Component; 
-END_VAR  
+METHOD GetNextComp : Result
+VAR_INPUT
+    iOut : REFERENCE TO I_Component;
+END_VAR
 ```
-
 ---
-### 
-### Property: `Size`
-**Description:** Provides the size of the entity, indicating the number of components it manages.  
-
+#### `GetPrevComp`
+**Type:** Method  
+**Description:**  
+Retrieves the previous component or the last if the input is null.  
+**Returns:**
+- `Ok` – Success. Updates `iOut`.
+- `Err.InvRef` – Invalid reference.
+- `Err.ItfEq` – Component does not belong to entity.
+- `Err.NotFound` – No components found.
+- `Err.End` – Start of component list.
 **Signature:**
 ```
-PROPERTY Size : UDINT  
+METHOD GetPrevComp : Result
+VAR_INPUT
+    iOut : REFERENCE TO I_Component;
+END_VAR
 ```
+---
+#### `Size`
+**Type:** Property  
+**Description:**  
+Returns the number of components managed by the entity.  
+**Signature:** `PROPERTY Size : UDINT`
 
 ---
-# Function Block: `EntityStart`
-### Description
-Represents a registered entity in the Entity-Component system and start of its scope.
-Nested scopes are possible, components are always registered within most inner scope. Implements `I_Entity`.
-
----
-### Method: `GetNextComp`
-**Description:** Retrieves a next component after the inputted one or first component if referenced value is `0`. 
-**Returns:
-- `Ok` - Returns upon success, updates referenced value with new component. 
-- `Err.InvRef` - Invalid output reference.
-- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
-- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
-- `Err.End` - No more components. Nulls reference.
-
+# `EntityStart`
+**Type:** Function Block  
+**Implements:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**Description:**  
+Marks the start of an entity scope. Nested scopes are supported. Components are registered in the innermost scope.
+### Members
+#### `GetNextComp`
+**Type:** Method  
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**Description:**  
+Retrieves the next component or the first if the input is null.  
+**Returns:**
+- `Ok` – Success. Updates `iOut`.
+- `Err.InvRef` – Invalid reference.
+- `Err.ItfEq` – Component does not belong to entity.
+- `Err.NotFound` – No components found.
+- `Err.End` – End of component list.
 **Signature:**
 ```
-METHOD GetNextComp : Result  
-VAR_INPUT  
-    iOut	: REFERENCE TO I_Component; 
-END_VAR  
+METHOD GetNextComp : Result
+VAR_INPUT
+    iOut : REFERENCE TO I_Component;
+END_VAR
 ```
-
 ---
-### Method: `GetPrevComp`
-**Description:** Retrieves a previous component before the inputted one or last component if referenced value is `0`. 
-**Returns:
-- `Ok` - Returns upon success, updates referenced value with new component. 
-- `Err.InvRef` - Invalid output reference.
-- `Err.ItfEq` - Provided interface pointer doesn't belong to the queried entity. Nulls reference.
-- `Err.NotFound` - The entity doesn't contain any components. Nulls reference.
-- `Err.End` - No more components. Nulls reference.
-
+#### `GetPrevComp`
+**Type:** Method  
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**Description:**  
+Retrieves the previous component or the last if the input is null.  
+**Returns:**
+- `Ok` – Success. Updates `iOut`.
+- `Err.InvRef` – Invalid reference.
+- `Err.ItfEq` – Component does not belong to entity.
+- `Err.NotFound` – No components found.
+- `Err.End` – Start of component list.
 **Signature:**
 ```
-METHOD GetPrevComp : Result  
-VAR_INPUT  
-    iOut	: REFERENCE TO I_Component; 
-END_VAR  
+METHOD GetPrevComp : Result
+VAR_INPUT
+    iOut : REFERENCE TO I_Component;
+END_VAR
 ```
+---
+#### `Size`
+**Type:** Property  
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**Description:**  
+Returns the number of components managed by the entity.  
+**Signature:** `PROPERTY Size : UDINT`
 
 ---
-### Property: `Size`
-**Description:** Provides the size of the entity, indicating the number of components it manages.  
+# `EntityEnd`
+**Type:** Function Block  
+**Implements:** [`I_Debug`](API-Debug#I_Debug)
+**Description:**  
+Marks the end of an entity scope. No new components may be registered beyond this point.
 
+---
+# `EntityExtend`
+**Type:** Function Block  
+**Implements:** [`I_Debug`](API-Debug#I_Debug)
+**Description:**  
+Reopens an entity scope to allow further modifications.
+### Members
+#### `FB_Init`
+**Description:** Initializes the function block with the entity to extend.  
 **Signature:**
 ```
-PROPERTY Size : UDINT  
-```
-
----
-# Function Block: `EntityEnd`
-### Description
-Defines end of an entity scope outside which no new component can be registered.
-
----
-# Function Block: `EntityExtend`
-### Description
-Reopens an entity scope for modifications.
-### Signature
-```
-METHOD FB_Init: BOOL  
-VAR_INPUT  
-    bInitRetains : BOOL;  
-    bInCopyCode  : BOOL;  
-    iEntity	: I_Entity; // EntityStart
-END_VAR   
+METHOD FB_Init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;
+    bInCopyCode  : BOOL;
+    iEntity      : I_Entity;
+END_VAR
 ```

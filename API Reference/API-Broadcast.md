@@ -1,98 +1,186 @@
-# Function: `GetReceiver`
-### Description
-Searches an `I_Entity` for an `I_Receiver` component matching the provided ID pattern.
-### Results
-- **`Ok`** - Returns `I_Receiver`.
-- **`Err.NotFound`** - Returns `null`.
-- **`Err.InvRef`** - Returns null.
-- **`Err.Itf0`** - Returns `null`, incorrect interface.
-### Signature
-
+# `GetReceiver`
+**Type:** Function  
+**Description:**  
+Searches an `I_Entity` for an `I_Receiver` component matching the provided tag pattern.
+**Results:**
+- `Ok` – Returns `I_Receiver`.
+- `Err.NotFound` – Returns `null`.
+- `Err.InvRef` – Returns `null`.
+- `Err.Itf0` – Returns `null` (incorrect interface).
+**Signature:**
 ```
 FUNCTION GetReceiver : Result  
 VAR_INPUT  
     iEntity : I_Entity;  
     sTagId  : Str;  
-	iOut	: REFERENCE TO I_Receiver;
+    iOut    : REFERENCE TO I_Receiver;
 END_VAR  
 ```
-
 ---
-# Function: `GetSignal`
-### Description
-Searches an `I_Entity` for an `I_Signal` component matching the provided ID pattern.
-### Results
-- **`Ok`** - Returns `I_Signal`.
-- **`Err.NotFound`** - Returns `null`.
-- **`Err.InvRef`** - Returns null.
-- **`Err.Itf0`** - Returns `null`, incorrect interface.
-### Signature
-
+# `GetSignal`
+**Type:** Function  
+**Description:**  
+Searches an `I_Entity` for an `I_Signal` component matching the provided tag pattern.
+**Results:**
+- `Ok` – Returns `I_Signal`.
+- `Err.NotFound` – Returns `null`.
+- `Err.InvRef` – Returns `null`.
+- `Err.Itf0` – Returns `null` (incorrect interface).
+**Signature:**
 ```
 FUNCTION GetSignal : Result  
 VAR_INPUT  
     iEntity : I_Entity;  
     sTagId  : Str;  
-	iOut	: REFERENCE TO I_Signal;
+    iOut    : REFERENCE TO I_Signal;
 END_VAR  
 ```
-
 ---
-# Function: `ICompToIRec`
-### Description
+# `ICompToIRec`
+**Type:** Function  
+**Description:**  
 Casts an `I_Component` to an `I_Receiver`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Receiver`.
-- **`Err.Itf0`** - Returns `null`; `iSource = 0`.
-- **`Err.NoMatch`** - Cast fails; returns `null`.
-### Signature
-
+**Results:**
+- `Ok` – Cast successful.
+- `Err.Itf0` – `iSource = 0`.
+- `Err.NoMatch` – Cast failed; returns `null`.
+**Signature:**
 ```
 FUNCTION ICompToIRec : Result  
-VAR_INPUT
-	iIn		: I_Component;
-	iOut	: REFERENCE TO I_Receiver;
-END_VAR
+VAR_INPUT  
+    iIn  : I_Component;  
+    iOut : REFERENCE TO I_Receiver;  
+END_VAR  
 ```
-
 ---
-# Function: `ICompToISignal`
-### Description
+# `ICompToISignal`
+**Type:** Function  
+**Description:**  
 Casts an `I_Component` to an `I_Signal`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Signal`.
-- **`Err.Itf0`** - Returns `null`; `iSource = 0`.
-- **`Err.NoMatch`** - Cast fails; returns `null`.
-### Signature
-
+**Results:**
+- `Ok` – Cast successful.
+- `Err.Itf0` – `iSource = 0`.
+- `Err.NoMatch` – Cast failed; returns `null`.
+**Signature:**
 ```
 FUNCTION ICompToISignal : Result  
-VAR_INPUT
-	iIn		: I_Component;
-	iOut	: REFERENCE TO I_Signal;
-END_VAR
+VAR_INPUT  
+    iIn  : I_Component;  
+    iOut : REFERENCE TO I_Signal;  
+END_VAR  
 ```
-
 ---
-# Interface: `I_Receiver`
-### Description
-Represents a receiver in the broadcast system. Implements methods for receiving events. Extends `I_Tagged`.
-
----
-# Interface: `I_Signal`
-### Description
-Enables pairing with receivers and casting to `I_Component`, but does not allow emitting.
-
----
-### Method: `Pair`
-**Description:** Pairs the signal with a receiver.  
+# `IArgAsIComp`
+**Type:** Function  
+**Description:**  
+Casts `I_Arg` to `I_Component`.
 **Results:**
-- **`Ok`** - Pairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
-- **`Err.Ovf`** - No space for another pairing.  
+- `Ok` – Cast successful.
+- `Err.Itf0` – `iSource` is null.
+- `Err.NoMatch` – Cast failed; returns `null`.
+**Signature:**
+```
+FUNCTION IArgAsIComp : Result  
+VAR_INPUT  
+    iIn  : I_Arg;  
+    iOut : REFERENCE TO I_Component;  
+END_VAR  
+```
+---
+# `ICompToIArg`
+**Type:** Function  
+**Description:**  
+Casts `I_Component` to `I_Arg`.
+**Results:**
+- `Ok` – Cast successful.
+- `Err.Itf0` – `iSource` is null.
+- `Err.NoMatch` – Cast failed; returns `null`.
+**Signature:**
+```
+FUNCTION ICompToIArg : Result  
+VAR_INPUT  
+    iIn  : I_Component;  
+    iOut : REFERENCE TO I_Arg;  
+END_VAR  
+```
+---
+# `IArgToIRealtArg`
+**Type:** Function  
+**Description:**  
+Casts `I_Arg` as `I_RealArg`.
+**Results:**
+- `Ok` – Successful cast.
+- `None` – Cast failed; returns `null`.
+**Signature:**
+```
+FUNCTION IArgToIRealtArg : Result  
+VAR_INPUT  
+    iIn  : I_Arg;  
+    iOut : REFERENCE TO I_RealArg;  
+END_VAR  
+```
+---
+# `IArgToIDwordArg`
+**Type:** Function  
+**Description:**  
+Casts `I_Arg` as `I_DwordArg`.
+**Results:**
+- `Ok` – Successful cast.
+- `Error` – Cast failed; returns `null`.
+**Signature:**
+```
+FUNCTION IArgToIDwordArg : Result  
+VAR_INPUT  
+    iIn  : I_Arg;  
+    iOut : REFERENCE TO I_DwordArg;  
+END_VAR  
+```
+---
+# `IArgToIBoolArg`
+**Type:** Function  
+**Description:**  
+Casts `I_Arg` as `I_BoolArg`.
+**Results:**
+- `Ok` – Successful cast.
+- `None` – Cast failed; returns `null`.
+**Signature:**
+```
+FUNCTION IArgToIBoolArg : Result  
+VAR_INPUT  
+    iIn  : I_Arg;  
+    iOut : REFERENCE TO I_BoolArg;  
+END_VAR  
+```
+---
+# `I_Receiver`
+**Type:** Interface  
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+**Description:**  
+Represents a pairable receiver in the broadcast system.
+### Members
+### `Tag`
+**Type:** Property
+**Description:**  
+Returns the tag associated with this signal.
+**Signature:** `PROPERTY Tag : I_Tag`  
 
+---
+# `I_Signal`
+**Type:** Interface  
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+**Description:**  
+Enables pairing with receivers and casting to `I_Component`. Does not allow emitting.
+### Members
+### `Pair`
+**Type:** Method  
+**Description:**  
+Pairs the signal with a receiver.  
+**Results:**
+- `Ok` – Pairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.ItfEq` – Receiver already paired with this signal.
+- `Err.Ovf` – Maximum pairings reached.
 **Signature:**
 ```
 METHOD Pair : Result  
@@ -100,16 +188,16 @@ VAR_INPUT
     iReceiver : I_Receiver;  
 END_VAR  
 ```
-
 ---
-### Method: `Unpair`
-**Description:** Unpairs the signal from a specified receiver.  
+### `Unpair`
+**Type:** Method  
+**Description:**  
+Unpairs the signal from the specified receiver.  
 **Results:**
-- **`Ok`** - Unpairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-
+- `Ok` – Unpairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.NoMatch` – Not paired with the given receiver.
 **Signature:**
 ```
 METHOD Unpair : Result  
@@ -117,35 +205,35 @@ VAR_INPUT
     iReceiver : I_Receiver;  
 END_VAR  
 ```
-
 ---
-# Interface: `I_SignalEmit`
-### Description
-Enables pairing with receivers and emitting but does not support casting to `I_Component`.
-
----
-### Method: `Emit`
-**Description:** Emits an argument through the signal's broadcasting system. If no argument is provided, it defaults to emitting the associated tag.
+# `I_SignalEmit`
+**Type:** Interface  
+**Description:**  
+Enables pairing with receivers and emitting. Does not support casting to `I_Component`.
+### Members
+### `Emit`
+**Type:** Method  
+**Description:**  
+Emits an argument through the broadcast system. Defaults to the associated tag if no argument is provided.  
 **Results:**
-- **`Ok`** - Emission successful.
-- **`Err.InfLoop`** - A recursive call - potential infinite loop.
-  
+- `Ok` – Emission successful.
+- `Err.InfLoop` – Infinite loop detected.
 **Signature:**
 ```
-METHOD Emit : Result 
+METHOD Emit : Result  
 VAR_INPUT  
     iArg : I_Arg := 0;  
 END_VAR  
 ```
-
 ---
-### Method: `EmitTo`
-**Description:** Emits an argument to a specified receiver.  
+### `EmitTo`
+**Type:** Method  
+**Description:**  
+Emits an argument to the specified receiver.  
 **Results:**
-- **`Ok`** - Emission successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.InfLoop`** - A recursive call - potential infinite loop.
-
+- `Ok` – Emission successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.InfLoop` – Infinite loop detected.
 **Signature:**
 ```
 METHOD EmitTo : Result  
@@ -154,10 +242,11 @@ VAR_INPUT
     iArg      : I_Arg := 0;  
 END_VAR  
 ```
-
 ---
-### Property: `Option`
-**Description:** Allow access to `Tag.Option` property of an internal tag.  
+### `Option`
+**Type:** Property  
+**Description:**  
+Provides access to the `Tag.Option` property of the internal tag.
 **Signature:**
 ```
 METHOD Option : Str  
@@ -165,209 +254,72 @@ VAR_INPUT
     sOption : Str;  
 END_VAR  
 ```
-
 ---
-### Method: `Pair`
-**Description:** Pairs the signal with a receiver.  
-**Results:**
-- **`Ok`** - Pairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
-- **`Err.Ovf`** - No space for another pairing.  
-
-**Signature:**
-```
-METHOD Pair : Result  
-VAR_INPUT  
-    iReceiver : I_Receiver;  
-END_VAR  
-```
-
----
-### Method: `Unpair`
-**Description:** Unpairs the signal from a specified receiver.  
-**Results:**
-- **`Ok`** - Unpairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-
-**Signature:**
-```
-METHOD Unpair : Result  
-VAR_INPUT  
-    iReceiver : I_Receiver;  
-END_VAR  
-```
-
----
-### Property: `Tag`
-**Description:** Provides access to the tag associated with the signal.  
-**Signature:**
-```
-PROPERTY Tag : I_Tag  
-```
-
----
-# Function Block: `Receiver`
-### Description
-Represents a receiver in the broadcast system. Implements the necessary methods for receiving events.
-
----
-### Method: `FB_Init`
-**Description:** Initializes the receiver.  
-**Signature:**
-```
-METHOD FB_Init: BOOL
-VAR_INPUT
-    bInitRetains: BOOL;
-    bInCopyCode: BOOL;
-
-    iCallable: I_Callable;
-END_VAR
-```
----
-### Property: `Tag`
-**Description:** Provides access to the tag associated with the signal.  
+### `Tag`
+**Type:** Property  
+**Description:**  
+Returns the tag associated with this signal.
 **Signature:**
 ```
 PROPERTY Tag : I_Tag  
 ```
 ---
-# Function Block: `AbstractReceiver` 
-### Description
-Merges functionality of a `Receiver` and function block implementing `I_Callable` interface.
-
----
-### Method: `Call`
-**Description:** Method that can be overridden to implement custom functionality.  
+# `Receiver`
+**Type:** Function Block  
+**Description:**  
+Represents a receiver in the broadcast system.
+### Members
+### `FB_Init`
+**Type:** Method  
+**Description:**  
+Initializes the receiver.
 **Signature:**
 ```
-METHOD Call
-VAR_INPUT
-	iArg	: I_Arg;
-END_VAR
+METHOD FB_Init : BOOL  
+VAR_INPUT  
+    bInitRetains : BOOL;  
+    bInCopyCode  : BOOL;  
+    iCallable    : I_Callable;  
+END_VAR  
 ```
 ---
-### Property: `Tag`
-**Description:** Provides access to the tag associated with the signal.  
+### `Tag`
+**Type:** Property  
+**Description:**  
+Returns the associated tag.
 **Signature:**
 ```
 PROPERTY Tag : I_Tag  
 ```
----
-# Function Block: `Signal`
-### Description
-Represents a signal node within the broadcast system. Enables the emission of events and supports pairing with receivers.
 
----
-### Method: `Emit`
-**Description:** Emits an argument through the signal's broadcasting system. Defaults to emitting the associated tag if no argument is provided.
-**Results:**
-- **`Ok`** - Emission successful.
-- **`Err.InfLoop`** - A recursive call - potential infinite loop. 
+# `Signal`
+**Type:** Function Block  
+**Description:**  
+A signal node for event broadcasting. Supports emission and receiver pairing.
+### `Proxy`
+**Type:** Property  
+**Description:**  
+Provides a reference to the instance as an `I_SignalEmit`.
 **Signature:**
 ```
-METHOD Emit : Result
-VAR_INPUT  
-    iArg : I_Arg := 0;  
-END_VAR  
+PROPERTY Proxy : REFERENCE TO I_SignalEmit  
 ```
-
----
-### Method: `EmitTo`
-**Description:** Emits an argument to a specified receiver.  
-**Results:**
-- **`Ok`** - Emission successful.
-- **`Err.Itf0`** - Invalid receiver interface. 
-- **`Err.InfLoop`** - A recursive call - potential infinite loop.
-    **Signature:**
-```
-METHOD EmitTo : Result  
-VAR_INPUT  
-    iReceiver : I_Receiver;  
-    iArg      : I_Arg := 0;  
-END_VAR  
-```
-
----
-### Property: `Option`
-**Description:** Allow access to `Tag.Option` property of an internal tag.  
-**Signature:**
-```
-METHOD Option : Str  
-VAR_INPUT  
-    sOption : Str;  
-END_VAR  
-```
-
----
-### Method: `Pair`
-**Description:** Pairs the signal with a receiver.  
-**Results:**
-- **`Ok`** - Pairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.ItfEq`** - `I_Receiver` already paired with this `I_Signal`.
-- **`Err.Ovf`** - No space for another pairing.  
-    **Signature:**
-```
-METHOD Pair : Result  
-VAR_INPUT  
-    iReceiver : I_Receiver;  
-END_VAR  
-```
-
----
-### Property: `Proxy`
-**Description:** Allows initializing an external interface variable with an interface pointer to this instance within declaration block.
-
-**Signature:**
-```
-PROPERTY Proxy : REFERENCE TO I_SignalEmit 
-```
-
-
 **Example:**
 ```
-iSignal: I_SignalEmit;
-signal: Signal := (Proxy := iSignal);
-// Result: iSignal <> 0
+iSignal: I_SignalEmit;  
+signal: Signal := (Proxy := iSignal);  
+// Result: iSignal <> 0  
 ```
 
 ---
-### Method: `Unpair`
-**Description:** Unpairs the signal from a specified receiver.  
-**Results:**
-- **`Ok`** - Unpairing successful.
-- **`Err.Itf0`** - Invalid receiver interface.
-- **`Err.IncArg`** - Invalid `I_Receiver`.
-- **`Err.NoMatch`** - `I_Signal` is not paired with this `I_Receiver`.  
-    **Signature:**
-```
-METHOD Unpair : Result  
-VAR_INPUT  
-    iReceiver : I_Receiver;  
-END_VAR  
-```
-
----
-### Property: `Tag`
-**Description:** Provides access to the tag associated with the signal.  
-	**Signature:**
-```
-PROPERTY Tag : I_Tag  
-```
-
----
-# Interface: `I_Callable`
-### Description
-An interface that represents an object callable through various systems.
-
----
-### Method: `Call`
-**Description:** Provides a standardized way for other objects to interact with the object that owns it.  
+# `I_Callable`
+**Type:** Interface  
+**Description:**  
+Represents an object that can be called through the system.
+### `Call`
+**Type:** Method  
+**Description:**  
+Allows standardized interaction with the object.
 **Signature:**
 ```
 METHOD Call  
@@ -375,95 +327,41 @@ VAR_INPUT
     iArg : I_Arg;  
 END_VAR  
 ```
+---
+# `I_Arg`
+**Type:** Interface  
+**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)
+**Description:**  
+Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 
 ---
-# Interface: `I_Arg`
-### Description
-A interface designed for transmitting data via a `Broadcast` system. Allows debugging and querying.
-
----
-### Signature
-```
-INTERFACE I_Arg EXTENDS __SYSTEM.IQueryInterface, I_Debug  
-```
-
----
-# Function: `IArgAsIComp`
-### Description
-Casts `I_Arg` to `I_Component`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Component`.
-- **`Err.Itf0`** - `iSource` is null.
-- **`Err.NoMatch`** - Cast fails; returns null.
-### Signature
-```
-FUNCTION IArgAsIComp : Result  
-VAR_INPUT
-	iIn		: I_Arg;
-	iOut	: REFERENCE TO I_Component;
-END_VAR 
-```
-
----
-# Function: `ICompToIArg`
-### Description
-Casts `I_Component` to `I_Arg`.
-### Results
-- **`Ok`** - Successfully casts and returns `I_Arg`.
-- **`Err.Itf0`** - `iSource` is null.
-- **`Err.NoMatch`** - Cast fails; returns null.
-### Signature
-```
-FUNCTION ICompToIArg : Result  
-VAR_INPUT
-	iIn		: I_Component;
-	iOut	: REFERENCE TO I_Arg;
-END_VAR  
-```
-
----
-# Function: `IArgToIRealtArg`
-### Description
-Casts `I_Arg` as `I_RealArg`.
-### Results
-- **`Ok`** - Successful cast.
-- **`None`** - Returns `null`, cast failed.
-### Signature
-```
-FUNCTION IArgToIRealtArg : Result  
-VAR_INPUT
-	iIn		: I_Arg;
-	iOut	: REFERENCE TO I_RealArg;
-END_VAR 
-```
-
----
-# Interface: `I_RealArg`
-### Description
+# `I_RealArg`
+**Type:** Interface  
+**Description:**  
 A broadcastable wrapper for a `REAL` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
+### `Get`
+**Type:** Property  
+**Description:**  
+Reads the internal value.
 **Signature:**
 ```
 PROPERTY Get : REAL  
 ```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
+### `IsMut`
+**Type:** Property  
+**Description:**  
+Returns `TRUE` if the value is mutable.
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
 ```
-
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
+### `Set`
+**Type:** Method  
+**Description:**  
+Modifies the internal value.
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.
 **Signature:**
 ```
 METHOD Set : Result  
@@ -471,61 +369,31 @@ VAR_INPUT
     newVal : REAL;  
 END_VAR  
 ```
-
 ---
-# Function Block: `RealArg`
-### Description
+# `RealArg`
+**Type:** Function Block  
+**Description:**  
 A broadcastable wrapper for a `REAL` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
-**Signature:**
-```
-PROPERTY Get : REAL  
-```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
-**Signature:**
-```
-PROPERTY IsMut : BOOL  
-```
-
----
-### Method: `AllowMut`
-**Description:** Enables external modification of the internal value.  
+### `AllowMut`
+**Type:** Method  
+**Description:**  
+Enables external modification of the internal value.
 **Signature:**
 ```
 METHOD AllowMut  
 ```
-
----
-### Method: `BlockMut`
-**Description:** Disables external modification of the internal value.  
+### `BlockMut`
+**Type:** Method  
+**Description:**  
+Disables external modification of the internal value.
 **Signature:**
 ```
 METHOD BlockMut  
 ```
-
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
-**Signature:**
-```
-METHOD Set : Result  
-VAR_INPUT  
-    newVal : REAL;  
-END_VAR  
-```
-
----
-### Method: `OpSet`
-**Description:** Directly modifies the internal value, bypassing any mutability restrictions.  
+### `OpSet`
+**Type:** Method  
+**Description:**  
+Directly modifies the internal value, bypassing any mutability restrictions.
 **Signature:**
 ```
 METHOD OpSet : I_Arg  
@@ -533,50 +401,34 @@ VAR_INPUT
     newVal : REAL;  
 END_VAR  
 ```
-
 ---
-# Function: `IArgToIDwordArg`
-### Description
-Casts `I_Arg` as `I_DwordArg`.
-### Results
-- **`Ok`** - Successful cast.
-- **`Error`** - Returns `null`, cast failed.
-### Signature
-```
-FUNCTION IArgToIDwordArg : Result  
-VAR_INPUT
-	iIn		: I_Arg;
-	iOut	: REFERENCE TO I_DwordArg;
-END_VAR   
-```
-
----
-# Interface: `I_DwordArg`
-### Description
+# `I_DwordArg`
+**Type:** Interface  
+**Description:**  
 A broadcastable wrapper for a `DWORD` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
+### `Get`
+**Type:** Property  
+**Description:**  
+Reads the internal value.
 **Signature:**
 ```
 PROPERTY Get : DWORD  
 ```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
+### `IsMut`
+**Type:** Property  
+**Description:**  
+Returns `TRUE` if the value is mutable.
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
 ```
-
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
+### `Set`
+**Type:** Method  
+**Description:**  
+Modifies the internal value.
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.
 **Signature:**
 ```
 METHOD Set : Result  
@@ -584,61 +436,31 @@ VAR_INPUT
     newVal : DWORD;  
 END_VAR  
 ```
-
 ---
-# Function Block: `DwordArg`
-### Description
+# `DwordArg`
+**Type:** Function Block  
+**Description:**  
 A broadcastable wrapper for a `DWORD` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
-**Signature:**
-```
-PROPERTY Get : DWORD  
-```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
-**Signature:**
-```
-PROPERTY IsMut : BOOL  
-```
-
----
-### Method: `AllowMut`
-**Description:** Enables external modification of the internal value.  
+### `AllowMut`
+**Type:** Method  
+**Description:**  
+Enables external modification of the internal value.
 **Signature:**
 ```
 METHOD AllowMut  
 ```
-
----
-### Method: `BlockMut`
-**Description:** Disables external modification of the internal value.  
+### `BlockMut`
+**Type:** Method  
+**Description:**  
+Disables external modification of the internal value.
 **Signature:**
 ```
 METHOD BlockMut  
 ```
-
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
-**Signature:**
-```
-METHOD Set : Result  
-VAR_INPUT  
-    newVal : DWORD;  
-END_VAR  
-```
-
----
-### Method: `OpSet`
-**Description:** Directly modifies the internal value, bypassing any mutability restrictions.  
+### `OpSet`
+**Type:** Method  
+**Description:**  
+Directly modifies the internal value, bypassing any mutability restrictions.
 **Signature:**
 ```
 METHOD OpSet : I_Arg  
@@ -646,51 +468,35 @@ VAR_INPUT
     newVal : DWORD;  
 END_VAR  
 ```
-
 ---
-# Function: `IArgToIBoolArg`
-### Description
-Casts `I_Arg` as `I_BoolArg`.
-### Results
-- **`Ok`** - Successful cast.
-- **`None`** - Returns `null`, cast failed.
-### Signature
-```
-FUNCTION IArgToIBoolArg : Result  
-VAR_INPUT
-	iIn		: I_Arg;
-	iOut	: REFERENCE TO I_BoolArg;
-END_VAR  
-```
-
----
-# Interface: `I_BoolArg`
-
-### Description
+# `I_BoolArg`
+**Type:** Interface  
+**Description:**  
 A broadcastable wrapper for a `BOOL` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
+### `Get`
+**Type:** Property  
+**Description:**  
+Reads the internal value.
 **Signature:**
+
 ```
 PROPERTY Get : BOOL  
 ```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
+### `IsMut`
+**Type:** Property  
+**Description:**  
+Returns `TRUE` if the value is mutable.
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
 ```
-
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
+### `Set`
+**Type:** Method  
+**Description:**  
+Modifies the internal value.
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.
 **Signature:**
 ```
 METHOD Set : Result  
@@ -698,68 +504,38 @@ VAR_INPUT
     newVal : BOOL;  
 END_VAR  
 ```
-
 ---
-# Function Block: `BoolArg`
-### Description
+# `BoolArg`
+**Type:** Function Block  
+**Description:**  
 A broadcastable wrapper for a `BOOL` value.
-
----
-### Property: `Get`
-**Description:** Reads the internal value.  
-**Signature:**
-```
-PROPERTY Get : BOOL  
-```
-
----
-### Property: `IsMut`
-**Description:** Returns `TRUE` if the value is mutable.  
-**Signature:**
-```
-PROPERTY IsMut : BOOL  
-```
-
----
-### Method: `AllowMut`
-**Description:** Enables external modification of the internal value.  
+### `AllowMut`
+**Type:** Method  
+**Description:**  
+Enables external modification of the internal value.
 **Signature:**
 ```
 METHOD AllowMut  
 ```
-
----
-### Method: `BlockMut`
-**Description:** Disables external modification of the internal value.  
+### `BlockMut`
+**Type:** Method  
+**Description:**  
+Disables external modification of the internal value.
 **Signature:**
-
 ```
 METHOD BlockMut  
 ```
+### `OpSet`
 
----
-### Method: `Set`
-**Description:** Modifies the internal value.
-### Results:
-- **`Ok`** - Successful modification.
-- **`Error`** - Mutability is disabled.
-**Signature:**
-```
-METHOD Set : Result  
-VAR_INPUT  
-    newVal : BOOL;  
-END_VAR  
-```
+**Type:** Method  
+**Description:**  
+Directly modifies the internal value, bypassing any mutability restrictions.
 
----
-### Method: `OpSet`
-**Description:** Directly modifies the internal value, bypassing any mutability restrictions.  
 **Signature:**
+
 ```
 METHOD OpSet : I_Arg  
 VAR_INPUT  
     newVal : BOOL;  
 END_VAR  
 ```
-
----

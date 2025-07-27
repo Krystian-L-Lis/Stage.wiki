@@ -1,11 +1,9 @@
 # Overview
 
-The `TwinCAT` environment lacks a proper console. `ADSLOGSTR` and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. `Debug` is a tool that provides this functionality. It has a very simple concept: it provides an `I_Debug` interface. Any function block that implements this interface, or other interfaces that extend it, can be sent to the debug buffer as additional context for a debug string. This can then be viewed through the IDE, just as you view any PLC variable. This interface does not provide any additional functionality.
+The `TwinCAT` environment lacks a proper console. [`ADSLOGSTR`](https://infosys.beckhoff.com/english.php?content=../content/1033/tcplclib_tc2_system/31033611.html&id=) and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. [`DebugMsg`](API-DebugMsg) is a tool that provides this functionality. The concept is very simple. Any function block that implements [`I_Debug`](API-I_Debug) interface, or other interfaces that extend it, can be sent to the debug buffer together with accompanying message. This can then be viewed through the IDE, just as you view any PLC variable, to what exactly send a debug message and in what order. This interface does not provide any additional functionality. This is far cheaper than storing a name reflection for each function block that require debug capabilities.
 
-Additional functions include:
-
-- `DebugMsg(I_Debug, Str)` - a function that allows sending messages to the buffer.
-- `DebugStr(Str)` - a function that allows sending messages to the buffer without `I_Debug` context.
+- `DebugMsg` - a function that allows sending messages to the buffer.
+- `DebugStr` - a function that allows sending messages to the buffer without `I_Debug` context.
 - `DebugInfo` - a function block that allows viewing the content of the debug buffers.
     - `DebugInfo._msg` - `DebugMsg` buffer.
     - `DebugInfo._str` - `DebugStr` buffer.
@@ -19,14 +17,14 @@ Both buffers are ring buffers, meaning that when they are full, they will wrap t
 ```
 PROGRAM Main
 VAR
-	signal		: Signal;
-	entity		: EntityStart;
-	tag		: Tag;
-	boolArg		: BoolArg;
+	signal: Signal;
+	entity: EntityStart;
+	tag: Tag;
+	boolArg: BoolArg;
 	
-	bInit		: BOOL := TRUE;
+	bInit: BOOL := TRUE;
 
-	dbgInfo		: DebugInfo;
+	dbgInfo: DebugInfo;
 END_VAR
 
 IF bInit THEN
@@ -51,9 +49,9 @@ END_IF
 
 - `Param.DEBUGSTR_CAP` - maximum number of debug string messages.
 - `Param.DEBUGMSG_CAP` - maximum number of debug contextual messages.
-- `DebugMsg` - register debug message and its context.
-- `DebugStr` - register raw debug message.
-- `DebugInfo` - view debug messages.
+- [`DebugMsg`](API-DebugMsg) - register debug message and its context.
+- [`DebugStr`](API-DebugStr) - register raw debug message.
+- [`DebugInfo`](API-DebugInfo) - view debug messages.
 
 ---
 
