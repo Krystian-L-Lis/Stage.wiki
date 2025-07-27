@@ -172,7 +172,7 @@ END_VAR
 ---
 # `I_Receiver`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) 
 **Description:**  
 Represents a pairable receiver in the broadcast system.
 ### Members
@@ -185,7 +185,7 @@ Returns the tag associated with this signal.
 ---
 # `I_Signal`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) 
 **Description:**  
 Enables pairing with receivers and casting to `I_Component`. Does not allow emitting.
 ### Members
@@ -362,7 +362,7 @@ END_VAR
 ---
 # `I_Arg`
 **Type:** Interface  
-**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)
+**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=) 
 **Description:**  
 Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 
