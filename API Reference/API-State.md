@@ -2,12 +2,12 @@
 
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_State` component matching the provided ID pattern.
+Searches an `I_Entity` for an `I_State` component matching the provided ID pattern.  
 **Results:**
 - **`Ok`** – Returns `I_State`.
 - **`Err.NotFound`** – Returns `null`.
 - **`Err.InvRef`** – Returns `null`.
-- **`Err.Itf0`** – Returns `null`, incorrect interface.
+- **`Err.Itf0`** – Returns `null`, incorrect interface.  
 **Signature:**
 ```
 FUNCTION GetState : Result  
@@ -21,12 +21,12 @@ END_VAR
 # `GetStateManager`
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_StateManager` component.
+Searches an `I_Entity` for an `I_StateManager` component.  
 **Results:**
 - **`Ok`** – Returns `I_StateManager`.
 - **`Err.NotFound`** – Returns `null`.
 - **`Err.InvRef`** – Returns `null`.
-- **`Err.Itf0`** – Returns `null`, incorrect interface.
+- **`Err.Itf0`** – Returns `null`, incorrect interface.  
 **Signature:**
 ```
 FUNCTION GetStateManager : Result  
@@ -39,11 +39,11 @@ END_VAR
 # `ICompToIStateMgr`
 **Type:** Function  
 **Description:**  
-Casts `I_Component` to `I_StateManager`.
+Casts `I_Component` to `I_StateManager`.  
 **Results:**
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Incorrect interface.
-- **`Err.NoMatch`** – No matching interface found.
+- **`Err.NoMatch`** – No matching interface found.  
 **Signature:**
 ```
 FUNCTION ICompToIStateMgr : Result  
@@ -56,11 +56,11 @@ END_VAR
 # `ICompToIState`
 **Type:** Function  
 **Description:**  
-Casts `I_Component` to `I_State`.
+Casts `I_Component` to `I_State`.  
 **Results:**
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Incorrect interface.
-- **`Err.NoMatch`** – No matching interface found.
+- **`Err.NoMatch`** – No matching interface found.  
 **Signature:**
 ```
 FUNCTION ICompToIState : Result  
@@ -113,7 +113,7 @@ smgr: StateManager := (Proxy := iSmgr);
 ---
 #### `Request`
 **Type:** Method  
-**Description:** Queues a request to transition to a given state.
+**Description:** Queues a request to transition to a given state.  
 **Results:**
 - **`Ok`** – Request successfully queued.
 - **`Err.Itf0`** – Invalid state interface.
@@ -130,47 +130,47 @@ END_VAR
 ---
 # `StateManager`
 **Type:** Function Block  
-**Implements:** [`I_StateManager` ](API-State#I_StateManager)
+**Implements:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:**  
-Implements state management including lifecycle, queuing, and transition handling.
+Implements state management including lifecycle, queuing, and transition handling.  
 ### Members
 #### `Current`
-**Type:** Property
-**From:** [`I_StateManager` ](API-State#I_StateManager)
+**Type:** Property  
+**From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the currently active state.  
 **Signature:** `PROPERTY Current : I_State`
 
 ---
 #### `Owner`
 **Type:** Property  
-**From:** [`I_StateManager` ](API-State#I_StateManager)
+**From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the owning entity.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
 #### `Pretender`
 **Type:** Property  
-**From:** [`I_StateManager` ](API-State#I_StateManager)
+**From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the next state queued for transition.  
 **Signature:** `PROPERTY Pretender : I_State`
 
 ---
 #### `Previous`
 **Type:** Property  
-**From:** [`I_StateManager` ](API-State#I_StateManager)
+**From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the previously active state.  
 **Signature:** `PROPERTY Previous : I_State`
 
 ---
 #### `Request`
 **Type:** Method  
-**From:** [`I_StateManager` ](API-State#I_StateManager)
-**Description:** Queues a request to transition to a given state.
+**From:** [`I_StateManager` ](API-State#I_StateManager)  
+**Description:** Queues a request to transition to a given state.  
 **Results:**
 - **`Ok`** – Request successfully queued.
 - **`Err.Itf0`** – Invalid state interface.
 - **`Err.NoMatch`** – State does not belong to same entity.
-- **`Err.IncArg`** – State is already queued.
+- **`Err.IncArg`** – State is already queued.  
 **Signature:**
 ```
 METHOD Request : Result  
@@ -182,9 +182,9 @@ END_VAR
 ---
 # `I_State`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
-Abstracts a state object and allows casting to `I_Component`.
+Abstracts a state object and allows casting to `I_Component`.  
 ### Members
 #### `Owner`
 **Type:** Property  
@@ -196,11 +196,11 @@ Abstracts a state object and allows casting to `I_Component`.
 **Type:** Function Block  
 **Implements:** [`I_State` ](API-State#I_State)  
 **Description:**  
-Provides base behaviour for representing and managing a system state.
+Provides base behaviour for representing and managing a system state.  
 ### Members
 #### `Owner`
 **Type:** Property  
-**From:** [`I_State` ](API-State#I_State)
+**From:** [`I_State` ](API-State#I_State)  
 **Description:** Returns the entity that owns this state.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
@@ -219,7 +219,7 @@ state: SomeState := (Proxy := iState);
 #### `Tag`
 **Type:** Property  
 **Description:** Accesses the `I_Tag` associated with this state.  
-**Signature:** `PROPERTY Tag : I_Tag`
+**Signature:** `PROPERTY Tag : I_Tag`  
 
 ---
 #### `CanActivate`
