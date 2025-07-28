@@ -112,15 +112,15 @@ END_VAR
 **Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent), [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
 Represents a symbolic identifier with reflection-based path generation. It simplifies the path by removing project, PLC, and tag segments. Can be cast to `I_Arg` and `I_RawComponent`.  
-### Members
-#### `Id`
+## Members
+### `Id`
 **Type:** Property  
 **Description:**  
 Returns the path excluding the optional segment.  
 **Signature:** `PROPERTY Id : Str`
 
 ---
-#### `Option`
+### `Option`
 **Type:** Property  
 **Description:**  
 Gets or sets the optional segment of the path.  
@@ -136,24 +136,24 @@ Implements a symbolic identifier using reflection. Simplifies the path by stripp
 **Example:**
 - Reflection path: `proj.plc.MAIN.functionBlock[5]._tag`
 - Resulting path: `MAIN.functionBlock.5`
-### Members:
-#### `Id`
-**Type:** Property
+## Members:
+### `Id`
+**Type:** Property  
 **From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Returns the path excluding the optional segment.  
 **Signature:** `PROPERTY Id : Str`
 
 ---
-#### `Option`
-**Type:** Property
+### `Option`
+**Type:** Property  
 **From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Gets or sets the optional segment of the path.  
 **Signature:** `PROPERTY Option : Str`
 
 ---
-#### `Self`
+### `Self`
 **Type:** Property  
 **Description:**  
 Returns a reference to this instance as `I_Tag`.  
@@ -162,7 +162,7 @@ Returns a reference to this instance as `I_Tag`.
 PROPERTY Self : I_Tag
 ```
 ---
-#### `Proxy`
+### `Proxy`
 **Type:** Property  
 **Description:**  
 Allows assigning a reference to this tag instance in declaration space.  
@@ -179,8 +179,8 @@ tag: Tag := (Proxy := iTag);
 **Type:** Function Block  
 **Description:**  
 A tool for evaluating `I_Tag` objects using sequential logic, similar to `CASE OF` constructs.
-### Members
-#### `Set`
+## Members
+### `Set`
 **Type:** Method  
 **Description:**  
 Sets a new base tag for comparison and resets state. Fails if `iBaseTag` is `0`.  
@@ -192,7 +192,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Match`
+### `Match`
 **Type:** Method  
 **Description:**  
 Compares the base tag to another tag.  
@@ -204,7 +204,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `MatchId`
+### `MatchId`
 **Type:** Method  
 **Description:**  
 Matches the tag's ID with the provided string from right to left.  
@@ -216,7 +216,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `MatchWcdId`
+### `MatchWcdId`
 **Type:** Method  
 **Description:**  
 Matches the tag ID with a wildcard pattern.  
@@ -228,7 +228,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `HasOption`
+### `HasOption`
 **Type:** Method  
 **Description:**  
 Checks if the tag has the specified option value.  
@@ -240,7 +240,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `AndHasOption`
+### `AndHasOption`
 **Type:** Method  
 **Description:**  
 Conditionally continues evaluation if the tag has the specified option.  
@@ -252,7 +252,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `AndIf`
+### `AndIf`
 **Type:** Method  
 **Description:**  
 Continues evaluation if the condition is `TRUE`.  
@@ -264,7 +264,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `OrIf`
+### `OrIf`
 **Type:** Method  
 **Description:**  
 Updates result state if current state or condition is `TRUE`.  
@@ -276,7 +276,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `XorIf`
+### `XorIf`
 **Type:** Method  
 **Description:**  
 Updates result state using XOR between state and condition.  
@@ -288,7 +288,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `IsTrue`
+### `IsTrue`
 **Type:** Method  
 **Description:**  
 Returns `TRUE` if any evaluation yielded `TRUE`, and locks state.  
@@ -297,7 +297,7 @@ Returns `TRUE` if any evaluation yielded `TRUE`, and locks state.
 METHOD IsTrue : BOOL
 ```
 ---
-#### `IsFalse`
+### `IsFalse`
 **Type:** Method  
 **Description:**  
 Returns `TRUE` if all evaluations yielded `FALSE`, and locks state.  
@@ -306,7 +306,7 @@ Returns `TRUE` if all evaluations yielded `FALSE`, and locks state.
 METHOD IsFalse : BOOL
 ```
 ---
-#### `IsErr`
+### `IsErr`
 **Type:** Method  
 **Description:**  
 Returns `TRUE` if any evaluation produced an error, and locks state.  
@@ -322,8 +322,8 @@ METHOD IsErr : BOOL
 Manages symbolic path segments for navigation and modification. Supports wildcards and segment-wise operations.  
 **Example:**  
 Path: `MAIN.functionBlock.5.bBool`
-### Members
-#### `AddNext`
+## Members
+### `AddNext`
 **Type:** Method  
 **Description:**  
 Adds a new segment after the current segment.  
@@ -338,7 +338,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `AddPrev`
+### `AddPrev`
 **Type:** Method  
 **Description:**  
 Adds a new segment before the current segment.  
@@ -353,7 +353,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Get`
+### `Get`
 **Type:** Method  
 **Description:**  
 Returns the current segment.  
@@ -368,7 +368,7 @@ VAR_OUTPUT
 END_VAR
 ```
 ---
-#### `Next`
+### `Next`
 **Type:** Method  
 **Description:**  
 Moves to the next segment and returns it.  
@@ -383,7 +383,7 @@ VAR_OUTPUT
 END_VAR
 ```
 ---
-#### `Peek`
+### `Peek`
 **Type:** Method  
 **Description:**  
 Peeks at the next segment without moving pointer.  
@@ -398,7 +398,7 @@ VAR_OUTPUT
 END_VAR
 ```
 ---
-#### `PeekBack`
+### `PeekBack`
 **Type:** Method  
 **Description:**  
 Peeks at the previous segment without moving pointer.  
@@ -413,7 +413,7 @@ VAR_OUTPUT
 END_VAR
 ```
 ---
-#### `Prev`
+### `Prev`
 **Type:** Method  
 **Description:**  
 Moves to the previous segment and returns it.  
@@ -428,14 +428,14 @@ VAR_OUTPUT
 END_VAR
 ```
 ---
-#### `Read`
+### `Read`
 **Type:** Method  
 **Description:**  
 Returns the full symbolic path as a string.  
 **Signature:** `METHOD Read : Str`
 
 ---
-#### `RemoveAndNext`
+### `RemoveAndNext`
 **Type:** Method  
 **Description:**  
 Removes current segment and moves to next.  
@@ -445,7 +445,7 @@ Removes current segment and moves to next.
 **Signature:** `METHOD RemoveAndNext : Result`
 
 ---
-#### `RemoveAndPrev`
+### `RemoveAndPrev`
 **Type:** Method  
 **Description:**  
 Removes current segment and moves to previous.  
@@ -455,7 +455,7 @@ Removes current segment and moves to previous.
 **Signature:** `METHOD RemoveAndPrev : Result`
 
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **Description:**  
 Sets the entire symbolic path.  
@@ -470,7 +470,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Swap`
+### `Swap`
 **Type:** Method  
 **Description:**  
 Replaces the current segment with a new one.  

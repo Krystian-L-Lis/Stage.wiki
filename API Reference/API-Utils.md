@@ -1,47 +1,47 @@
 # `RawRGBA`
-**Type:** Alias
-**Description:**
+**Type:** Alias  
+**Description:**  
 DWORD alias that represents a colour as a 32-bit value.  
 
 ---
 # `I_RGBA`
-**Type:** Interface
-**Extends:** [`I_Debug`](API-Debug#I_Debug)
+**Type:** Interface  
+**Extends:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**
-Provides methods and properties for working with RGBA colour values.
+Provides methods and properties for working with RGBA colour values.  
 ## Members
 ### `Alpha`  
-**Type:** Property
+**Type:** Property  
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
 
 ---
 ### Blue  
-**Type:** Property
+**Type:** Property  
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
 
 ---
 ### `Green`  
-**Type:** Property
+**Type:** Property  
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
 
 ---
 ### `Red`  
-**Type:** Property
+**Type:** Property  
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
 
 ---
 ### `Raw`  
-**Type:** Property
+**Type:** Property  
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
 
 ---
 ### `Clone`
-**Type:** Method
+**Type:** Method  
 **Description:** Copies the RGBA values from another `I_RGBA` instance.  
 **Signature:**
 ```
@@ -52,7 +52,7 @@ END_VAR
 ```
 ---
 ### `Set`
-**Type:** Method
+**Type:** Method  
 **Description:** Sets the RGBA values.  
 **Signature:**
 ```
@@ -73,7 +73,7 @@ END_VAR
 Provides methods and properties for working with RGBA colour values.  
 ## Members
 ### `FB_Init`
-**Type:** Method
+**Type:** Method  
 **Description:** Initializes the function block with RGBA values.  
 **Signature:**
 ```
@@ -87,42 +87,42 @@ END_VAR
 ```
 ---
 ### `Alpha`  
-**Type:** Property
+**Type:** Property  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
 
 ---
 ### `Blue`  
-**Type:** Property
+**Type:** Property  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
 
 ---
 ### `Green`  
-**Type:** Property
+**Type:** Property  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
 
 ---
 ### `Red`  
-**Type:** Property
+**Type:** Property  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
 
 ---
 ### `Raw`  
-**Type:** Property
+**Type:** Property  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
 
 ---
 ### `Clone`
-**Type:** Method
+**Type:** Method  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Copies the RGBA values from another `I_RGBA` instance.  
 **Signature:**
@@ -134,7 +134,7 @@ END_VAR
 ```
 ---
 ### `Set`
-**Type:** Method
+**Type:** Method  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Sets the RGBA values.  
 **Signature:**
@@ -149,8 +149,8 @@ END_VAR
 ```
 ---
 # `GetUnixTime`
-**Type:** Function
-**Description:**
+**Type:** Function  
+**Description:**  
 Fetches the current system time in Unix timestamp format (100ns since January 1, 1970).  
 **Signature:**
 ```
@@ -161,20 +161,20 @@ END_VAR
 ```
 ---
 # `Math`
-**Type:** Program
-**Description:**
+**Type:** Program  
+**Description:**  
 Aggregate of various mathematical methods.  
 ## Members
 
 ### `Random`
-**Type:** Method
-**Description:**
+**Type:** Method  
+**Description:**  
 Returns a random value in range 0.0 - 1.0. Uses different seed for each call.  
 **Signature:** `METHOD Random : LREAL`  
 
 ---
 ### `LowPassFilter`
-**Type:** Method
+**Type:** Method  
 **Description:**
 Simple low pass filter.  
 **Signature:**
@@ -189,7 +189,7 @@ END_VAR
 ```
 ---
 ### `LinearScale`
-**Type:** Method
+**Type:** Method  
 **Description:**
 Takes value and scales it according to provided parameters.  
 **Signature:**
@@ -205,7 +205,7 @@ END_VAR
 ```
 ---
 ### `ExptDecay`
-**Type:** Method
+**Type:** Method  
 **Description:**
 Time-compensated smoothing coefficient. `A = 1 - (1 - B)^dt`.  
 **Signature:**
@@ -218,7 +218,7 @@ END_VAR
 ```
 ---
 # `GetTaskCycleTime`
-**Type:** Function
+**Type:** Function  
 **Description:**
 Get task cycle time in seconds.  
 **Signature:**
