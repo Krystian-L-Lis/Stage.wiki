@@ -1,14 +1,12 @@
 # `GetReceiver`
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_Receiver` component matching the provided tag pattern.
-
+Searches an `I_Entity` for an `I_Receiver` component matching the provided tag pattern.  
 **Results:**
 - `Ok` – Returns `I_Receiver`.
 - `Err.NotFound` – Returns `null`.
 - `Err.InvRef` – Returns `null`.
-- `Err.Itf0` – Returns `null`.
-
+- `Err.Itf0` – Returns `null`.  
 **Signature:**
 ```
 FUNCTION GetReceiver : Result  
@@ -22,14 +20,12 @@ END_VAR
 # `GetSignal`
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_Signal` component matching the provided tag pattern. 
-
+Searches an `I_Entity` for an `I_Signal` component matching the provided tag pattern.   
 **Results:**
 - `Ok` – Returns `I_Signal`.
 - `Err.NotFound` – Returns `null`.
 - `Err.InvRef` – Returns `null`.
-- `Err.Itf0` – Returns `null` (incorrect interface). 
-
+- `Err.Itf0` – Returns `null` (incorrect interface).   
 **Signature:**
 ```
 FUNCTION GetSignal : Result  
@@ -43,13 +39,11 @@ END_VAR
 # `ICompToIRec`
 **Type:** Function  
 **Description:**  
-Casts an `I_Component` to an `I_Receiver`.
-
+Casts an `I_Component` to an `I_Receiver`.  
 **Results:**
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource = 0`.
-- `Err.NoMatch` – Cast failed; returns `null`. 
-
+- `Err.NoMatch` – Cast failed; returns `null`.   
 **Signature:**
 ```
 FUNCTION ICompToIRec : Result  
@@ -62,13 +56,11 @@ END_VAR
 # `ICompToISignal`
 **Type:** Function  
 **Description:**  
-Casts an `I_Component` to an `I_Signal`.
-
+Casts an `I_Component` to an `I_Signal`.  
 **Results:**
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource = 0`.
-- `Err.NoMatch` – Cast failed; returns `null`.
-
+- `Err.NoMatch` – Cast failed; returns `null`.  
 **Signature:**
 ```
 FUNCTION ICompToISignal : Result  
@@ -81,13 +73,11 @@ END_VAR
 # `IArgAsIComp`
 **Type:** Function  
 **Description:**  
-Casts `I_Arg` to `I_Component`.
-
+Casts `I_Arg` to `I_Component`.  
 **Results:**
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource` is null.
-- `Err.NoMatch` – Cast failed; returns `null`.
-
+- `Err.NoMatch` – Cast failed; returns `null`.  
 **Signature:**
 ```
 FUNCTION IArgAsIComp : Result  
@@ -100,13 +90,11 @@ END_VAR
 # `ICompToIArg`
 **Type:** Function  
 **Description:**  
-Casts `I_Component` to `I_Arg`.
-
+Casts `I_Component` to `I_Arg`.  
 **Results:**
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource` is null.
-- `Err.NoMatch` – Cast failed; returns `null`.
-
+- `Err.NoMatch` – Cast failed; returns `null`.  
 **Signature:**
 ```
 FUNCTION ICompToIArg : Result  
@@ -119,11 +107,10 @@ END_VAR
 # `IArgToIRealtArg`
 **Type:** Function  
 **Description:**  
-Casts `I_Arg` as `I_RealArg`.
-
+Casts `I_Arg` as `I_RealArg`.  
 **Results:**
 - `Ok` – Successful cast.
-- `None` – Cast failed; returns `null`.
+- `None` – Cast failed; returns `null`.  
 
 **Signature:**
 ```
@@ -137,12 +124,10 @@ END_VAR
 # `IArgToIDwordArg`
 **Type:** Function  
 **Description:**  
-Casts `I_Arg` as `I_DwordArg`.
-
+Casts `I_Arg` as `I_DwordArg`.  
 **Results:**
 - `Ok` – Successful cast.
-- `Error` – Cast failed; returns `null`.
-
+- `Error` – Cast failed; returns `null`.  
 **Signature:**
 ```
 FUNCTION IArgToIDwordArg : Result  
@@ -155,12 +140,10 @@ END_VAR
 # `IArgToIBoolArg`
 **Type:** Function  
 **Description:**  
-Casts `I_Arg` as `I_BoolArg`.
-
+Casts `I_Arg` as `I_BoolArg`.  
 **Results:**
 - `Ok` – Successful cast.
-- `None` – Cast failed; returns `null`.
-
+- `None` – Cast failed; returns `null`.  
 **Signature:**
 ```
 FUNCTION IArgToIBoolArg : Result  
@@ -174,7 +157,7 @@ END_VAR
 **Type:** Interface  
 **Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
-Represents a pairable receiver in the broadcast system.
+Represents a pairable receiver in the broadcast system.  
 ### Members
 ### `Tag`
 **Type:** Property
@@ -185,7 +168,7 @@ Returns the tag associated with this signal.
 ---
 # `I_Signal`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) 
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Enables pairing with receivers and casting to `I_Component`. Does not allow emitting.
 ### Members
@@ -193,14 +176,12 @@ Enables pairing with receivers and casting to `I_Component`. Does not allow emit
 **Type:** Method  
 **Description:**  
 Pairs the signal with a receiver.  
-
 **Results:**
 - `Ok` – Pairing successful.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.ItfEq` – Receiver already paired with this signal.
-- `Err.Ovf` – Maximum pairings reached.
-
+- `Err.Ovf` – Maximum pairings reached.  
 **Signature:**
 ```
 METHOD Pair : Result  
@@ -213,13 +194,11 @@ END_VAR
 **Type:** Method  
 **Description:**  
 Unpairs the signal from the specified receiver.  
-
 **Results:**
 - `Ok` – Unpairing successful.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.IncArg` – Invalid `I_Receiver`.
-- `Err.NoMatch` – Not paired with the given receiver.
-
+- `Err.NoMatch` – Not paired with the given receiver.  
 **Signature:**
 ```
 METHOD Unpair : Result  
@@ -231,17 +210,15 @@ END_VAR
 # `I_SignalEmit`
 **Type:** Interface  
 **Description:**  
-Enables pairing with receivers and emitting. Does not support casting to `I_Component`.
+Enables pairing with receivers and emitting. Does not support casting to `I_Component`.  
 ### Members
 ### `Emit`
 **Type:** Method  
 **Description:**  
 Emits an argument through the broadcast system. Defaults to the associated tag if no argument is provided.  
-
 **Results:**
 - `Ok` – Emission successful.
-- `Err.InfLoop` – Infinite loop detected.
-
+- `Err.InfLoop` – Infinite loop detected.  
 **Signature:**
 ```
 METHOD Emit : Result  
@@ -254,12 +231,10 @@ END_VAR
 **Type:** Method  
 **Description:**  
 Emits an argument to the specified receiver.  
-
 **Results:**
 - `Ok` – Emission successful.
 - `Err.Itf0` – Invalid receiver interface.
-- `Err.InfLoop` – Infinite loop detected.
-
+- `Err.InfLoop` – Infinite loop detected.  
 **Signature:**
 ```
 METHOD EmitTo : Result  
@@ -272,8 +247,7 @@ END_VAR
 ### `Option`
 **Type:** Property  
 **Description:**  
-Provides access to the `Tag.Option` property of the internal tag.
-
+Provides access to the `Tag.Option` property of the internal tag.  
 **Signature:**
 ```
 METHOD Option : Str  
@@ -285,8 +259,7 @@ END_VAR
 ### `Tag`
 **Type:** Property  
 **Description:**  
-Returns the tag associated with this signal.
-
+Returns the tag associated with this signal.  
 **Signature:**
 ```
 PROPERTY Tag : I_Tag  
@@ -295,13 +268,12 @@ PROPERTY Tag : I_Tag
 # `Receiver`
 **Type:** Function Block  
 **Description:**  
-Represents a receiver in the broadcast system.
+Represents a receiver in the broadcast system.  
 ### Members
 ### `FB_Init`
 **Type:** Method  
 **Description:**  
-Initializes the receiver.
-
+Initializes the receiver.  
 **Signature:**
 ```
 METHOD FB_Init : BOOL  
@@ -315,13 +287,12 @@ END_VAR
 ### `Tag`
 **Type:** Property  
 **Description:**  
-Returns the associated tag.
-
+Returns the associated tag.  
 **Signature:**
 ```
 PROPERTY Tag : I_Tag  
 ```
-
+---
 # `Signal`
 **Type:** Function Block  
 **Description:**  
@@ -329,8 +300,7 @@ A signal node for event broadcasting. Supports emission and receiver pairing.
 ### `Proxy`
 **Type:** Property  
 **Description:**  
-Provides a reference to the instance as an `I_SignalEmit`.
-
+Provides a reference to the instance as an `I_SignalEmit`.  
 **Signature:**
 ```
 PROPERTY Proxy : REFERENCE TO I_SignalEmit  
@@ -341,7 +311,6 @@ iSignal: I_SignalEmit;
 signal: Signal := (Proxy := iSignal);  
 // Result: iSignal <> 0  
 ```
-
 ---
 # `I_Callable`
 **Type:** Interface  
@@ -350,8 +319,7 @@ Represents an object that can be called through the system.
 ### `Call`
 **Type:** Method  
 **Description:**  
-Allows standardized interaction with the object.
-
+Allows standardized interaction with the object.  
 **Signature:**
 ```
 METHOD Call  
@@ -362,7 +330,7 @@ END_VAR
 ---
 # `I_Arg`
 **Type:** Interface  
-**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=) 
+**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)  
 **Description:**  
 Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 
@@ -374,8 +342,7 @@ A broadcastable wrapper for a `REAL` value.
 ### `Get`
 **Type:** Property  
 **Description:**  
-Reads the internal value.
-
+Reads the internal value.  
 **Signature:**
 ```
 PROPERTY Get : REAL  
@@ -383,8 +350,7 @@ PROPERTY Get : REAL
 ### `IsMut`
 **Type:** Property  
 **Description:**  
-Returns `TRUE` if the value is mutable.
-
+Returns `TRUE` if the value is mutable.  
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
@@ -392,12 +358,10 @@ PROPERTY IsMut : BOOL
 ### `Set`
 **Type:** Method  
 **Description:**  
-Modifies the internal value.
-
+Modifies the internal value.  
 **Results:**
 - `Ok` – Modification successful.
-- `Error` – Mutability is disabled.
-
+- `Error` – Mutability is disabled.  
 **Signature:**
 ```
 METHOD Set : Result  
@@ -413,8 +377,7 @@ A broadcastable wrapper for a `REAL` value.
 ### `AllowMut`
 **Type:** Method  
 **Description:**  
-Enables external modification of the internal value.
-
+Enables external modification of the internal value.  
 **Signature:**
 ```
 METHOD AllowMut  
@@ -422,8 +385,7 @@ METHOD AllowMut
 ### `BlockMut`
 **Type:** Method  
 **Description:**  
-Disables external modification of the internal value.
-
+Disables external modification of the internal value.  
 **Signature:**
 ```
 METHOD BlockMut  
@@ -431,8 +393,7 @@ METHOD BlockMut
 ### `OpSet`
 **Type:** Method  
 **Description:**  
-Directly modifies the internal value, bypassing any mutability restrictions.
-
+Directly modifies the internal value, bypassing any mutability restrictions.  
 **Signature:**
 ```
 METHOD OpSet : I_Arg  
@@ -448,8 +409,7 @@ A broadcastable wrapper for a `DWORD` value.
 ### `Get`
 **Type:** Property  
 **Description:**  
-Reads the internal value.
-
+Reads the internal value.  
 **Signature:**
 ```
 PROPERTY Get : DWORD  
@@ -457,8 +417,7 @@ PROPERTY Get : DWORD
 ### `IsMut`
 **Type:** Property  
 **Description:**  
-Returns `TRUE` if the value is mutable.
-
+Returns `TRUE` if the value is mutable.  
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
@@ -466,12 +425,10 @@ PROPERTY IsMut : BOOL
 ### `Set`
 **Type:** Method  
 **Description:**  
-Modifies the internal value.
-
+Modifies the internal value.  
 **Results:**
 - `Ok` – Modification successful.
-- `Error` – Mutability is disabled.
-
+- `Error` – Mutability is disabled.  
 **Signature:**
 ```
 METHOD Set : Result  
@@ -487,8 +444,7 @@ A broadcastable wrapper for a `DWORD` value.
 ### `AllowMut`
 **Type:** Method  
 **Description:**  
-Enables external modification of the internal value.
-
+Enables external modification of the internal value.  
 **Signature:**
 ```
 METHOD AllowMut  
@@ -496,8 +452,7 @@ METHOD AllowMut
 ### `BlockMut`
 **Type:** Method  
 **Description:**  
-Disables external modification of the internal value.
-
+Disables external modification of the internal value.  
 **Signature:**
 ```
 METHOD BlockMut  
@@ -505,8 +460,7 @@ METHOD BlockMut
 ### `OpSet`
 **Type:** Method  
 **Description:**  
-Directly modifies the internal value, bypassing any mutability restrictions.
-
+Directly modifies the internal value, bypassing any mutability restrictions.  
 **Signature:**
 ```
 METHOD OpSet : I_Arg  
@@ -522,8 +476,7 @@ A broadcastable wrapper for a `BOOL` value.
 ### `Get`
 **Type:** Property  
 **Description:**  
-Reads the internal value.
-
+Reads the internal value.  
 **Signature:**
 ```
 PROPERTY Get : BOOL  
@@ -531,8 +484,7 @@ PROPERTY Get : BOOL
 ### `IsMut`
 **Type:** Property  
 **Description:**  
-Returns `TRUE` if the value is mutable.
-
+Returns `TRUE` if the value is mutable.  
 **Signature:**
 ```
 PROPERTY IsMut : BOOL  
@@ -540,12 +492,10 @@ PROPERTY IsMut : BOOL
 ### `Set`
 **Type:** Method  
 **Description:**  
-Modifies the internal value.
-
+Modifies the internal value.  
 **Results:**
 - `Ok` – Modification successful.
-- `Error` – Mutability is disabled.
-
+- `Error` – Mutability is disabled.  
 **Signature:**
 ```
 METHOD Set : Result  
@@ -561,8 +511,7 @@ A broadcastable wrapper for a `BOOL` value.
 ### `AllowMut`
 **Type:** Method  
 **Description:**  
-Enables external modification of the internal value.
-
+Enables external modification of the internal value.  
 **Signature:**
 ```
 METHOD AllowMut  
@@ -578,8 +527,7 @@ METHOD BlockMut
 ### `OpSet`
 **Type:** Method  
 **Description:**  
-Directly modifies the internal value, bypassing any mutability restrictions.
-
+Directly modifies the internal value, bypassing any mutability restrictions.  
 **Signature:**
 ```
 METHOD OpSet : I_Arg  
