@@ -72,22 +72,23 @@ END_VAR
 ---
 # `I_StateManager`
 **Type:** Interface  
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Manages the lifecycle and transitions of states within an entity. Supports queuing state change requests, triggering state transitions, and broadcasting state change events.
-### Members
-#### `Current`
+## Members
+### `Current`
 **Type:** Property  
 **Description:** Retrieves the currently active state.  
 **Signature:** `PROPERTY Current : I_State`
 
 ---
-#### `Owner`
+### `Owner`
 **Type:** Property  
 **Description:** Returns the owning entity.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
-#### `Proxy`
+### `Proxy`
 **Type:** Property  
 **Description:** Allows external assignment of a reference to this instance.  
 **Signature:** `PROPERTY Proxy : REFERENCE TO I_StateManager`
@@ -99,19 +100,19 @@ smgr: StateManager := (Proxy := iSmgr);
 ```
 
 ---
-#### `Pretender`
+### `Pretender`
 **Type:** Property  
 **Description:** Retrieves the state queued to become active.  
 **Signature:** `PROPERTY Pretender : I_State`
 
 ---
-#### `Previous`
+### `Previous`
 **Type:** Property  
 **Description:** Retrieves the last active state.  
 **Signature:** `PROPERTY Previous : I_State`
 
 ---
-#### `Request`
+### `Request`
 **Type:** Method  
 **Description:** Queues a request to transition to a given state.  
 **Results:**
@@ -133,36 +134,36 @@ END_VAR
 **Implements:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:**  
 Implements state management including lifecycle, queuing, and transition handling.  
-### Members
-#### `Current`
+## Members
+### `Current`
 **Type:** Property  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the currently active state.  
 **Signature:** `PROPERTY Current : I_State`
 
 ---
-#### `Owner`
+### `Owner`
 **Type:** Property  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the owning entity.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
-#### `Pretender`
+### `Pretender`
 **Type:** Property  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the next state queued for transition.  
 **Signature:** `PROPERTY Pretender : I_State`
 
 ---
-#### `Previous`
+### `Previous`
 **Type:** Property  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the previously active state.  
 **Signature:** `PROPERTY Previous : I_State`
 
 ---
-#### `Request`
+### `Request`
 **Type:** Method  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Queues a request to transition to a given state.  
@@ -185,11 +186,18 @@ END_VAR
 **Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Abstracts a state object and allows casting to `I_Component`.  
-### Members
-#### `Owner`
+## Members
+### `Owner`
 **Type:** Property  
 **Description:** Returns the entity that owns this state.  
 **Signature:** `PROPERTY Owner : I_Entity`
+
+---
+### `Tag`
+**Type:** Property  
+**Description:**  
+Returns the tag associated with this signal.  
+**Signature:** `PROPERTY Tag : I_Tag`  
 
 ---
 # `State`
@@ -197,15 +205,22 @@ Abstracts a state object and allows casting to `I_Component`.
 **Implements:** [`I_State` ](API-State#I_State)  
 **Description:**  
 Provides base behaviour for representing and managing a system state.  
-### Members
-#### `Owner`
+## Members
+### `Owner`
 **Type:** Property  
 **From:** [`I_State` ](API-State#I_State)  
 **Description:** Returns the entity that owns this state.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
-#### `Proxy`
+### `Tag`
+**Type:** Property  
+**From:** [`I_State` ](API-State#I_State)  
+**Description:** Accesses the `I_Tag` associated with this state.  
+**Signature:** `PROPERTY Tag : I_Tag`  
+
+---
+### `Proxy`
 **Type:** Property  
 **Description:** Allows external assignment of a reference to this instance.  
 **Signature:** `PROPERTY Proxy : REFERENCE TO I_State`
@@ -216,20 +231,14 @@ state: SomeState := (Proxy := iState);
 // Result: iState <> 0
 ```
 ---
-#### `Tag`
-**Type:** Property  
-**Description:** Accesses the `I_Tag` associated with this state.  
-**Signature:** `PROPERTY Tag : I_Tag`  
-
----
-#### `CanActivate`
+### `CanActivate`
 **Type:** Method  
 **Access:** Protected  
 **Description:** Determines whether the state can be activated. Default is `TRUE`.  
 **Signature:** `METHOD PROTECTED CanActivate : BOOL`
 
 ---
-#### `CanDeactivate`
+### `CanDeactivate`
 
 **Type:** Method  
 **Access:** Protected  
@@ -237,22 +246,24 @@ state: SomeState := (Proxy := iState);
 **Signature:** `METHOD PROTECTED CanDeactivate : BOOL`
 
 ---
-#### `OnEntry`
+### `OnEntry`
 **Type:** Method  
 **Access:** Protected  
 **Description:** Executed when the state is entered.  
 **Signature:** `METHOD PROTECTED OnEntry`
 
 ---
-#### `OnExecute`
+### `OnExecute`
 **Type:** Method  
 **Access:** Protected  
 **Description:** Logic executed during state operation.  
 **Signature:** `METHOD PROTECTED OnExecute`
 
 ---
-#### `OnExit`
+### `OnExit`
 **Type:** Method  
 **Access:** Protected  
 **Description:** Executed when the state is exited.  
 **Signature:** `METHOD PROTECTED OnExit`
+
+---
