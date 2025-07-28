@@ -1,11 +1,11 @@
 # `IArgToITag`
 **Type:** Function  
 **Description:**  
-Casts an `I_Arg` to an `I_Tag` interface.
+Casts an `I_Arg` to an `I_Tag` interface.  
 **Results:**
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Null interface.
-- **`Err.NoMatch`** – No matching interface.
+- **`Err.NoMatch`** – No matching interface.  
 **Signature:**
 ```
 FUNCTION IArgToITag : Result
@@ -18,11 +18,11 @@ END_VAR
 # `ICompToITag`
 **Type:** Function  
 **Description:**  
-Casts an `I_Component` to an `I_Tag` interface.
+Casts an `I_Component` to an `I_Tag` interface.  
 **Results:**
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Null interface.
-- **`Err.NoMatch`** – No matching interface.
+- **`Err.NoMatch`** – No matching interface.  
 **Signature:**
 ```
 FUNCTION ICompToITag : Result
@@ -35,15 +35,13 @@ END_VAR
 # `GetTag`
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_Tag` component matching the provided ID pattern.
+Searches an `I_Entity` for an `I_Tag` component matching the provided ID pattern.  
 **Results:**
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
 - **`Err.InvRef`** – Invalid reference.
-- **`Err.Itf0`** – Null interface.
-
+- **`Err.Itf0`** – Null interface.  
 **Signature:**
-
 ```
 FUNCTION GetTag : Result
 VAR_INPUT
@@ -56,12 +54,12 @@ END_VAR
 # `GetTagOpt`
 **Type:** Function  
 **Description:**  
-Searches an `I_Entity` for an `I_Tag` component with the specified `Option` value.
+Searches an `I_Entity` for an `I_Tag` component with the specified `Option` value.  
 **Results:**
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
 - **`Err.InvRef`** – Invalid reference.
-- **`Err.Itf0`** – Null interface.
+- **`Err.Itf0`** – Null interface.  
 **Signature:**
 ```
 FUNCTION GetTagOpt : Result
@@ -75,11 +73,11 @@ END_VAR
 # `HasTag`
 **Type:** Function  
 **Description:**  
-Checks if an `I_Entity` has a `I_Tag` component matching the provided ID pattern.
+Checks if an `I_Entity` has a `I_Tag` component matching the provided ID pattern.  
 **Results:**
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
-- **`Err.Itf0`** – Null interface.
+- **`Err.Itf0`** – Null interface.  
 **Signature:**
 ```
 FUNCTION HasTag : Result
@@ -93,11 +91,11 @@ END_VAR
 # `HasTagOpt`
 **Type:** Function  
 **Description:**  
-Checks if an `I_Entity` has a `I_Tag` component with the specified `Option` value.
+Checks if an `I_Entity` has a `I_Tag` component with the specified `Option` value.  
 **Results:**
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
-- **`Err.Itf0`** – Null interface.
+- **`Err.Itf0`** – Null interface.  
 **Signature:**
 ```
 FUNCTION HasTagOpt : Result
@@ -111,9 +109,9 @@ END_VAR
 # `I_Tag`
 
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent), [`I_Arg`](API-Broadcast#I_Arg)
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent), [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
-Represents a symbolic identifier with reflection-based path generation. It simplifies the path by removing project, PLC, and tag segments. Can be cast to `I_Arg` and `I_RawComponent`.
+Represents a symbolic identifier with reflection-based path generation. It simplifies the path by removing project, PLC, and tag segments. Can be cast to `I_Arg` and `I_RawComponent`.  
 ### Members
 #### `Id`
 **Type:** Property  
@@ -131,7 +129,7 @@ Gets or sets the optional segment of the path.
 ---
 # `Tag`
 **Type:** Function Block  
-**Implements:** [`I_Tag`](API-Tags#I_Tag)
+**Implements:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Implements a symbolic identifier using reflection. Simplifies the path by stripping out project, PLC, and tag metadata. The `Tag` type is a component; `BaseTag` is not.
 
@@ -141,7 +139,7 @@ Implements a symbolic identifier using reflection. Simplifies the path by stripp
 ### Members:
 #### `Id`
 **Type:** Property
-**From:** [`I_Tag`](API-Tags#I_Tag)
+**From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Returns the path excluding the optional segment.  
 **Signature:** `PROPERTY Id : Str`
@@ -149,7 +147,7 @@ Returns the path excluding the optional segment.
 ---
 #### `Option`
 **Type:** Property
-**From:** [`I_Tag`](API-Tags#I_Tag)
+**From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Gets or sets the optional segment of the path.  
 **Signature:** `PROPERTY Option : Str`
@@ -160,7 +158,6 @@ Gets or sets the optional segment of the path.
 **Description:**  
 Returns a reference to this instance as `I_Tag`.  
 **Signature:**
-
 ```
 PROPERTY Self : I_Tag
 ```
@@ -169,10 +166,8 @@ PROPERTY Self : I_Tag
 **Type:** Property  
 **Description:**  
 Allows assigning a reference to this tag instance in declaration space.  
-**Signature:** `PROPERTY Proxy : REFERENCE TO I_Tag`
-
+**Signature:** `PROPERTY Proxy : REFERENCE TO I_Tag`  
 **Example:**
-
 ```
 iTag: I_Tag;
 tag: Tag := (Proxy := iTag);
@@ -324,8 +319,7 @@ METHOD IsErr : BOOL
 
 **Type:** Function Block  
 **Description:**  
-Manages symbolic path segments for navigation and modification. Supports wildcards and segment-wise operations.
-
+Manages symbolic path segments for navigation and modification. Supports wildcards and segment-wise operations.  
 **Example:**  
 Path: `MAIN.functionBlock.5.bBool`
 ### Members
@@ -335,7 +329,7 @@ Path: `MAIN.functionBlock.5.bBool`
 Adds a new segment after the current segment.  
 **Results:**
 - **`Ok`** – Segment added.
-- **`None`** – Invalid segment.
+- **`None`** – Invalid segment.  
 **Signature:**
 ```
 METHOD AddNext : Result
@@ -350,7 +344,7 @@ END_VAR
 Adds a new segment before the current segment.  
 **Results:**
 - **`Ok`** – Segment added.
-- **`None`** – Invalid segment.
+- **`None`** – Invalid segment.  
 **Signature:**
 ```
 METHOD AddPrev : Result
@@ -365,7 +359,7 @@ END_VAR
 Returns the current segment.  
 **Results:**
 - **`Ok`** – Segment retrieved.
-- **`None`** – No segment.
+- **`None`** – No segment.  
 **Signature:**
 ```
 METHOD Get : Result
@@ -380,7 +374,7 @@ END_VAR
 Moves to the next segment and returns it.  
 **Results:**
 - **`Ok`** – Segment retrieved.
-- **`None`** – No next segment.
+- **`None`** – No next segment.  
 **Signature:**
 ```
 METHOD Next : Result
@@ -395,7 +389,7 @@ END_VAR
 Peeks at the next segment without moving pointer.  
 **Results:**
 - **`Ok`** – Segment retrieved.
-- **`None`** – No next segment.
+- **`None`** – No next segment.  
 **Signature:**
 ```
 METHOD Peek : Result
@@ -410,7 +404,7 @@ END_VAR
 Peeks at the previous segment without moving pointer.  
 **Results:**
 - **`Ok`** – Segment retrieved.
-- **`None`** – No previous segment.
+- **`None`** – No previous segment.  
 **Signature:**
 ```
 METHOD PeekBack : Result
@@ -425,7 +419,7 @@ END_VAR
 Moves to the previous segment and returns it.  
 **Results:**
 - **`Ok`** – Segment retrieved.
-- **`None`** – No previous segment.
+- **`None`** – No previous segment.  
 **Signature:**
 ```
 METHOD Prev : Result
@@ -447,7 +441,7 @@ Returns the full symbolic path as a string.
 Removes current segment and moves to next.  
 **Results:**
 - **`Ok`** – Segment removed.
-- **`None`** – No segment to remove.
+- **`None`** – No segment to remove.  
 **Signature:** `METHOD RemoveAndNext : Result`
 
 ---
@@ -457,7 +451,7 @@ Removes current segment and moves to next.
 Removes current segment and moves to previous.  
 **Results:**
 - **`Ok`** – Segment removed.
-- **`None`** – No segment to remove.
+- **`None`** – No segment to remove.  
 **Signature:** `METHOD RemoveAndPrev : Result`
 
 ---
@@ -467,7 +461,7 @@ Removes current segment and moves to previous.
 Sets the entire symbolic path.  
 **Results:**
 - **`Ok`** – Path set.
-- **`None`** – Invalid path.
+- **`None`** – Invalid path.  
 **Signature:**
 ```
 METHOD Set : Result
@@ -482,7 +476,7 @@ END_VAR
 Replaces the current segment with a new one.  
 **Results:**
 - **`Ok`** – Segment replaced.
-- **`None`** – Invalid segment.
+- **`None`** – Invalid segment.  
 **Signature:**
 ```
 METHOD Swap : Result
@@ -494,13 +488,12 @@ END_VAR
 # `MatchPath`
 **Type:** Function  
 **Description:**  
-Checks if a symbolic address matches the provided pattern. Supports `*` wildcards across segments.
-
+Checks if a symbolic address matches the provided pattern. Supports `*` wildcards across segments.  
 **Example:**  
 Pattern: `*.functionBlock.*.bBool`
 **Results:**
 - **`Ok`** – Match found.
-- **`Err.NoMatch`** – No match.
+- **`Err.NoMatch`** – No match.  
 **Signature:**
 ```
 FUNCTION MatchPath : Result
