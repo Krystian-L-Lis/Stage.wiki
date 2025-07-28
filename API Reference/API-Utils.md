@@ -1,7 +1,7 @@
 # `RawRGBA`
 **Type:** Alias
 **Description:**
-DWORD alias that represents a colour as a 32-bit value.
+DWORD alias that represents a colour as a 32-bit value.  
 
 ---
 # `I_RGBA`
@@ -9,38 +9,38 @@ DWORD alias that represents a colour as a 32-bit value.
 **Extends:** [`I_Debug`](API-Debug#I_Debug)
 **Description:**
 Provides methods and properties for working with RGBA colour values.
-### Members
-#### `Alpha`  
+## Members
+### `Alpha`  
 **Type:** Property
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
 
 ---
-#### Blue  
+### Blue  
 **Type:** Property
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
 
 ---
-#### `Green`  
+### `Green`  
 **Type:** Property
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
 
 ---
-#### `Red`  
+### `Red`  
 **Type:** Property
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
 
 ---
-#### `Raw`  
+### `Raw`  
 **Type:** Property
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
 
 ---
-#### `Clone`
+### `Clone`
 **Type:** Method
 **Description:** Copies the RGBA values from another `I_RGBA` instance.  
 **Signature:**
@@ -51,9 +51,9 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method
-**Description:** Sets the RGBA values.
+**Description:** Sets the RGBA values.  
 **Signature:**
 ```
 METHOD Set
@@ -70,9 +70,9 @@ END_VAR
 **Type:** Function Block  
 **Implements:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:**  
-Provides methods and properties for working with RGBA colour values.
-### Members
-#### `FB_Init`
+Provides methods and properties for working with RGBA colour values.  
+## Members
+### `FB_Init`
 **Type:** Method
 **Description:** Initializes the function block with RGBA values.  
 **Signature:**
@@ -86,42 +86,42 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Alpha`  
+### `Alpha`  
 **Type:** Property
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
 
 ---
-#### `Blue`  
+### `Blue`  
 **Type:** Property
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
 
 ---
-#### `Green`  
+### `Green`  
 **Type:** Property
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
 
 ---
-#### `Red`  
+### `Red`  
 **Type:** Property
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
 
 ---
-#### `Raw`  
+### `Raw`  
 **Type:** Property
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
 
 ---
-#### `Clone`
+### `Clone`
 **Type:** Method
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Copies the RGBA values from another `I_RGBA` instance.  
@@ -133,10 +133,10 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
-**Description:** Sets the RGBA values.
+**Description:** Sets the RGBA values.  
 **Signature:**
 ```
 METHOD Set
@@ -151,7 +151,7 @@ END_VAR
 # `GetUnixTime`
 **Type:** Function
 **Description:**
-Fetches the current system time in Unix timestamp format (100ns since January 1, 1970). 
+Fetches the current system time in Unix timestamp format (100ns since January 1, 1970).  
 **Signature:**
 ```
 FUNCTION GetUnixTime : ULINT
@@ -163,20 +163,20 @@ END_VAR
 # `Math`
 **Type:** Program
 **Description:**
-Aggregate of various mathematical methods.
-### Members
+Aggregate of various mathematical methods.  
+## Members
 
-#### `Random`
+### `Random`
 **Type:** Method
 **Description:**
-Returns a random value in range 0.0 - 1.0. Uses different seed for each call.
-**Signature:** `METHOD Random : LREAL`
+Returns a random value in range 0.0 - 1.0. Uses different seed for each call.  
+**Signature:** `METHOD Random : LREAL`  
 
 ---
-#### `LowPassFilter`
+### `LowPassFilter`
 **Type:** Method
 **Description:**
-Simple low pass filter.
+Simple low pass filter.  
 **Signature:**
 ```
 METHOD LowPassFilter : LREAL
@@ -188,10 +188,10 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `LinearScale`
+### `LinearScale`
 **Type:** Method
 **Description:**
-Takes value and scales it according to provided parameters.
+Takes value and scales it according to provided parameters.  
 **Signature:**
 ```
 METHOD LinearScale: LREAL
@@ -204,10 +204,10 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `ExptDecay`
+### `ExptDecay`
 **Type:** Method
 **Description:**
-Time-compensated smoothing coefficient. A = 1 - (1 - B)^dt
+Time-compensated smoothing coefficient. `A = 1 - (1 - B)^dt`.  
 **Signature:**
 ```
 METHOD ExptDecay : LREAL
@@ -220,7 +220,7 @@ END_VAR
 # `GetTaskCycleTime`
 **Type:** Function
 **Description:**
-Get task cycle time in seconds.
+Get task cycle time in seconds.  
 **Signature:**
 ```
 METHOD GetTaskCycleTime : LREAL
