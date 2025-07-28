@@ -265,6 +265,41 @@ Returns the tag associated with this signal.
 PROPERTY Tag : I_Tag  
 ```
 ---
+### `Pair`
+**Type:** Method  
+**Description:**  
+Pairs the signal with a receiver.  
+**Results:**
+- `Ok` – Pairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.ItfEq` – Receiver already paired with this signal.
+- `Err.Ovf` – Maximum pairings reached.  
+**Signature:**
+```
+METHOD Pair : Result  
+VAR_INPUT  
+    iReceiver : I_Receiver;  
+END_VAR  
+```
+---
+### `Unpair`
+**Type:** Method  
+**Description:**  
+Unpairs the signal from the specified receiver.  
+**Results:**
+- `Ok` – Unpairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.NoMatch` – Not paired with the given receiver.  
+**Signature:**
+```
+METHOD Unpair : Result  
+VAR_INPUT  
+    iReceiver : I_Receiver;  
+END_VAR  
+```
+---
 # `Receiver`
 **Type:** Function Block  
 **Description:**  
@@ -295,6 +330,7 @@ PROPERTY Tag : I_Tag
 ---
 # `Signal`
 **Type:** Function Block  
+**Implements:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
 **Description:**  
 A signal node for event broadcasting. Supports emission and receiver pairing.
 ### `Proxy`
@@ -312,8 +348,103 @@ signal: Signal := (Proxy := iSignal);
 // Result: iSignal <> 0  
 ```
 ---
+### `Emit`
+**Type:** Method  
+**From:** [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Emits an argument through the broadcast system. Defaults to the associated tag if no argument is provided.  
+**Results:**
+- `Ok` – Emission successful.
+- `Err.InfLoop` – Infinite loop detected.  
+**Signature:**
+```
+METHOD Emit : Result  
+VAR_INPUT  
+    iArg : I_Arg := 0;  
+END_VAR  
+```
+---
+### `EmitTo`
+**Type:** Method  
+**From:** [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Emits an argument to the specified receiver.  
+**Results:**
+- `Ok` – Emission successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.InfLoop` – Infinite loop detected.  
+**Signature:**
+```
+METHOD EmitTo : Result  
+VAR_INPUT  
+    iReceiver : I_Receiver;  
+    iArg      : I_Arg := 0;  
+END_VAR  
+```
+---
+### `Option`
+**Type:** Property  
+**From:** [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Provides access to the `Tag.Option` property of the internal tag.  
+**Signature:**
+```
+METHOD Option : Str  
+VAR_INPUT  
+    sOption : Str;  
+END_VAR  
+```
+---
+### `Tag`
+**Type:** Property  
+**From:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Returns the tag associated with this signal.  
+**Signature:**
+```
+PROPERTY Tag : I_Tag  
+```
+---
+### `Pair`
+**Type:** Method  
+**From:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Pairs the signal with a receiver.  
+**Results:**
+- `Ok` – Pairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.ItfEq` – Receiver already paired with this signal.
+- `Err.Ovf` – Maximum pairings reached.  
+**Signature:**
+```
+METHOD Pair : Result  
+VAR_INPUT  
+    iReceiver : I_Receiver;  
+END_VAR  
+```
+---
+### `Unpair`
+**Type:** Method  
+**From:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
+**Description:**  
+Unpairs the signal from the specified receiver.  
+**Results:**
+- `Ok` – Unpairing successful.
+- `Err.Itf0` – Invalid receiver interface.
+- `Err.IncArg` – Invalid `I_Receiver`.
+- `Err.NoMatch` – Not paired with the given receiver.  
+**Signature:**
+```
+METHOD Unpair : Result  
+VAR_INPUT  
+    iReceiver : I_Receiver;  
+END_VAR  
+```
+---
 # `I_Callable`
 **Type:** Interface  
+**From:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
 Represents an object that can be called through the system.
 ### `Call`
@@ -337,9 +468,11 @@ Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 ---
 # `I_RealArg`
 **Type:** Interface  
+**Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
-A broadcastable wrapper for a `REAL` value.
-### `Get`
+A broadcastable wrapper for a `REAL` value.  
+### Members
+#### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -347,7 +480,8 @@ Reads the internal value.
 ```
 PROPERTY Get : REAL  
 ```
-### `IsMut`
+---
+#### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -355,7 +489,8 @@ Returns `TRUE` if the value is mutable.
 ```
 PROPERTY IsMut : BOOL  
 ```
-### `Set`
+---
+#### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -372,9 +507,11 @@ END_VAR
 ---
 # `RealArg`
 **Type:** Function Block  
+**Implements:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
-A broadcastable wrapper for a `REAL` value.
-### `AllowMut`
+A broadcastable wrapper for a `REAL` value.  
+### Members
+#### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -382,7 +519,8 @@ Enables external modification of the internal value.
 ```
 METHOD AllowMut  
 ```
-### `BlockMut`
+---
+#### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.  
@@ -390,7 +528,8 @@ Disables external modification of the internal value.
 ```
 METHOD BlockMut  
 ```
-### `OpSet`
+---
+#### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -402,11 +541,49 @@ VAR_INPUT
 END_VAR  
 ```
 ---
+#### `Get`
+**Type:** Property  
+**From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
+**Description:**  
+Reads the internal value.  
+**Signature:**
+```
+PROPERTY Get : REAL  
+```
+---
+#### `IsMut`
+**Type:** Property  
+**From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
+**Description:**  
+Returns `TRUE` if the value is mutable.  
+**Signature:**
+```
+PROPERTY IsMut : BOOL  
+```
+---
+#### `Set`
+**Type:** Method  
+**From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
+**Description:**  
+Modifies the internal value.  
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.  
+**Signature:**
+```
+METHOD Set : Result  
+VAR_INPUT  
+    newVal : REAL;  
+END_VAR  
+```
+---
 # `I_DwordArg`
 **Type:** Interface  
+**Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
 A broadcastable wrapper for a `DWORD` value.
-### `Get`
+### Members
+#### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -414,7 +591,8 @@ Reads the internal value.
 ```
 PROPERTY Get : DWORD  
 ```
-### `IsMut`
+---
+#### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -422,7 +600,8 @@ Returns `TRUE` if the value is mutable.
 ```
 PROPERTY IsMut : BOOL  
 ```
-### `Set`
+---
+#### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -439,9 +618,11 @@ END_VAR
 ---
 # `DwordArg`
 **Type:** Function Block  
+**Implements:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
-A broadcastable wrapper for a `DWORD` value.
-### `AllowMut`
+A broadcastable wrapper for a `DWORD` value.  
+### Members
+#### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -449,7 +630,8 @@ Enables external modification of the internal value.
 ```
 METHOD AllowMut  
 ```
-### `BlockMut`
+---
+#### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.  
@@ -457,7 +639,8 @@ Disables external modification of the internal value.
 ```
 METHOD BlockMut  
 ```
-### `OpSet`
+---
+#### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -469,11 +652,49 @@ VAR_INPUT
 END_VAR  
 ```
 ---
+#### `Get`
+**Type:** Property  
+**From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
+**Description:**  
+Reads the internal value.  
+**Signature:**
+```
+PROPERTY Get : DWORD  
+```
+---
+#### `IsMut`
+**Type:** Property  
+**From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
+**Description:**  
+Returns `TRUE` if the value is mutable.  
+**Signature:**
+```
+PROPERTY IsMut : BOOL  
+```
+---
+#### `Set`
+**Type:** Method  
+**From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
+**Description:**  
+Modifies the internal value.  
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.  
+**Signature:**
+```
+METHOD Set : Result  
+VAR_INPUT  
+    newVal : DWORD;  
+END_VAR  
+```
+---
 # `I_BoolArg`
 **Type:** Interface  
+**Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
-A broadcastable wrapper for a `BOOL` value.
-### `Get`
+A broadcastable wrapper for a `BOOL` value.  
+### Members
+#### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -481,7 +702,8 @@ Reads the internal value.
 ```
 PROPERTY Get : BOOL  
 ```
-### `IsMut`
+---
+#### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -489,7 +711,8 @@ Returns `TRUE` if the value is mutable.
 ```
 PROPERTY IsMut : BOOL  
 ```
-### `Set`
+---
+#### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -506,9 +729,11 @@ END_VAR
 ---
 # `BoolArg`
 **Type:** Function Block  
+**Implements:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
-A broadcastable wrapper for a `BOOL` value.
-### `AllowMut`
+A broadcastable wrapper for a `BOOL` value.  
+### Members
+#### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -516,7 +741,8 @@ Enables external modification of the internal value.
 ```
 METHOD AllowMut  
 ```
-### `BlockMut`
+---
+#### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.
@@ -524,7 +750,8 @@ Disables external modification of the internal value.
 ```
 METHOD BlockMut  
 ```
-### `OpSet`
+---
+#### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -535,3 +762,40 @@ VAR_INPUT
     newVal : BOOL;  
 END_VAR  
 ```
+---
+#### `Get`
+**Type:** Property  
+**From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
+**Description:**  
+Reads the internal value.  
+**Signature:**
+```
+PROPERTY Get : BOOL  
+```
+---
+#### `IsMut`
+**Type:** Property  
+**From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
+**Description:**  
+Returns `TRUE` if the value is mutable.  
+**Signature:**
+```
+PROPERTY IsMut : BOOL  
+```
+---
+#### `Set`
+**Type:** Method  
+**From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
+**Description:**  
+Modifies the internal value.  
+**Results:**
+- `Ok` – Modification successful.
+- `Error` – Mutability is disabled.  
+**Signature:**
+```
+METHOD Set : Result  
+VAR_INPUT  
+    newVal : BOOL;  
+END_VAR  
+```
+---
