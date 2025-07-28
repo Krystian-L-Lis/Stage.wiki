@@ -9,8 +9,8 @@ Manages the initialization and cyclic execution of registered function blocks.
 **Type:** Interface  
 **Description:**  
 Interface for function blocks that require initialization upon program startup.
-### Members
-#### `Init`
+## Members
+### `Init`
 **Type:** Method  
 **Description:**  
 Executed once during system startup if the function block is registered.  
@@ -27,10 +27,10 @@ END_VAR
 
 **Type:** Function Block  
 **Description:**  
-Allows registration of function blocks implementing the `I_Init` interface.
-### Members
+Allows registration of function blocks implementing the `I_Init` interface.  
+## Members
 
-#### `FB_Init`
+### `FB_Init`
 
 **Type:** Method  
 **Description:**  
@@ -48,9 +48,9 @@ END_VAR
 # `I_Execute`
 **Type:** Interface  
 **Description:**  
-Interface for function blocks that should be executed cyclically during each control loop.
-### Members
-#### `Execute`
+Interface for function blocks that should be executed cyclically during each control loop.  
+## Members
+### `Execute`
 **Type:** Method  
 **Description:**  
 Executed cyclically if the function block is registered.  
@@ -66,14 +66,13 @@ END_VAR
 # `Execute`
 **Type:** Function Block  
 **Description:**  
-Allows registration of function blocks implementing the `I_Execute` interface.
-### Members
-#### `FB_Init`
+Allows registration of function blocks implementing the `I_Execute` interface.  
+## Members
+### `FB_Init`
 **Type:** Method  
 **Description:**  
 Initializes the function block and registers an `I_Execute` interface for cyclic execution.  
 **Signature:**
-
 ```
 METHOD FB_Init : BOOL
 VAR_INPUT

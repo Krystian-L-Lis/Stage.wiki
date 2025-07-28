@@ -1,35 +1,35 @@
 # `I_RawComponent`
-**Type:** Interface
-**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)
-**Description:**
-Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
+**Type:** Interface  
+**Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)  
+**Description:**  
+Alias for `__System.IQueryInterface`. It can be cast to other interfaces.  
 
 ---
 # `I_Component`
 **Type:** Interface  
-**Extends:** [`I_Debug`](API-Debug#I_Debug)
+**Extends:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Represents a component interface with metadata.
-### Members
-#### `Entity`
+Represents a component interface with metadata.  
+## Members
+### `Entity`
 **Type:** Property  
 **Description:** Returns the parent entity.  
-**Signature:** `PROPERTY Entity: I_Entity`
+**Signature:** `PROPERTY Entity: I_Entity`  
 
 ---
-#### `Raw`
+### `Raw`
 **Type:** Property  
 **Description:** Returns the raw `I_RawComponent` pointer.  
-**Signature:** `PROPERTY Raw: I_RawComponent`
+**Signature:** `PROPERTY Raw: I_RawComponent`  
 
 ---
 # `Component`
 **Type:** Function Block  
-**Implements:** [`I_Component`](API-Entities-and-Components#I_Component)
+**Implements:** [`I_Component`](API-Entities-and-Components#I_Component)  
 **Description:**  
-Allows registration of a function block implementing `I_RawComponent`. The framework automatically adds this function block to the entity's scope.
-### Members
-#### `FB_Init`
+Allows registration of a function block implementing `I_RawComponent`. The framework automatically adds this function block to the entity's scope.  
+## Members
+### `FB_Init`
 **Description:** Initializes the `Component` with the raw component reference.  
 **Signature:**
 ```
@@ -42,16 +42,16 @@ END_VAR
 ```
 
 ---
-#### `Entity`
+### `Entity`
 **Type:** Property  
-**From:** [`I_Component`](API-Entities-and-Components#I_Component)
+**From:** [`I_Component`](API-Entities-and-Components#I_Component)  
 **Description:** Returns the parent entity.  
 **Signature:** `PROPERTY Entity: I_Entity`
 
 ---
-#### `Raw`
+### `Raw`
 **Type:** Property  
-**From:** [`I_Component`](API-Entities-and-Components#I_Component)
+**From:** [`I_Component`](API-Entities-and-Components#I_Component)  
 **Description:** Returns the raw `I_Component` pointer.  
 **Signature:** `PROPERTY Raw: I_Component`
 
@@ -64,7 +64,7 @@ Retrieves the next `I_Entity` relative to the input, or the first entity if inpu
 - `Ok` – Success. Replaces `iEntity` with the next or first entity.
 - `Err.InvRef` – Invalid reference.
 - `Err.Itf0` – Null input; no entity found.
-- `Err.End` – End of collection reached.
+- `Err.End` – End of collection reached.  
 **Signature:**
 ```
 FUNCTION GetNextEntity : Result
@@ -81,7 +81,7 @@ Retrieves the previous `I_Entity` relative to the input, or the last entity if i
 - `Ok` – Success. Replaces `iEntity` with the previous or last entity.
 - `Err.InvRef` – Invalid reference.
 - `Err.Itf0` – Null input; no entity found.
-- `Err.End` – Start of collection reached.
+- `Err.End` – Start of collection reached.  
 **Signature:**
 ```
 FUNCTION GetPrevEntity : Result
@@ -98,7 +98,7 @@ Finds the owning entity of a given component. Costly.
 - `Ok` – Owning entity successfully found.
 - `Err.Itf0` – Null input.
 - `Err.InvRef` – Invalid output reference.
-- `Err.NotFound` – No owning entity found; `iOut` is null.
+- `Err.NotFound` – No owning entity found; `iOut` is null.  
 **Signature:**
 ```
 FUNCTION GetOwnerFromRaw : Result
@@ -110,11 +110,11 @@ END_VAR
 ---
 # `I_Entity`
 **Type:** Interface  
-**Extends:** [`I_Debug`](API-Debug#I_Debug)
+**Extends:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Represents a registered entity within the Entity-Component system.
-### Members
-#### `GetNextComp`
+Represents a registered entity within the Entity-Component system.  
+## Members
+### `GetNextComp`
 **Type:** Method  
 **Description:**  
 Retrieves the next component or the first if the input is null.  
@@ -123,7 +123,7 @@ Retrieves the next component or the first if the input is null.
 - `Err.InvRef` – Invalid reference.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
-- `Err.End` – End of component list.
+- `Err.End` – End of component list.  
 **Signature:**
 ```
 METHOD GetNextComp : Result
@@ -132,7 +132,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `GetPrevComp`
+### `GetPrevComp`
 **Type:** Method  
 **Description:**  
 Retrieves the previous component or the last if the input is null.  
@@ -141,7 +141,7 @@ Retrieves the previous component or the last if the input is null.
 - `Err.InvRef` – Invalid reference.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
-- `Err.End` – Start of component list.
+- `Err.End` – Start of component list.  
 **Signature:**
 ```
 METHOD GetPrevComp : Result
@@ -150,7 +150,7 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Size`
+### `Size`
 **Type:** Property  
 **Description:**  
 Returns the number of components managed by the entity.  
@@ -159,13 +159,13 @@ Returns the number of components managed by the entity.
 ---
 # `EntityStart`
 **Type:** Function Block  
-**Implements:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**Implements:** [`I_Entity`](API-Entities-and-Components#I_Entity)  
 **Description:**  
 Marks the start of an entity scope. Nested scopes are supported. Components are registered in the innermost scope.
-### Members
-#### `GetNextComp`
+## Members
+### `GetNextComp`
 **Type:** Method  
-**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)  
 **Description:**  
 Retrieves the next component or the first if the input is null.  
 **Returns:**
@@ -173,7 +173,7 @@ Retrieves the next component or the first if the input is null.
 - `Err.InvRef` – Invalid reference.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
-- `Err.End` – End of component list.
+- `Err.End` – End of component list.  
 **Signature:**
 ```
 METHOD GetNextComp : Result
@@ -182,9 +182,9 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `GetPrevComp`
+### `GetPrevComp`
 **Type:** Method  
-**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)  
 **Description:**  
 Retrieves the previous component or the last if the input is null.  
 **Returns:**
@@ -192,7 +192,7 @@ Retrieves the previous component or the last if the input is null.
 - `Err.InvRef` – Invalid reference.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
-- `Err.End` – Start of component list.
+- `Err.End` – Start of component list.  
 **Signature:**
 ```
 METHOD GetPrevComp : Result
@@ -201,9 +201,9 @@ VAR_INPUT
 END_VAR
 ```
 ---
-#### `Size`
+### `Size`
 **Type:** Property  
-**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)
+**From:** [`I_Entity`](API-Entities-and-Components#I_Entity)  
 **Description:**  
 Returns the number of components managed by the entity.  
 **Signature:** `PROPERTY Size : UDINT`
@@ -211,18 +211,19 @@ Returns the number of components managed by the entity.
 ---
 # `EntityEnd`
 **Type:** Function Block  
-**Implements:** [`I_Debug`](API-Debug#I_Debug)
+**Implements:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Marks the end of an entity scope. No new components may be registered beyond this point.
+Marks the end of an entity scope. No new components may be registered beyond this point.  
 
 ---
 # `EntityExtend`
 **Type:** Function Block  
-**Implements:** [`I_Debug`](API-Debug#I_Debug)
+**Implements:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Reopens an entity scope to allow further modifications.
-### Members
-#### `FB_Init`
+Reopens an entity scope to allow further modifications.  
+## Members
+### `FB_Init`
+**Type:** Method  
 **Description:** Initializes the function block with the entity to extend.  
 **Signature:**
 ```
