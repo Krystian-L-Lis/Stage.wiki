@@ -7,7 +7,7 @@ Searches an `I_Entity` for an `I_Receiver` component matching the provided tag p
 - `Ok` – Returns `I_Receiver`.
 - `Err.NotFound` – Returns `null`.
 - `Err.InvRef` – Returns `null`.
-- `Err.Itf0` – Returns `null` (incorrect interface). 
+- `Err.Itf0` – Returns `null`.
 
 **Signature:**
 ```
@@ -172,7 +172,8 @@ END_VAR
 ---
 # `I_Receiver`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) 
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
+
 **Description:**  
 Represents a pairable receiver in the broadcast system.
 ### Members
