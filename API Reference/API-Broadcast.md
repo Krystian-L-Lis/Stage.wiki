@@ -158,7 +158,7 @@ END_VAR
 **Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Represents a pairable receiver in the broadcast system.  
-### Members
+## Members
 ### `Tag`
 **Type:** Property
 **Description:**  
@@ -171,7 +171,7 @@ Returns the tag associated with this signal.
 **Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Enables pairing with receivers and casting to `I_Component`. Does not allow emitting.
-### Members
+## Members
 ### `Pair`
 **Type:** Method  
 **Description:**  
@@ -211,7 +211,7 @@ END_VAR
 **Type:** Interface  
 **Description:**  
 Enables pairing with receivers and emitting. Does not support casting to `I_Component`.  
-### Members
+## Members
 ### `Emit`
 **Type:** Method  
 **Description:**  
@@ -304,7 +304,7 @@ END_VAR
 **Type:** Function Block  
 **Description:**  
 Represents a receiver in the broadcast system.  
-### Members
+## Members
 ### `FB_Init`
 **Type:** Method  
 **Description:**  
@@ -333,6 +333,7 @@ PROPERTY Tag : I_Tag
 **Implements:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
 **Description:**  
 A signal node for event broadcasting. Supports emission and receiver pairing.
+## Members
 ### `Proxy`
 **Type:** Property  
 **Description:**  
@@ -446,7 +447,8 @@ END_VAR
 **Type:** Interface  
 **From:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Represents an object that can be called through the system.
+Represents an object that can be called through the system.  
+## Members
 ### `Call`
 **Type:** Method  
 **Description:**  
@@ -471,8 +473,8 @@ Alias for `__System.IQueryInterface`. It can be cast to other interfaces.
 **Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
 A broadcastable wrapper for a `REAL` value.  
-### Members
-#### `Get`
+## Members
+### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -481,7 +483,7 @@ Reads the internal value.
 PROPERTY Get : REAL  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -490,7 +492,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -510,8 +512,8 @@ END_VAR
 **Implements:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
 A broadcastable wrapper for a `REAL` value.  
-### Members
-#### `AllowMut`
+## Members
+### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -520,7 +522,7 @@ Enables external modification of the internal value.
 METHOD AllowMut  
 ```
 ---
-#### `BlockMut`
+### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.  
@@ -529,7 +531,7 @@ Disables external modification of the internal value.
 METHOD BlockMut  
 ```
 ---
-#### `OpSet`
+### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -541,7 +543,7 @@ VAR_INPUT
 END_VAR  
 ```
 ---
-#### `Get`
+### `Get`
 **Type:** Property  
 **From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
@@ -551,7 +553,7 @@ Reads the internal value.
 PROPERTY Get : REAL  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
@@ -561,7 +563,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
@@ -582,8 +584,8 @@ END_VAR
 **Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
 A broadcastable wrapper for a `DWORD` value.
-### Members
-#### `Get`
+## Members
+### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -592,7 +594,7 @@ Reads the internal value.
 PROPERTY Get : DWORD  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -601,7 +603,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -621,8 +623,8 @@ END_VAR
 **Implements:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
 A broadcastable wrapper for a `DWORD` value.  
-### Members
-#### `AllowMut`
+## Members
+### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -631,7 +633,7 @@ Enables external modification of the internal value.
 METHOD AllowMut  
 ```
 ---
-#### `BlockMut`
+### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.  
@@ -640,7 +642,7 @@ Disables external modification of the internal value.
 METHOD BlockMut  
 ```
 ---
-#### `OpSet`
+### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -652,7 +654,7 @@ VAR_INPUT
 END_VAR  
 ```
 ---
-#### `Get`
+### `Get`
 **Type:** Property  
 **From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
@@ -662,7 +664,7 @@ Reads the internal value.
 PROPERTY Get : DWORD  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
@@ -672,7 +674,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
@@ -693,8 +695,8 @@ END_VAR
 **Extends:** [`I_Arg`](API-Broadcast#I_Arg)  
 **Description:**  
 A broadcastable wrapper for a `BOOL` value.  
-### Members
-#### `Get`
+## Members
+### `Get`
 **Type:** Property  
 **Description:**  
 Reads the internal value.  
@@ -703,7 +705,7 @@ Reads the internal value.
 PROPERTY Get : BOOL  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -712,7 +714,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **Description:**  
 Modifies the internal value.  
@@ -732,8 +734,8 @@ END_VAR
 **Implements:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
 A broadcastable wrapper for a `BOOL` value.  
-### Members
-#### `AllowMut`
+## Members
+### `AllowMut`
 **Type:** Method  
 **Description:**  
 Enables external modification of the internal value.  
@@ -742,7 +744,7 @@ Enables external modification of the internal value.
 METHOD AllowMut  
 ```
 ---
-#### `BlockMut`
+### `BlockMut`
 **Type:** Method  
 **Description:**  
 Disables external modification of the internal value.
@@ -751,7 +753,7 @@ Disables external modification of the internal value.
 METHOD BlockMut  
 ```
 ---
-#### `OpSet`
+### `OpSet`
 **Type:** Method  
 **Description:**  
 Directly modifies the internal value, bypassing any mutability restrictions.  
@@ -763,7 +765,7 @@ VAR_INPUT
 END_VAR  
 ```
 ---
-#### `Get`
+### `Get`
 **Type:** Property  
 **From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
@@ -773,7 +775,7 @@ Reads the internal value.
 PROPERTY Get : BOOL  
 ```
 ---
-#### `IsMut`
+### `IsMut`
 **Type:** Property  
 **From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
@@ -783,7 +785,7 @@ Returns `TRUE` if the value is mutable.
 PROPERTY IsMut : BOOL  
 ```
 ---
-#### `Set`
+### `Set`
 **Type:** Method  
 **From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
