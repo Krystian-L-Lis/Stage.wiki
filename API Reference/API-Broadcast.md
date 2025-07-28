@@ -172,7 +172,7 @@ END_VAR
 ---
 # `I_Receiver`
 **Type:** Interface  
-**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)   
+**Extends:** [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)  
 **Description:**  
 Represents a pairable receiver in the broadcast system.
 ### Members
