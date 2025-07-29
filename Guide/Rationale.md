@@ -78,7 +78,7 @@ While composition offers numerous advantages over inheritance, it is not without
 - **Verbosity**: Composition often requires some boilerplate code, especially in the context of TwinCAT XAE, where developers may find themselves navigating through multiple files. While some developers appreciate the clarity this brings, others may find it cumbersome. **Stage** strives to minimise boilerplate code wherever possible.
 - **Performance Overhead**: As mentioned earlier in the Introduction section, the performance impact of composition in most applications is negligible. The **Stage** framework has been designed with performance in mind, ensuring that all operations aim for O(1) time complexity. While there may be some overhead in framework-related logic, modern PLC hardware should handle these operations without any noticeable performance loss.
 
-Wherever possible **Stage** implements composition, but there may be use-cases where inheritance is preferable(see [Job](Job), [State](State)).
+Wherever possible **Stage** implements composition, but there may be use-cases where inheritance is preferable(see [Job](API-Jobs#Job), [State](API-State#State)).
 
 # Syntactic Sugar
 

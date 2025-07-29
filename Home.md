@@ -27,16 +27,20 @@ Describes decoupled, event-driven communication with Signal and Receiver.
 ### 9. [States](State)
 Outlines the modular state pattern for predictable and scalable system behaviour.
 
-### 11. API Reference
+### 10. [Jobs](Jobs)
+Shows how to use workers and jobs to spread workload over multiple cycles or start some parallel tasks.
+
+### 12. API Reference
 
 - [Broadcast](API-Broadcast): Methods for event-driven programming.
 - [Debug](API-Debug): Tools for logging and troubleshooting.
 - [Entities and Components](API-Entities-and-Components): APIs for entities, components, and object management.
 - [Result](API-Results.md): Core tools for error handling.
+- [Jobs](API-Jobs): Handles various parallel processing and execution methods.
 - [Runtime](API-Runtime): Initialisation and cyclic execution tools.
 - [State](API-State): State management and transition APIs.
 - [Strings](API-Strings): String builder and formatter utilities.
 - [Tags](API-Tags): Tools for identification and reflection.
 - [Utils](API-Utils): Miscellaneous helper functions and utilities.
 
-### 12. [Changelog](Changelog)
+### 13. [Changelog](Changelog)
