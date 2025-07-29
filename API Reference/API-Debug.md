@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `I_Debug`
 **Type:** Interface  
 **Description:**  

@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `Runtime`
 **Type:** Function  
 **Description:**  

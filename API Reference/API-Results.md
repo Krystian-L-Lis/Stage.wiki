@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `Result`
 
 **Type:** Alias  

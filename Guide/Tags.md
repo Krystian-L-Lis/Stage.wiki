@@ -1,3 +1,7 @@
+---
+tags:
+  - Guide
+---
 # Overview
 
 The primary characteristic of a decoupled system, like the one the **Stage** aims to implement, is its ability to identify entities and components in a human-readable way. This ensures they can be accessed at any point during program execution, as long as the querying object possesses the corresponding unique ID string. TwinCAT supports automatic generation of path strings through the [instance-path attribute](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529681547.html&id=), but manually typing these paths can be cumbersome and error-prone since attributes are not validated during static analysis. To address this, `Tag` and other related function blocks are introduced to simplify this process. 

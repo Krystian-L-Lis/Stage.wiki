@@ -1,3 +1,7 @@
+---
+tags:
+  - Guide
+---
 # Overview
 
 This framework implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs.  The publisher can emit events without needing to know specifics about who or what is receiving them.

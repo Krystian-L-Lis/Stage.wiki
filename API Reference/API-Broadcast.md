@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `GetReceiver`
 **Type:** Function  
 **Description:**  

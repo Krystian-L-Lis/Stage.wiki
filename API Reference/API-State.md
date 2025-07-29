@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `GetState`
 
 **Type:** Function  

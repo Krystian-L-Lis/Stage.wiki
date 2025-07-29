@@ -1,3 +1,7 @@
+---
+tags:
+  - API
+---
 # `IArgToITag`
 **Type:** Function  
 **Description:**  

@@ -1,3 +1,7 @@
+---
+tags:
+  - Changelog
+---
 # Core:
 
 ## 3.1.0
