@@ -1,7 +1,3 @@
----
-tags:
-  - API
----
 # `Ch`
 **Type:** Alias  
 **Description:**  

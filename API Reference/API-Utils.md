@@ -1,7 +1,3 @@
----
-tags:
-  - API
----
 # `RawRGBA`
 **Type:** Alias  
 **Description:**  

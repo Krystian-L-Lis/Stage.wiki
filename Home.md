@@ -1,7 +1,3 @@
----
-tags:
-  - Home
----
 ## Guide
 
 ### 1. [Rationale](Rationale)

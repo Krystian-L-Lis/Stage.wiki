@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 # Overview
 
 Do not repeat yourself, but PLC programming often requires us to do this:

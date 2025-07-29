@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 # Overview
 
 ### [`Strb`](API-Strings#Strb) – A String Builder

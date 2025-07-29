@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 These are the conventions used in the provided examples, and the framework in general.
 
 # Primitives and Basic Types

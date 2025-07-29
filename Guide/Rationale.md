@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 # Introduction
 
 The goal of this framework is to set a **Stage** for your project.

@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 # Overview
 
 States and state machines are basic building block of any PLC program. They happen to be vital for keeping complex systems organized and predictable with clear state transition and responsibility. Ideally they should take an exclusive control over a system during their execution to avoid any undefined behaviour.

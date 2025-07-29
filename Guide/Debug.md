@@ -1,7 +1,3 @@
----
-tags:
-  - Guide
----
 # Overview
 
 The `TwinCAT` environment lacks a proper console. [`ADSLOGSTR`](https://infosys.beckhoff.com/english.php?content=../content/1033/tcplclib_tc2_system/31033611.html&id=) and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. [`NewDebug`](API-Debug#NewDebug) is a tool that provides this functionality. The concept is very simple. Any function block that implements [`I_Debug`](API-Debug#I_Debug) interface, or other interfaces that extend it, can be sent to the debug buffer together with accompanying message. This can then be viewed through the IDE, just as you view any PLC variable, to what exactly send a debug message and in what order. This interface does not provide any additional functionality. This is far cheaper than storing a name reflection for each function block that require debug capabilities.
