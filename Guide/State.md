@@ -6,7 +6,7 @@ In many implementations, these state machines are driven by large, ever growing 
 
 Moving toward a more modular, interface-driven architecture alleviates these issues by encapsulating behaviour within discrete components and eliminating the need for giant enumeration blocks.
 
-This framework implements state pattern, compelling developers to explicitly define when a state [`CanActivate`](API-State#State#Members#CanActivate), when it [`CanDeactivate`](API-State#State#Members#CanDeactivate), and what actions should occur [`CanActivate`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#State#Members#OnExecute), and [`OnExit`](API-State#State#Members#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
+This framework implements state pattern, compelling developers to explicitly define when a state [`CanActivate`](API-State#CanActivate), when it [`CanDeactivate`](API-State#CanDeactivate), and what actions should occur [`CanActivate`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#OnExecute), and [`OnExit`](API-State#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
 # Core Elements
 
 ## [`State`](API-State#State) as a state
@@ -135,7 +135,7 @@ END_FUNCTION_BLOCK
 
 #### Request State Change
 
-Upon calling [`Request`](API-State#StateManager#Members#Request), the `StateManager` performs the following checks:
+Upon calling [`Request`](API-State#Request), the `StateManager` performs the following checks:
 
 1. **State Validity**: Verifies that the requested [`I_State`](API-State#I_State) is valid.
 2. **Entity Ownership**: Ensures that the requested state belongs to the associated entity.
