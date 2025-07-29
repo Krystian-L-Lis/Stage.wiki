@@ -1,4 +1,4 @@
-Tags: #API, #Broadcast 
+#API #Broadcast  
 # `GetReceiver`
 **Type:** Function  
 **Description:**  

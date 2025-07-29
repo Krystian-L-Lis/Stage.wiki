@@ -1,3 +1,4 @@
+#API #Results  
 # `Result`
 
 **Type:** Alias  

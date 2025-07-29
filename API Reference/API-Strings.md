@@ -1,3 +1,4 @@
+#API #Strings  
 # `Ch`
 **Type:** Alias  
 **Description:**  

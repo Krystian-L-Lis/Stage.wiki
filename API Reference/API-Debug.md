@@ -1,3 +1,4 @@
+#API #Debug  
 # `I_Debug`
 **Type:** Interface  
 **Description:**  

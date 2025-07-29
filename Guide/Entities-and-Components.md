@@ -1,3 +1,4 @@
+#Guide #EntitiesAndComponents  
 # Overview
 
 The model realizes [composition pattern](Rationale#Components%20Composition) and provide global and iterable access to groups of function blocks implementing [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) interface. Each such group is called entity. Each entity is declared as a scope([`EntityStart`](API-Entities-and-Components#EntityStart), [`EntityEnd`](API-Entities-and-Components#EntityEnd)), and components should be declared within this scope. This allows for convenient declaration patterns, where components automagically join entities regardless on how deep they are declared within other structures or function blocks.

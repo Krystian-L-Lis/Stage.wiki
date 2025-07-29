@@ -1,3 +1,4 @@
+#Guide #Results  
 # Overview
 
 Rust programming language offers very neat error handling patterns. If a function can fail it returns a Result type, which then needs to be unwrapped using either `if-let` or `match` statement. This encourages explicit error handling. 

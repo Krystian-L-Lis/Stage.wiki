@@ -1,3 +1,4 @@
+#API #State  
 # `GetState`
 
 **Type:** Function  

@@ -1,3 +1,4 @@
+#API #EntitiesAndComponents  
 # `I_RawComponent`
 **Type:** Interface  
 **Extends:** [`I_Debug`](API-Debug#I_Debug), [`__System.IQueryInterface`](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529176459.html&id=)  
