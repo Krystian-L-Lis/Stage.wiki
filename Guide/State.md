@@ -6,26 +6,26 @@ In many implementations, these state machines are driven by large, ever growing 
 
 Moving toward a more modular, interface-driven architecture alleviates these issues by encapsulating behaviour within discrete components and eliminating the need for giant enumeration blocks.
 
-This framework implements `State` pattern, compelling developers to explicitly define when a state `CanActivate`, when it `CanDeactivate`, and what actions should occur `OnEntry`, `OnExecution`, and `OnExit`. States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the `State Manager` acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
+This framework implements state pattern, compelling developers to explicitly define when a state [`CanActivate`](API-State#State#Members#CanActivate), when it [`CanDeactivate`](API-State#State#Members#CanDeactivate), and what actions should occur [`CanActivate`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#State#Members#OnExecute), and [`OnExit`](API-State#State#Members#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
 # Core Elements
 
-## `State` as a state
+## [`State`](API-State#State) as a state
 The `State` function block represents an abstract base for defining system states. It provides the foundation for implementing state-specific behaviour in a modular, maintainable way.
 
-Unlike the broader **Stage** approach, the `State` function block deviates slightly from the "composition over inheritance" principle by using inheritance instead of an composition. This decision is deliberate, as it streamlines development by providing default implementations for common behaviours, eliminating the need for repetitive code. For example, using inheritance allows developers to override only the necessary methods, while default behaviours for unimplemented methods are automatically provided. Using a raw interface, in contrast, would require all methods to be implemented explicitly, even if their logic is trivial or redundant.
+Unlike the broader **Stage** approach, the `State` function block deviates slightly from the ["composition over inheritance"](Rationale#Components%20Composition) principle by using inheritance instead of an composition. This decision is deliberate, as it streamlines development by providing default implementations for common behaviours, eliminating the need for repetitive code. For example, using inheritance allows developers to override only the necessary methods, while default behaviours for unimplemented methods are automatically provided. Using a raw interface, in contrast, would require all methods to be implemented explicitly, even if their logic is trivial or redundant.
 
-Below is a standard implementation of the `State` function block. Let’s first create the context in which the state machine will operate. The `I_StateManager` interface, which will be discussed later, is part of this context together of cached interface of each state.
+Below is a standard implementation of the `State` function block. Let’s first create the context in which the state machine will operate. The [`I_StateManager`](API-State#StateManager) interface, which will be discussed later, is part of this context together of cached interface of each state.
 
 **Example:**
 ```
 TYPE Machine_Ctx:
 STRUCT
-	smgr               : StateManager;   // State manager interface
-	iOn                : I_State;        // Reference to the "On" state
-	iOff               : I_State;        // Reference to the "Off" state
-	bStartStopButton   : BOOL;           // Button to start/stop the motor
-	bOverload          : BOOL;           // Overload status
-	bMotorRun          : BOOL;           // Motor running status
+	smgr: StateManager;			// State manager interface
+	iOn: I_State;				// Reference to the "On" state
+	iOff: I_State;				// Reference to the "Off" state
+	bStartStopButton: BOOL;		// Button to start/stop the motor
+	bOverload: BOOL;				// Overload status
+	bMotorRun: BOOL;				// Motor running status
 END_STRUCT
 END_TYPE
 ```
@@ -36,13 +36,13 @@ Next, this context is injected into a base state that serves as a template for o
 ```
 FUNCTION_BLOCK ABSTRACT Machine_State EXTENDS State
 VAR
-	_ctx : REFERENCE TO Machine_Ctx; // Reference to the shared context
+	_ctx: REFERENCE TO Machine_Ctx; // Reference to the shared context
 END_VAR
 
 METHOD FB_Init : BOOL
 VAR_INPUT
 	// Pass context to the base state
-	ctx : REFERENCE TO Machine_Ctx;
+	ctx: REFERENCE TO Machine_Ctx;
 END_VAR
 	_ctx REF= ctx; // Initialize the context reference
 END_METHOD
@@ -111,9 +111,9 @@ END_FUNCTION_BLOCK
 ```
 
 Notice that not all methods were implemented. `CanActivate` and `CanDeactivate` methods return `TRUE` by default. 
-## `StateManager` as a state manager
+## [`StateManager`](API-State#StateManager) as a state manager
 
-Now that the states are defined, a manager is needed to handle their lifecycle. The `StateManager` function block fulfils this role. It tracks and coordinates state transitions. The manager requires an `Entity` to register states within the system. It uses an internal buffer for evaluating state change requests.
+Now that the states are defined, a manager is needed to handle their lifecycle. The `StateManager` function block fulfils this role. It tracks and coordinates state transitions. The manager requires an [`Entity`](API-Entities-and-Components#EntityStart) to register states within the system. It uses an internal buffer for evaluating state change requests.
 
 **Example:**
 ```
@@ -121,11 +121,11 @@ FUNCTION_BLOCK Machine
 
 VAR
 	_entityStart: EntityStart; // The entity managing this machine
-	_ctx        : Machine_Ctx; // Shared context
-	_smgr       : StateManager(_self) := (Proxy := _ctx.iSmgr) // State Manager. Proxy allows state manager isntance to be assigned to the interface variable within the declaration line.
+	_ctx: Machine_Ctx; // Shared context
+	_smgr: StateManager(_self) := (Proxy := _ctx.iSmgr) // State Manager. Proxy allows state manager isntance to be assigned to the interface variable within the declaration line.
 
-	_on         : Machine_State_On(_ctx); // "On" state instance
-	_off        : Machine_State_Off(_ctx); // "Off" state instance
+	_on: Machine_State_On(_ctx); // "On" state instance
+	_off: Machine_State_Off(_ctx); // "Off" state instance
 
 	_entityEnd: EntityEnd; // Finalize entity declaration
 END_VAR
@@ -135,9 +135,9 @@ END_FUNCTION_BLOCK
 
 #### Request State Change
 
-Upon calling `Request(I_State) : Result`, the `StateManager` performs the following checks:
+Upon calling [`Request`](API-State#StateManager#Members#Request), the `StateManager` performs the following checks:
 
-1. **State Validity**: Verifies that the requested `I_State` is valid.
+1. **State Validity**: Verifies that the requested [`I_State`](API-State#I_State) is valid.
 2. **Entity Ownership**: Ensures that the requested state belongs to the associated entity.
 3. **Queue Duplication**: Confirms the state is not already present in the evaluation queue.
 
@@ -157,21 +157,11 @@ The `StateManager` uses the runtime for execution, so there is no need to call i
 
 #### Event Emission
 
-When a state change is successfully conducted, the `StateManager` emits a signal containing the state’s `I_Tag`. This signal is automatically added to the `Entity` instance during `StateManager` initialization and can be accessed using the ID `_stateChangeEvent`. To further evaluate the context of the state change, the following properties of the `StateManager` can be utilized:
+When a state change is successfully conducted, the `StateManager` emits a signal containing the state’s [`I_Tag`](API-Tags#I_Tag). This signal is automatically added to the `Entity` instance during `StateManager` initialization and can be accessed using the ID [`_stateChangeEvent`](API-Broadcast#Signal). To further evaluate the context of the state change, the following properties of the `StateManager` can be utilized:
 - `Current : I_State` - Represents the currently active state before the transition.
 - `Previous : I_State` - Stores a reference to the state that was active before current state.
 - `Pretender : I_State` - Refers to the state that is to be activated.
-
-# Summary
-
-- `State` - An abstract state, should be extended by concrete implementations. Implements `I_State`.
-- `StateManager` - Manages state lifetimes. Implements `I_StateManager` and `I_Execute`.
-
-Additionally, this framework provides:
-- `GetState` - Retrieves specific `I_State` from `I_Entity` on its `Id`. Supports wildcards.
-- `GetStateManager` - Retrieves specific `I_StateManager` from `I_Entity` on its `Id`. Supports wildcards.
-- `ICompToIStateMgr` - Converts `I_Component` to `I_StateManager.
-- `ICompToIState` - Converts `I_Component` to `I_State`.
+# [API Reference](API-State)
 
 ---
 

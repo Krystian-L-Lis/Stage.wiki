@@ -1,6 +1,6 @@
 # Overview
 
-Do not repeat yourself—but PLC programming often requires us to do this:
+Do not repeat yourself, but PLC programming often requires us to do this:
 
 ```
 VAR  
@@ -65,13 +65,13 @@ This is overwhelming. Of course, it is possible to iterate over them, but we wou
 
 The **Runtime** provides exactly this capability. Additionally, as with everything in **Stage**, it does not require inheritance.
 
-On top of that, **Runtime** provides an initialization method that is executed during the first loop of the program—after every `FB_Init` method has been executed. This allows the creation of couplings between individual function blocks using the **EC system**. Although it uses more memory than the `call-after-init` attribute, there is a good reason to prefer it. The IDE will notify you if you make a typo, unlike the attribute. Similar to the cyclic execution functionality, it also does not require inheritance.
+On top of that, **Runtime** provides an initialization method that is executed during the first loop of the program, after every `FB_Init` method has been executed. This allows the creation of couplings between individual function blocks using the **EC system**. Although it uses more memory than the `call-after-init` attribute, there is a good reason to prefer it. The IDE will notify you if you make a typo, unlike the attribute. Similar to the cyclic execution functionality, it also does not require inheritance.
 
 ---
 
 # Core Elements
 
-## `Execute` and `I_Execute`
+## [`Execute`](API-Runtime#Execute) and [`I_Execute`](API-Runtime#I_Execute)
 
 Use the `Execute` function block in tandem with `I_Execute` to notify the **Runtime** to add a given function block to the cyclic execution loop.
 
@@ -87,7 +87,7 @@ METHOD Execute
 END_METHOD  
 ```
 
-## `Init` and `I_Init`
+## [`Init`](API-Runtime#Init) and [`I_Init`](API-Runtime#I_Init)
 
 Use the `Init` function block in tandem with `I_Init` to notify the **Runtime** to execute this function block during the first iteration of the program, before the execution cycle.
 
@@ -103,7 +103,7 @@ METHOD Init
 END_METHOD  
 ```
 
-## `Runtime`
+## [`Runtime`](API-Runtime#Runtime)
 
 Now that we have both executable and initiable function blocks, we can execute them!
 
@@ -130,14 +130,8 @@ That's all! There is no need to modify any parameters. Everything works without 
 
 > **Note:** Both initialization and execution occur in the order of declaration. 
 
-> **Warning:** The system does not check if a given function block is registered multiple times.
-# Summary
-
-- `Execute` - Adds a function block to the cyclic execution loop.
-- `I_Execute` - Interface for function blocks to be cyclically executed.
-- `Init` - Executes a function block during the first program iteration.
-- `I_Init` - Interface for function blocks requiring initialization.
-- `Runtime` - Core function block managing cyclic execution and initialization.
+> **Warning:** The system does not check if a given function block is registered multiple times. You can use `Phase` and the `nPhase` argument to determine when methods are called. 
+# [API Reference](API-Runtime)
 
 ---
 

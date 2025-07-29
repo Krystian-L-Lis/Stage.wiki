@@ -72,7 +72,7 @@ In this example:
 - The `composedFb2` function block retains its core behaviours (`Execute`, `Init`, etc.), but introduces an additional logic component (`_yetAnother`).
 - This modular approach makes it easy to extend functionality without altering the base behaviours.
 
-The components like [`Execute`](API-I_Execute) and [`Init`](API-I_Init) provide base behaviours akin to using `SUPER^` in inheritance-based designs. However, the methods required by the corresponding interfaces ([`I_Execute`](API-I_Execute), [`I_Init`](API-I_Init)) allow for fully customised implementations.
+The components like [`Execute`](API-Runtime#Execute) and [`Init`](API-Runtime#Init) provide base behaviours akin to using `SUPER^` in inheritance-based designs. However, the methods required by the corresponding interfaces ([`I_Execute`](API-Runtime#I_Execute), [`I_Init`](API-Runtime#I_Init)) allow for fully customised implementations.
 
 While composition offers numerous advantages over inheritance, it is not without its drawbacks. Among the most notable are performance overhead and verbosity. Let’s address these:
 - **Verbosity**: Composition often requires some boilerplate code, especially in the context of TwinCAT XAE, where developers may find themselves navigating through multiple files. While some developers appreciate the clarity this brings, others may find it cumbersome. **Stage** strives to minimise boilerplate code wherever possible.

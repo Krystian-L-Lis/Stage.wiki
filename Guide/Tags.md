@@ -3,7 +3,7 @@
 The primary characteristic of a decoupled system, like the one the **Stage** aims to implement, is its ability to identify entities and components in a human-readable way. This ensures they can be accessed at any point during program execution, as long as the querying object possesses the corresponding unique ID string. TwinCAT supports automatic generation of path strings through the [instance-path attribute](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/2529681547.html&id=), but manually typing these paths can be cumbersome and error-prone since attributes are not validated during static analysis. To address this, `Tag` and other related function blocks are introduced to simplify this process. 
 # Core elements
 
-## Tag
+## [Tag](API-Tags#Tag)
 
 The `Tag` instance simplifies handling of reflection and path modifications for the user. It ensures that paths are human-readable and minimizes complexity by stripping unnecessary segments such as `proj`, `plc_proj`, and `_tag`. This simplifies navigation and makes paths easier to manage.
 
@@ -64,7 +64,7 @@ iTag.Option := 'SecondOption';
 END_PROGRAM
 ```
 
-## `TagCmp`
+## [`TagCmp`](API-Tags#TagCmp)
 
 `TagCmp` is a chainable comparison tool for `I_Tag` components, allowing users to compare tags with advanced functionality similar to a `CASE` statement. It operates in three primary steps:
 
@@ -78,11 +78,11 @@ If any condition evaluates to `TRUE`, `IsTrue` returns `TRUE`, locks the interna
 ```structured-text
 PROGRAM Main
 VAR
-	taggedFb 		: ARRAY[0..11] OF TaggedFb;
-	iSelected 		: I_Tag;
-	cmp 			: TagCmp;
-	i 				: UDINT;
-	sResult 		: STRING;
+	taggedFb: ARRAY[0..11] OF TaggedFb;
+	iSelected: I_Tag;
+	cmp: TagCmp;
+	i: UDINT;
+	sResult: STRING;
 END_VAR
 
 iSelected := taggedFb[REAL_TO_UDINT(Random() * 10.0)].Tag;
@@ -142,10 +142,10 @@ The `MatchId` method compares tag IDs from right to left for flexibility.
 ```structured-text
 PROGRAM Main
 VAR
-	taggedFb_01 	: TaggedFb;
-	taggedFb_02 	: TaggedFb;
-	cmp 			: TagCmp;
-	sResult 		: STRING;
+	taggedFb_01: TaggedFb;
+	taggedFb_02: TaggedFb;
+	cmp: TagCmp;
+	sResult: STRING;
 END_VAR
 
 cmp.Set(taggedFb_01);
@@ -184,8 +184,8 @@ END_FUNCTION_BLOCK
 
 FUNCTION_BLOCK NestedFb
 VAR
-	taggedFb_01 : TaggedFb;
-	taggedFb_02 : TaggedFb;
+	taggedFb_01: TaggedFb;
+	taggedFb_02: TaggedFb;
 END_VAR
 PROPERTY Tag_1 : I_Tag
 GET:
@@ -199,10 +199,10 @@ END_FUNCTION_BLOCK
 
 PROGRAM Main
 VAR
-	nestedFb_01		: NestedFb;
-	nestedFb_02		: NestedFb;
-	cmp				: TagCmp;
-	sResult			: STRING;
+	nestedFb_01: NestedFb;
+	nestedFb_02: NestedFb;
+	cmp: TagCmp;
+	sResult: STRING;
 END_VAR
 
 cmp.Set(nestedFb_01.Tag_1);
@@ -221,21 +221,7 @@ IF cmp.MatchWcdId('*.nestedFb_01.*').IsFalse() THEN
 END_IF
 ```
 
-# Summary
-
-- `Tag` - Encapsulated instance path reflection, used to identify function blocks.
-- `TagCmp` - `I_Tag` comparation tool.
-
-Additionally, this framework provides:
-
-- `IArgToITag` - Converts `I_Arg` to `I_Tag`.
-- `ICompToITag` - Converts `I_Arg` to `I_Tag`.
-- `GetTag` - Retrieves specific `I_Tag` from `I_Entity` on its `Id`. Supports wildcards.
-- `GetTagOpt`- Retrieves specific `I_Tag` from `I_Entity` based on its `Option`.
-- `ICompToITagged` - Converts `I_Arg` to `I_Tagged`.
-- `I_Tagged` - Indicates that a component can provide `I_Tag`.
-- `TagPath` - Manages path, supporting segment-based navigation, validation, and modification.
-- `MatchTagPathPattern` - Returns whether the symbol's path matches the provided pattern.
+# [API Reference](API-Tags)
 
 ---
 

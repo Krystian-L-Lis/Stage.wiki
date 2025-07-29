@@ -1,12 +1,6 @@
-## Overview
+# Overview
 
-Two words: **String Builders**.  
-Another two words: **String Formatters**.
-
-What else is there to say?
-## Core Elements
-
-### `Strb` – A String Builder
+### [`Strb`](API-Strings#Strb) – A String Builder
 
 A function block that provides a set of methods for building and modifying string values. It offers methods for appending, prepending, searching, splitting, slicing, and other useful operations. Unlike `Tc2_Standard.LEN()`, `Strb` keeps track of the string length, so it is O(1).
 
@@ -65,7 +59,7 @@ sRaw := str.Read(); // 'Lorem ipsum dolor sit'
 
 > **Warning:** A method chain that is too long may sometimes cause the compiler to crash! If this happens, split the chain into multiple lines.
 
-### `Strf` – A String Formatter
+### [`Strf`](API-Strings#Strf) – A String Formatter
 
 `Strf` is a program that contains multiple methods related to string formatting. The set of available methods will grow over time to accommodate different formatting requirements.
 
@@ -89,12 +83,7 @@ sOutput := Strf.SimpleTime(tInput, 'S', 'M');
 // sOutput = '00m 05s'
 ```
 
-# Summary
-
-- `Strb` - String builder.
-- `Strf` - A collection of string formatting functions.
-- `Str` - Alias for `String(255)` .
-- `Ch` - Alias for `String(1)` .
+# [API Reference](API-Strings)
 
 ---
 
