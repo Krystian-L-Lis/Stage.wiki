@@ -1,8 +1,8 @@
 # Overview
 
-The model realizes [composition pattern](Rationale#Components%20Composition) and provide global and iterable access to groups of function blocks implementing [`I_Component`](API-I_Component) interface. Each such group is called entity. Each entity is declared as a scope([`EntityStart`](API-EntityStart), [`EntityEnd`](API-EntityEnd)), and components should be declared within this scope. This allows for convenient declaration patterns, where components automagically join entities regardless on how deep they are declared within other structures or function blocks.
+The model realizes [composition pattern](Rationale#Components%20Composition) and provide global and iterable access to groups of function blocks implementing [`I_RawComponent`](API-Entities-and-Components#I_RawComponent) interface. Each such group is called entity. Each entity is declared as a scope([`EntityStart`](API-Entities-and-Components#EntityStart), [`EntityEnd`](API-Entities-and-Components#EntityEnd)), and components should be declared within this scope. This allows for convenient declaration patterns, where components automagically join entities regardless on how deep they are declared within other structures or function blocks.
 
-Entities are part of global linked list accessed using [`GetNextEntity`](API-GetNextEntity) and [`GetNextEntity`](API-GetPrevEntity) functions. Likewise components are also part of linked list within said entity. This means that both entities and components can be statically extended without providing fixed number of entities and components completely eliminating array overflow errors.
+Entities are part of global linked list accessed using [`GetNextEntity`](API-Entities-and-Components#GetNextEntity) and [`GetNextEntity`](API-Entities-and-Components#GetPrevEntity) functions. Likewise components are also part of linked list within said entity. This means that both entities and components can be statically extended without providing fixed number of entities and components completely eliminating array overflow errors.
 
 This architecture solves the pain of dependency propagation by offering global access to entities and components, but with access strictly defined through interfaces. Function blocks can discover and use each other without complex wiring or tight coupling. It is a middle ground between passing through layers of encapsulation and exposing to much functionality.
 
@@ -12,12 +12,12 @@ This architecture solves the pain of dependency propagation by offering global a
 
 Entity scopes define where and when components can be registered within an entity. In this framework, components must always be registered inside an active entity scope. This allows for automatic component registration with minimal boilerplate.
 
-An entity scope is a bounded region in which components are associated with an entity. The scope starts with `EntityStart` and ends with `EntityEnd`API-EntityEnd. Any components declared within this region are automatically registered to the enclosing entity.
-- FB [`EntityStart`](API-EntityStart): Marks the beginning of an entity scope.
-- FB [`EntityEnd`](API-EntityEnd): Marks the closure of the entity scope.
-- FB [`EntityExtend`](API-EntityExtend): Reopens a previously declared entity for modifications(e.g. due to inheritance).
+An entity scope is a bounded region in which components are associated with an entity. The scope starts with `EntityStart` and ends with `EntityEnd`. Any components declared within this region are automatically registered to the enclosing entity.
+- [`EntityStart`](API-Entities-and-Components#EntityStart): Function block that marks the beginning of an entity scope.
+- [`EntityEnd`](API-Entities-and-Components#EntityEnd): Function block that marks the closure of the entity scope.
+- [`EntityExtend`](API-Entities-and-Components#EntityExtend): Function block that reopens a previously declared entity for modifications(e.g. due to inheritance).
 
-An entity scope starts with [`EntityStart`](API-EntityStart) and ends with `EntityEnd`. Any components declared in between are automatically registered.
+An entity scope starts with `EntityStart` and ends with `EntityEnd`. Any components declared in between are automatically registered.
 
 ```
 _entityStart: EntityStart;
@@ -32,7 +32,7 @@ _entityEnd: EntityEnd;
 
 ## Extending an Entity Scope
 
-In some cases, you may need to add more components to an existing entity. Instead of redeclaring the entity, use [`EntityExtend`](API-EntityExtend) to reopen its scope. This is especially useful when a Function Block containing given entity needs to be extended and with it, its entity.
+In some cases, you may need to add more components to an existing entity. Instead of redeclaring the entity, use [`EntityExtend`](API-Entities-and-Components#EntityExtend) to reopen its scope. This is especially useful when a Function Block containing given entity needs to be extended and with it, its entity.
 
 ```
 _entityExtend: EntityExtend(_entityStart);
@@ -45,7 +45,7 @@ _entityEnd: EntityEnd;
 - `_newComponentA` and `_newComponentB` are now part of `_entityStart`.
 
 ## Nested scopes
-If one [`EntityStart`](API-EntityStart) is declared inside another entity’s scope, both entities remain separate and equal, even though they appear nested in the code structure.
+If one [`EntityStart`](API-Entities-and-Components#EntityStart) is declared inside another entity’s scope, both entities remain separate and equal, even though they appear nested in the code structure.
 
 ```
 _entityA: EntityStart;
@@ -64,13 +64,13 @@ _entityAEnd: EntityEnd;
 - The fact that `_entityB` is declared inside `_entityA` does **not** mean `_entityB` is a child of `_entityA`.
 - `EntityEnd` closes the scope of the most recently opened entity.
 
-## [`EntityStart`](API-EntityStart)
+## [`EntityStart`](API-Entities-and-Components#EntityStart)
 
 The `EntityStart` function block serves as a **unique identifier** within the EC model, grouping and referencing a collection of components. It offers a flexible structure where the encapsulating function block doesn’t need to implement or extend any specific functionality. Instead, it can act as a raw container for one or more entity instances and their components.
 
-## [`Component`](API-Component)
+## [`Component`](API-Entities-and-Components#Component)
 
-The `Component` function block registers a component within the system and associates it with a specific entity during initialization, ensuring that the program structure is fully established upon the completion of the `FB_Init` cycle.  It implements [`I_Component`](API-I_Component) that allows its functionality and also stores some metadata regarding underlying raw [`I_RawComponent`](API-I_RawComponent).
+The `Component` function block registers a component within the system and associates it with a specific entity during initialization, ensuring that the program structure is fully established upon the completion of the `FB_Init` cycle.  It implements [`I_Component`](API-Entities-and-Components#I_Component) that allows its functionality and also stores some metadata regarding underlying raw [`I_RawComponent`](API-Entities-and-Components#I_RawComponent).
 
 **Example Usage:**
 ```structured-text
@@ -88,9 +88,9 @@ END_VAR
 
 ```
 
-## [`I_RawComponent`](API-I_RawComponent)
+## [`I_RawComponent`](API-Entities-and-Components#I_RawComponent)
 
-To create new component types they need to extend [`I_RawComponent`](API-I_RawComponent) , which extends `__SYSTEM.IQueryInterface`.  These components can be then casted to various custom interfaces through `__QUERYINTERFACE` function.
+To create new component types they need to extend [`I_RawComponent`](API-Entities-and-Components#I_RawComponent), which extends `__SYSTEM.IQueryInterface`.  These components can be then casted to various custom interfaces through `__QUERYINTERFACE` function.
 
 **Example Usage:**
 
@@ -107,10 +107,10 @@ END_METHOD
 
 PROGRAM MAIN
 VAR
-	customEntity		: CustomEntity;
-	iEntity				: I_Entity := customEntity.GetEntity();
-	iComp				: I_Component;
-	iCustom				: I_CustomComponent;
+	customEntity: CustomEntity;
+	iEntity: I_Entity := customEntity.GetEntity();
+	iComp: I_Component;
+	iCustom: I_CustomComponent;
 END_VAR
 
 // Retrieve a component associated with an entity
@@ -123,9 +123,9 @@ END_IF
 
 ```
 
-## [`GetNextEntity`](API-GetNextEntity) and [`GetNextEntity`](API-GetPrevEntity) 
+## [`GetNextEntity`](API-Entities-and-Components#GetNextEntity) and [`GetNextEntity`](API-Entities-and-Components#GetPrevEntity) 
 
-These functions allow you to browse through entities within the system. They accept a reference to the [`I_Entity`](API-I_Entity) interface. If the passed reference is `0`, then `GetNextEntity` will return the first entity, and `GetPrevEntity` will return the last entity. Otherwise, they return the next or previous entity in relation to the passed entity.
+These functions allow you to browse through entities within the system. They accept a reference to the [`I_Entity`](API-Entities-and-Components#I_Entity) interface. If the passed reference is `0`, then `GetNextEntity` will return the first entity, and `GetPrevEntity` will return the last entity. Otherwise, they return the next or previous entity in relation to the passed entity.
 
 **Example Usage:**
 
@@ -133,8 +133,8 @@ These functions allow you to browse through entities within the system. They acc
 FUNCTION_BLOCK CustomEntity
 METHOD Init
 	VAR
-		iEntity	: I_Entity;
-		iComp	: I_Component;
+		iEntity: I_Entity;
+		iComp: I_Component;
 	END_VAR
 	
 	WHILE IsOk(GetNextEntity(iEntity)) DO
@@ -144,22 +144,7 @@ METHOD Init
 	END_WHILE
 END_METHOD
 ```
-
-## Summary
-
-- [`EntityStart`](API-EntityStart) - Registers entity and opens its scope.
-- [`EntityEnd`](API-EntityEnd) - Closes the scope of the most recently opened entity.
-- [`EntityExtend`](API-EntityExtend) - Re-opens entity scope for further extension.
-- [`Component`](API-Component) - Registers a component within an entity.
-- [`I_RawComponent`](API-I_RawComponent) - Basic interface defining components.
-- [`I_Component`](API-I_Component) - Interface defining structure that manages raw component.
-- [`GetNextEntity`](API-GetNextEntity) - Allows browsing of the `Entity` register from first to last.
-- [`GetPrevEntity`](API-GetPrevEntity) - Allows browsing of the `Entity` register from last to first.
-- [`I_Entity`](API-I_Entity) - An interface pointer to `Entity`.
-
-Additionally, this framework provides:
-
-- [`GetOwnerFromRaw`](API-GetOwnerFromRaw) - a function to find `I_RawComponent`'s owner.
+## [API Reference](API-Entities-and-Components)
 
 ---
 

@@ -23,7 +23,7 @@ fn main() {
 }
 ```
 
-The point of [`Result`](API-Result), although limited compared to what Rust provides, is to deliver a lightweight system for communicating what caused a function or method to fail. It introduces some indirection, but this is limited to a few functions and `DINT` values. It also helps visually, or conceptually, distinguish when a method or function fails or succeeds. For example:
+The point of [`Result`](API-Results#Result), although limited compared to what Rust provides, is to deliver a lightweight system for communicating what caused a function or method to fail. It introduces some indirection, but this is limited to a few functions and `DINT` values. It also helps visually, or conceptually, distinguish when a method or function fails or succeeds. For example:
 
 ```structured-text
 // Assuming the function returns Result
@@ -87,7 +87,7 @@ An alias over `INT` value. The idea is that any value larger than `0` means succ
     End             : Result := -17; // End of collection
 ```
 
-# [`ResultToStr`](API-ResultToStr)
+# [`ResultToStr`](API-Results#ResultToStr)
 
 Provides a way to convert `Result` values provided by the framework to `String`.
 
@@ -97,12 +97,12 @@ Multiple result functions are available. They take a `Result` value and return `
 
 These functions are:
 
-- [`IsOk`](API-IsOk) - Check for success values.
-- [`IsErr`](API-IsErr) - Check for failure values.
-- [`IsFail` ](IsFail) - Check for not Ok values.
-- [`IsNone`](API-IsNone) - Check for `None` value.
-- [`IsSome`](API-IsSome) - Check for either success or failure.
-- [`IsEnd`](API-IsEnd) - Checks for end of collection errors
+- [`IsOk`](API-Results#IsOk) - Check for success values.
+- [`IsErr`](API-Results#IsErr) - Check for failure values.
+- [`IsFail` ](API-Results#IsFail) - Check for not Ok values.
+- [`IsNone`](API-Results#IsNone) - Check for `None` value.
+- [`IsSome`](API-Results#IsSome) - Check for either success or failure.
+- [`IsEnd`](API-Results#IsEnd) - Checks for end of collection errors
 
 The result functions take `Result` as input and optionally output the same result for further processing.
 
@@ -123,16 +123,7 @@ CASE (nResult := Failable()) OF
 END_CASE
 ```
 
-# Summary
-
-- [`Result`](API-Result) - Alias for `INT` to indicate success (`>0`), failure (`<0`), or neutral (`0`).
-- [`ResultToStr`](API-ResultToStr) - Converts `Result` values to strings.
-- [`IsOk`](API-IsOk) - Checks for success values in `Result`.
-- [`IsErr`](API-IsErr) - Checks for failure values in `Result`.
-- [`IsEnd`](API-IsEnd) - Checks for not `Err.End` values in `Result`.
-- [`IsFail`](API-IsFail) - Checks for not `Ok` values in `Result`.
-- [`IsNone`](API-IsNone) - Checks for neutral (`None`) values in `Result`.
-- [`IsSome`](API-IsSome) - Checks for non-neutral (`Ok` or `Err`) values in `Result`.
+# [API Reference](API-Results)
 
 ---
 

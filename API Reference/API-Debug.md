@@ -5,7 +5,7 @@ Enables a function block to be registered in the Debug table for visibility with
 **Signature:** `INTERFACE I_Debug`
 
 ---
-# `DebugMsg`
+# `NewDebug`
 **Type:** Function  
 **Description:**  
 Logs a debug message as a string tied to an `I_Debug` interface for inspection and troubleshooting within the IDE.
@@ -13,21 +13,11 @@ Logs a debug message as a string tied to an `I_Debug` interface for inspection a
 ```
 FUNCTION DebugMsg  
 VAR_INPUT  
-    iDebugMain : I_Debug;  
-    sInfo      : Str;  
-    iDebugSub  : I_Debug := 0;  
-END_VAR  
-```
----
-# `DebugStr`
-**Type:** Function  
-**Description:**  
-Logs a debug message as a string without associating it with a specific component.
-**Signature:**
-```
-FUNCTION DebugStr  
-VAR_INPUT  
-    sInfo : Str;  
+    iDebugMain: I_Debug;  
+     mode: DebugMode;
+
+    sInfo: Str;  
+    iDebugSub: I_Debug := 0;  
 END_VAR  
 ```
 ---
@@ -48,21 +38,5 @@ Reference to the index of the last debug message.
 Reference to the debug message array.  
 **Signature:**  
 `_msg : REFERENCE TO ARRAY[1..Param.DEBUGMSG_CAP] OF _DebugInfo REF = _Debug.debugMsg`
-
----
-#### `_lastStrIdx`
-**Type:** Reference  
-**Description:**  
-Reference to the index of the last debug string.  
-**Signature:**  
-`_lastStrIdx : REFERENCE TO UDINT REF = _Debug.nLastStr`
-
----
-#### `_str`
-**Type:** Reference  
-**Description:**  
-Reference to the debug string array.  
-**Signature:**  
-`_str : REFERENCE TO ARRAY[1..Param.DEBUGSTR_CAP] OF Str REF = _Debug.debugStr`
 
 ---

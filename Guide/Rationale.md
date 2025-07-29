@@ -34,20 +34,20 @@ Inheritance often leads to rigid hierarchies that oftentimes are difficult to re
 ```structured-text
 FUNCTION_BLOCK composedFb IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
     VAR
-        _exe      : Execute(THIS^);
-        _init     : Init(THIS^);
-        _rec      : Receiver(THIS^);
-        _custom   : Custom(THIS^);
+        _exe: Execute(THIS^);
+        _init: Init(THIS^);
+        _rec: Receiver(THIS^);
+        _custom: Custom(THIS^);
 
-        _logic        : SomeLogic;
-        _otherLogic   : SomeLogic2;
+        _logic: SomeLogic;
+        _otherLogic: SomeLogic2;
     END_VAR
 END_FUNCTION_BLOCK
 ```
 
 In this example:
 
-- The function block `composedFb` implements multiple behaviours ([`I_Execute`](API-I_Execute), [`I_Init`](API-I_Init), [`I_Receiver`](API-I_Receiver), `I_Custom`) through interfaces and **delegate** their execution to corresponding function blocks.
+- The function block `composedFb` implements multiple behaviours ([`I_Execute`](API-Runtime#I_Execute), [`I_Init`](API-Runtime#I_Init), [`I_Receiver`](API-Broadcast#I_Receiver), `I_Custom`) through interfaces and **delegate** their execution to corresponding function blocks.
 - The specific behaviours are encapsulated as components (`_exe`, `_init`, `_rec`, `_custom`), allowing each to be customised or replaced independently.
 
 If a similar function block is needed, with slight variations in logic, it can be achieved effortlessly by composing different components:
@@ -55,14 +55,14 @@ If a similar function block is needed, with slight variations in logic, it can b
 ```structured-text
 FUNCTION_BLOCK composedFb2 IMPLEMENTS I_Execute, I_Init, I_Callable, I_Custom
     VAR
-        _exe      : Execute(THIS^);
-        _init     : Init(THIS^);
-        _rec      : Receiver(THIS^);
-        _custom   : Custom(THIS^);
+        _exe: Execute(THIS^);
+        _init: Init(THIS^);
+        _rec: Receiver(THIS^);
+        _custom: Custom(THIS^);
 
-        _logic        : SomeLogic;
-        _otherLogic   : SomeLogic2;
-        _yetAnother   : SomeLogic3;
+        _logic: SomeLogic;
+        _otherLogic: SomeLogic2;
+        _yetAnother: SomeLogic3;
     END_VAR
 END_FUNCTION_BLOCK
 ```

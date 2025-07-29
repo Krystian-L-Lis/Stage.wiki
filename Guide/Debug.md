@@ -1,6 +1,6 @@
 # Overview
 
-The `TwinCAT` environment lacks a proper console. [`ADSLOGSTR`](https://infosys.beckhoff.com/english.php?content=../content/1033/tcplclib_tc2_system/31033611.html&id=) and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. [`DebugMsg`](API-DebugMsg) is a tool that provides this functionality. The concept is very simple. Any function block that implements [`I_Debug`](API-I_Debug) interface, or other interfaces that extend it, can be sent to the debug buffer together with accompanying message. This can then be viewed through the IDE, just as you view any PLC variable, to what exactly send a debug message and in what order. This interface does not provide any additional functionality. This is far cheaper than storing a name reflection for each function block that require debug capabilities.
+The `TwinCAT` environment lacks a proper console. [`ADSLOGSTR`](https://infosys.beckhoff.com/english.php?content=../content/1033/tcplclib_tc2_system/31033611.html&id=) and other similar functions are supposed to act like one, but the messages may arrive unordered and cannot carry additional information apart from what ADS allows. [`DebugMsg`](API-Debug#NewDebug) is a tool that provides this functionality. The concept is very simple. Any function block that implements [`I_Debug`](API-Debug#I_Debug) interface, or other interfaces that extend it, can be sent to the debug buffer together with accompanying message. This can then be viewed through the IDE, just as you view any PLC variable, to what exactly send a debug message and in what order. This interface does not provide any additional functionality. This is far cheaper than storing a name reflection for each function block that require debug capabilities.
 
 - `DebugMsg` - a function that allows sending messages to the buffer.
 - `DebugStr` - a function that allows sending messages to the buffer without `I_Debug` context.
@@ -45,13 +45,7 @@ END_IF
 
 > **Warning:** The examples and use cases provided are for illustrative purposes and may require adaptation to your specific application.
 
-# Summary
-
-- `Param.DEBUGSTR_CAP` - maximum number of debug string messages.
-- `Param.DEBUGMSG_CAP` - maximum number of debug contextual messages.
-- [`DebugMsg`](API-DebugMsg) - register debug message and its context.
-- [`DebugStr`](API-DebugStr) - register raw debug message.
-- [`DebugInfo`](API-DebugInfo) - view debug messages.
+# [API Reference](API-Debug)
 
 ---
 

@@ -32,7 +32,7 @@ Outlines the modular state pattern for predictable and scalable system behaviour
 - [Broadcast](API-Broadcast): Methods for event-driven programming.
 - [Debug](API-Debug): Tools for logging and troubleshooting.
 - [Entities and Components](API-Entities-and-Components): APIs for entities, components, and object management.
-- [Result](API-Results): Core tools for error handling.
+- [Result](API-Results.md): Core tools for error handling.
 - [Runtime](API-Runtime): Initialisation and cyclic execution tools.
 - [State](API-State): State management and transition APIs.
 - [Strings](API-Strings): String builder and formatter utilities.
