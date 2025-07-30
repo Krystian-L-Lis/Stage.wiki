@@ -334,7 +334,7 @@ A reference to an `I_Callable` object that will be invoked when a signal is rece
 ---
 ### `Call`
 **Type:** Method  
-**From:** 
+**From:** [`I_Callable`](API-Broadcast#I_Callable)
 **Description:**  
 Executes the object using the provided input. The `Call` method is typically implemented to perform an operation using the input argument passed via `iArg`.  
 **Signature:**  
