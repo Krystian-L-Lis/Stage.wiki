@@ -306,7 +306,7 @@ END_VAR
 ---
 # `Receiver`
 **Type:** Function Block  
-**Implements:** `I_Callable`, `I_Receiver`  
+**Implements:** [`I_Callable`](API-Broadcast#I_Callable), [`I_Receiver`](API-Broadcast#I_Receiver)  
 **Description:**  
 Represents a receiver in the broadcast system.  
 ## Members
