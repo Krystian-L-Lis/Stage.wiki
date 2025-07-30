@@ -1,4 +1,23 @@
 #API #Debug  
+# Parameters
+## `DEBUG_CAP`
+**Type:** `UDINT(1..16#7FFFFFFF)`  
+**Description:**
+Max number of debug messages.  
+
+---
+## `INIT_INTERNAL_DEBUG_MODE`
+**Type:** `DebugMode`  
+**Description:**  
+Should internal debug messages during initialization stop [`Runtime`](API-Runtime#Runtime)?  
+
+---
+## EXE_INTERNAL_DEBUG_MODE`
+**Type:** `DebugMode`  
+**Description:**  
+Should internal debug messages during execution stop [`Runtime`](API-Runtime#Runtime)?  
+
+---
 # `I_Debug`
 **Type:** Interface  
 **Description:**  

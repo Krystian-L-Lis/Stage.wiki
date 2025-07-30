@@ -1,4 +1,17 @@
 #API #Broadcast  
+# Parameters
+## `SIGNAL_CAP`
+**Type:** `UDINT(1..16#7FFFFFFF)`  
+**Description:**  
+Max number of signals.  
+
+---
+## `RECEIVER_CAP`
+**Type:** `UDINT(1..16#7FFFFFFF)`  
+**Description:**  
+Max number of signal-receiver pairings.  
+
+---
 # `GetReceiver`
 **Type:** Function  
 **Description:**  
