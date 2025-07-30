@@ -79,18 +79,21 @@ Manages the lifecycle and transitions of states within an entity. Supports queui
 ## Members
 ### `Current`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Retrieves the currently active state.  
 **Signature:** `PROPERTY Current : I_State`
 
 ---
 ### `Owner`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Returns the owning entity.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
 ### `Proxy`
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Allows external assignment of a reference to this instance.  
 **Signature:** `PROPERTY Proxy : REFERENCE TO I_StateManager`
 **Example:**
@@ -103,12 +106,14 @@ smgr: StateManager := (Proxy := iSmgr);
 ---
 ### `Pretender`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Retrieves the state queued to become active.  
 **Signature:** `PROPERTY Pretender : I_State`
 
 ---
 ### `Previous`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Retrieves the last active state.  
 **Signature:** `PROPERTY Previous : I_State`
 
@@ -138,6 +143,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 ## Members
 ### `Current`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the currently active state.  
 **Signature:** `PROPERTY Current : I_State`
@@ -145,6 +151,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 ---
 ### `Owner`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the owning entity.  
 **Signature:** `PROPERTY Owner : I_Entity`
@@ -152,6 +159,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 ---
 ### `Pretender`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Retrieves the next state queued for transition.  
 **Signature:** `PROPERTY Pretender : I_State`
@@ -159,6 +167,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 ---
 ### `Previous`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Returns the previously active state.  
 **Signature:** `PROPERTY Previous : I_State`
@@ -166,6 +175,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 ---
 ### `Request`
 **Type:** Method  
+**Accessors:** Get  
 **From:** [`I_StateManager` ](API-State#I_StateManager)  
 **Description:** Queues a request to transition to a given state.  
 **Results:**
@@ -190,12 +200,14 @@ Abstracts a state object and allows casting to `I_Component`.
 ## Members
 ### `Owner`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Returns the entity that owns this state.  
 **Signature:** `PROPERTY Owner : I_Entity`
 
 ---
 ### `Tag`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns the tag associated with this signal.  
 **Signature:** `PROPERTY Tag : I_Tag`  
@@ -209,6 +221,7 @@ Provides base behaviour for representing and managing a system state.
 ## Members
 ### `Owner`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_State` ](API-State#I_State)  
 **Description:** Returns the entity that owns this state.  
 **Signature:** `PROPERTY Owner : I_Entity`
@@ -216,6 +229,7 @@ Provides base behaviour for representing and managing a system state.
 ---
 ### `Tag`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_State` ](API-State#I_State)  
 **Description:** Accesses the `I_Tag` associated with this state.  
 **Signature:** `PROPERTY Tag : I_Tag`  
@@ -223,6 +237,7 @@ Provides base behaviour for representing and managing a system state.
 ---
 ### `Proxy`
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Allows external assignment of a reference to this instance.  
 **Signature:** `PROPERTY Proxy : REFERENCE TO I_State`
 **Example:**

@@ -161,7 +161,8 @@ END_VAR
 Represents a pairable receiver in the broadcast system.  
 ## Members
 ### `Tag`
-**Type:** Property
+**Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns the tag associated with this signal.
 **Signature:** `PROPERTY Tag : I_Tag`  
@@ -247,6 +248,7 @@ END_VAR
 ---
 ### `Option`
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:**  
 Provides access to the `Tag.Option` property of the internal tag.  
 **Signature:**
@@ -259,6 +261,7 @@ END_VAR
 ---
 ### `Tag`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns the tag associated with this signal.  
 **Signature:**
@@ -303,6 +306,7 @@ END_VAR
 ---
 # `Receiver`
 **Type:** Function Block  
+**Implements:** `I_Callable`, `I_Receiver`
 **Description:**  
 Represents a receiver in the broadcast system.  
 ## Members
@@ -320,8 +324,31 @@ VAR_INPUT
 END_VAR  
 ```
 ---
+### Callable
+**Type:** Property  
+**Accessors:** Get, Set  
+**Description:**  
+A reference to an `I_Callable` object that will be invoked when a signal is received. By default, this property is set to THIS^.  
+**Signature:** `PROPERTY FINAL Callable : I_Callable`  
+
+---
+### `Call`
+**Type:** Method  
+**From:** 
+**Description:**  
+Executes the object using the provided input. The `Call` method is typically implemented to perform an operation using the input argument passed via `iArg`.  
+**Signature:**  
+```
+METHOD Call  
+VAR_INPUT  
+    iArg : I_Arg;  
+END_VAR  
+```
+---
 ### `Tag`
 **Type:** Property  
+**Accessors:** Get  
+**From:** [`I_Receiver`](API-Broadcast#I_Receiver)  
 **Description:**  
 Returns the associated tag.  
 **Signature:**
@@ -337,6 +364,7 @@ A signal node for event broadcasting. Supports emission and receiver pairing.
 ## Members
 ### `Proxy`
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:**  
 Provides a reference to the instance as an `I_SignalEmit`.  
 **Signature:**
@@ -386,6 +414,7 @@ END_VAR
 ---
 ### `Option`
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
 **Description:**  
 Provides access to the `Tag.Option` property of the internal tag.  
@@ -399,6 +428,7 @@ END_VAR
 ---
 ### `Tag`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Signal`](API-Broadcast#I_Signal), [`I_SignalEmit`](API-Broadcast#I_SignalEmit)  
 **Description:**  
 Returns the tag associated with this signal.  
@@ -448,12 +478,12 @@ END_VAR
 **Type:** Interface  
 **From:** [`I_Debug`](API-Debug#I_Debug)  
 **Description:**  
-Represents an object that can be called through the system.  
+Represents an object that can be invoked or executed through the system. This interface defines a contract for any object that supports being "called" with specific input arguments.  
 ## Members
 ### `Call`
 **Type:** Method  
 **Description:**  
-Allows standardized interaction with the object.  
+Executes the object using the provided input. The `Call` method is typically implemented to perform an operation using the input argument passed via `iArg`.  
 **Signature:**
 ```
 METHOD Call  
@@ -477,6 +507,7 @@ A broadcastable wrapper for a `REAL` value.
 ## Members
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Reads the internal value.  
 **Signature:**
@@ -486,6 +517,7 @@ PROPERTY Get : REAL
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
 **Signature:**
@@ -546,6 +578,7 @@ END_VAR
 ---
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
 Reads the internal value.  
@@ -556,6 +589,7 @@ PROPERTY Get : REAL
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_RealArg`](API-Broadcast#I_RealArg)  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -588,6 +622,7 @@ A broadcastable wrapper for a `DWORD` value.
 ## Members
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Reads the internal value.  
 **Signature:**
@@ -597,6 +632,7 @@ PROPERTY Get : DWORD
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
 **Signature:**
@@ -657,6 +693,7 @@ END_VAR
 ---
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
 Reads the internal value.  
@@ -667,6 +704,7 @@ PROPERTY Get : DWORD
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_DwordArg`](API-Broadcast#I_DwordArg)  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
@@ -699,6 +737,7 @@ A broadcastable wrapper for a `BOOL` value.
 ## Members
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Reads the internal value.  
 **Signature:**
@@ -708,6 +747,7 @@ PROPERTY Get : BOOL
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns `TRUE` if the value is mutable.  
 **Signature:**
@@ -768,6 +808,7 @@ END_VAR
 ---
 ### `Get`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
 Reads the internal value.  
@@ -778,6 +819,7 @@ PROPERTY Get : BOOL
 ---
 ### `IsMut`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_BoolArg`](API-Broadcast#I_BoolArg)  
 **Description:**  
 Returns `TRUE` if the value is mutable.  

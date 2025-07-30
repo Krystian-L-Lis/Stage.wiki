@@ -14,12 +14,14 @@ Represents a component interface with metadata.
 ## Members
 ### `Entity`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Returns the parent entity.  
 **Signature:** `PROPERTY Entity: I_Entity`  
 
 ---
 ### `Raw`
 **Type:** Property  
+**Accessors:** Get  
 **Description:** Returns the raw `I_RawComponent` pointer.  
 **Signature:** `PROPERTY Raw: I_RawComponent`  
 
@@ -45,6 +47,7 @@ END_VAR
 ---
 ### `Entity`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Component`](API-Entities-and-Components#I_Component)  
 **Description:** Returns the parent entity.  
 **Signature:** `PROPERTY Entity: I_Entity`
@@ -52,6 +55,7 @@ END_VAR
 ---
 ### `Raw`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Component`](API-Entities-and-Components#I_Component)  
 **Description:** Returns the raw `I_Component` pointer.  
 **Signature:** `PROPERTY Raw: I_Component`
@@ -153,6 +157,7 @@ END_VAR
 ---
 ### `Size`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns the number of components managed by the entity.  
 **Signature:** `PROPERTY Size : UDINT`
@@ -204,6 +209,7 @@ END_VAR
 ---
 ### `Size`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Entity`](API-Entities-and-Components#I_Entity)  
 **Description:**  
 Returns the number of components managed by the entity.  

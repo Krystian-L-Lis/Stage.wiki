@@ -2,15 +2,32 @@
 # `I_Debug`
 **Type:** Interface  
 **Description:**  
-Enables a function block to be registered in the Debug table for visibility within the IDE. Provides no additional functionality beyond this.
-**Signature:** `INTERFACE I_Debug`
+Enables a function block to be registered in the Debug table for visibility within the IDE. Provides no additional functionality beyond this.  
+**Signature:** `INTERFACE I_Debug`  
 
 ---
-# `NewDebug`
+# `DebugMode`  
+**Type:** Enum  
+**Description:**  
+Specifies the behaviour of the [`Runtime`](API-Runtime#Runtime) when handling debug messages. Panic stops execution, Notify continues without action.  
+**Signature:**  
+```
+{attribute 'strict'}
+{attribute 'to_string'}
+TYPE DebugMode :
+(
+	Notify,
+	Panic
+) BYTE;
+END_TYPE
+```
+
+---
+# `NewDebug`  
 **Type:** Function  
 **Description:**  
-Logs a debug message as a string tied to an `I_Debug` interface for inspection and troubleshooting within the IDE.
-**Signature:**
+Logs a debug message as a string tied to an `I_Debug` interface for inspection and troubleshooting within the IDE.  
+**Signature:**  
 ```
 FUNCTION DebugMsg  
 VAR_INPUT  
@@ -22,22 +39,38 @@ VAR_INPUT
 END_VAR  
 ```
 ---
-# `DebugInfo`
-
+# `DebugInfo`  
 **Type:** Function Block  
 **Description:**  
-Provides access to registered debug information, enabling monitoring and troubleshooting of system components.
-### Members
-#### `_lastMsgIdx`
-**Type:** Reference  
+Provides access to registered debug information.
+## Fields  
+### `nLastMsgIdx`  
+**Type:** Reference to UDINT  
 **Description:**  
-Reference to the index of the last debug message.  
-### Fields
-#### `_msg`
-**Type:** Reference  
+Reference to the index of the most recently added debug message.  
+
+---
+### `nTotalNumber`  
+**Type:** Reference to UDINT  
 **Description:**  
-Reference to the debug message array.  
-**Signature:**  
-`_msg : REFERENCE TO ARRAY[1..Param.DEBUGMSG_CAP] OF _DebugInfo REF = _Debug.debugMsg`
+Reference to the total number of debug messages recorded.  
+
+---
+### `nPanicNumber`  
+**Type:** Reference to UDINT  
+**Description:**  
+Reference to the total number of panic-level debug messages.  
+
+---
+### `nNotifyNumber`  
+**Type:** Reference to UDINT  
+**Description:**  
+Reference to the total number of notify-level debug messages.  
+
+---
+### `entry`  
+**Type:** Reference to ARRAY  
+**Description:**  
+Reference to the debug message buffer array.  
 
 ---

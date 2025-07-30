@@ -116,6 +116,7 @@ Represents a symbolic identifier with reflection-based path generation. It simpl
 ## Members
 ### `Id`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns the path excluding the optional segment.  
 **Signature:** `PROPERTY Id : Str`
@@ -123,6 +124,7 @@ Returns the path excluding the optional segment.
 ---
 ### `Option`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Gets or sets the optional segment of the path.  
 **Signature:** `PROPERTY Option : Str`
@@ -140,6 +142,7 @@ Implements a symbolic identifier using reflection. Simplifies the path by stripp
 ## Members:
 ### `Id`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Returns the path excluding the optional segment.  
@@ -148,6 +151,7 @@ Returns the path excluding the optional segment.
 ---
 ### `Option`
 **Type:** Property  
+**Accessors:** Get  
 **From:** [`I_Tag`](API-Tags#I_Tag)  
 **Description:**  
 Gets or sets the optional segment of the path.  
@@ -156,6 +160,7 @@ Gets or sets the optional segment of the path.
 ---
 ### `Self`
 **Type:** Property  
+**Accessors:** Get  
 **Description:**  
 Returns a reference to this instance as `I_Tag`.  
 **Signature:**
@@ -165,6 +170,7 @@ PROPERTY Self : I_Tag
 ---
 ### `Proxy`
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:**  
 Allows assigning a reference to this tag instance in declaration space.  
 **Signature:** `PROPERTY Proxy : REFERENCE TO I_Tag`  

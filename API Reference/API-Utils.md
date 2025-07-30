@@ -13,30 +13,35 @@ Provides methods and properties for working with RGBA colour values.
 ## Members
 ### `Alpha`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
 
 ---
 ### Blue  
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
 
 ---
 ### `Green`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
 
 ---
 ### `Red`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
 
 ---
 ### `Raw`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
 
@@ -89,6 +94,7 @@ END_VAR
 ---
 ### `Alpha`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the alpha (transparency) channel.  
 **Signature:** `PROPERTY Alpha: BYTE`
@@ -96,6 +102,7 @@ END_VAR
 ---
 ### `Blue`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the blue channel.  
 **Signature:** `PROPERTY Blue: BYTE`
@@ -103,6 +110,7 @@ END_VAR
 ---
 ### `Green`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the green channel.  
 **Signature:** `PROPERTY Green: BYTE`
@@ -110,6 +118,7 @@ END_VAR
 ---
 ### `Red`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the red channel.  
 **Signature:** `PROPERTY Red: BYTE`
@@ -117,6 +126,7 @@ END_VAR
 ---
 ### `Raw`  
 **Type:** Property  
+**Accessors:** Get, Set  
 **From:** [`I_RGBA`](API-Utils#i_rgba)  
 **Description:** Gets or sets the raw combined RGBA DWORD.  
 **Signature:** `PROPERTY Raw: DWORD`
