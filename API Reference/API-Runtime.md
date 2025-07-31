@@ -20,6 +20,7 @@ Executed once during system startup if the function block is registered.
 METHOD Execute
 VAR_INPUT
 	nPhase: INT;
+
 END_VAR
 ```
 

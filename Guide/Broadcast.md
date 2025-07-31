@@ -1,150 +1,93 @@
 #Guide #Broadcast  
 # Overview
+This module implements the Publisher-Subscriber pattern, allowing components to communicate via signals and receivers. Publishers emit events (signals) without needing to know which components receive them.
 
-This framework implements the **subscriber-publisher design pattern**, enabling one part of a program (the publisher) to notify another part (the subscriber) when an event occurs.  The publisher can emit events without needing to know specifics about who or what is receiving them.
-
-> **Warning**: The code examples provided are intended to illustrate typical use cases for this framework. They focus on demonstrating concepts and usage patterns and may not be syntactically correct.
-# Internal Implementation
-
-In PLC programming, **dynamic memory allocation** is generally avoided due to its impact on timing predictability and potential for introducing errors in real-time systems. Instead, this framework uses **pre-allocated resources** to ensure stable and predictable memory usage. Users can adjust the resource parameters to fit their application needs.
-
-The framework keeps track of **Signal-Receiver pairings** through a globally managed array, with each entry representing a paired connection between a Signal and its Receiver(s). The array has a fixed size set by `Param.RECEIVER_CAP`, with a default capacity of 100 pairs. If pairings exceed this limit, the framework will register a `DebugMsg` (see the `Debug` for more on message handling). Additionally, `Param.SIGNAL_CAP` limits the maximum number of signals which can be present in the system.
+> **Warning**: Code examples illustrate typical usage and may omit some syntactic details for clarity.
+# Memory Model
+In line with PLC best practices, the framework avoids dynamic memory allocation. Instead, it uses pre-allocated arrays to store signal-receiver connections. If these limits are exceeded, the system will trigger a [`NewDebug`](API-Debug#NewDebug) message.
+- **`Param.RECEIVER_CAP`**: Max number of signal-receiver pairings.
+- **`Param.SIGNAL_CAP`**: Max number of signals.
 
 > **Note**: For instructions on modifying library parameters, refer to [Beckhoff Infosys](https://infosys.beckhoff.com/english.php?content=../content/1033/tc3_plc_intro/3470837515.html&id=).
 
 > **Warning**: This framework uses **1-based indexing**. Ensure all parameters and queries are set accordingly to avoid errors or unexpected behaviour.
-## Core Elements
-
-### `Signal` as the Publisher
-
-The `Signal` function block acts as the publisher, responsible for broadcasting events to any paired `Receiver` instances:
-
-- **Pairing Mechanism**: The `Pair` method establishes a connection between the `Signal` and a `Receiver`. A single `Signal` can pair with multiple `Receiver` instances, creating a one-to-many relationship where each `Receiver` is notified whenever the signal emits an event.
-- **Tagging for Contextual Information**: Each `Signal` and `Receiver` have an associated tag, which can be passed along with the event to provide context to receivers. The tag’s `Option` property can be updated dynamically, adding a level of customization to emitted signals.
-- **Emission Methods**: Signals support two methods for broadcasting events:
-  - **`Emit`**: Sends a notification to all paired receivers, broadcasting an event across the system. By default, `Emit` uses the signal's internal tag, but users can specify an alternative `I_Arg` value as an input parameter if needed.
-  - **`EmitTo`**: Targets a specific `Receiver` instance, enabling selective communication without requiring prior pairing. This allows a signal to communicate directly with a specific receiver, bypassing the standard broadcast channel.
-
-**Example**:
-```structured-text
-StateChangedEvent      : Signal;
-OnStateChangedSuccess  : Receiver(fbOnSuccess);
-OnStateChangedFailed   : Receiver(fbOnFailed);
-customTag              : Tags.Tag;
-
-// Pair receiver with the signal
-StateChangedEvent.Pair(OnStateChangedSuccess); 
-StateChangedEvent.Pair(OnStateChangedFailed);
-
-// Notify all paired receivers with internal tag
-StateChangedEvent.Emit();
-
-// Notify all paired receivers with custom tag
-StateChangedEvent.Emit(customTag); 
-
-StateChangedEvent.Unpair(OnStateChangedSuccess);
-StateChangedEvent.Unpair(OnStateChangedFailed);
-
-// No receivers are notified
-StateChangedEvent.Emit(); 
-
-// EmitTo method doesn't require pairing.
-// Notify specific receiver with internal tag
-StateChangedEvent.EmitTo(OnStateChangedSuccess); 
-// Notify specific receiver with custom tag
-StateChangedEvent.EmitTo(OnStateChangedSuccess, customTag);
+# Quick Start
+Signals and receivers are declared within an `Entity`, making them publicly accessible and simplifying the pairing process. A typical declaration might look like this:
+```
+_entity: EntityStart;
+	_someSignal: Signal;
+	_someReceiver: Receiver;
+_entityEnd: EntityEnd;
 ```
 
-### `Receiver` as the Subscriber
+Both `Signal` and `Receiver` include an internal `Tag` function block used to attach contextual information to events. Since these components are browsable, the tag is often useful for dynamic identification of individual signals and receivers during runtime, so that others can discover them if needed.
 
-The `Receiver` function block listens for notifications from paired signals, using the **delegate pattern** to manage subscription behaviour through the `I_Callable` interface. This design allows the main function block to focus on business logic without needing to handle subscription details directly.
-
-- **Pairing and Unpairing with Signals**: The `Receiver`'s `Pair` and `Unpair` methods link or disconnect it from a `Signal`.
-- **Delegated Receiving**: When a signal emits an event, `Receiver` calls the `I_Callable` interface, which defines the custom response. This keeps subscription logic separate, making the function block flexible and composable.
-
-This approach supports **composition** over inheritance, allowing function blocks to act as receivers, states, or other roles without rigid hierarchy.
-
-**Example**:
-```structured-text
-implI_Callable			: Callable;
-onReceive               : Receiver(implI_Callable);
+By default, a `Receiver` is a callable block that invokes its own `Call` method when triggered, which supports an inheritance-style approach where you extend the `Receiver` and override `Call`. Alternatively, you can assign an external `I_Callable` implementation to the `Callable` property, allowing the default `Receiver` provided by the framework to be used as-is.
 ```
-
-### `I_Callable` Interface for Event Handling
-
-The `I_Callable` interface allows users to define custom behaviours upon receiving a signal in function blocks that implement `I_Callable`.
-
-**Example**:
-```structured-text
-FUNCTION_BLOCK Callable IMPLEMENTS I_Callable
-METHOD Call
-VAR_INPUT
-    iArg : I_Arg;
+VAR
+	_someCallable: SomeCallableFb;
 END_VAR
-    // Custom behaviour upon receive.
-END_METHOD
+_someReceiver: Receiver := (Callable := _someCallable);
 ```
 
-## `I_Arg` Interface for Context
-
-The `I_Arg` interface, on its own, provides no inherent functionality. It extends the `I_Debug` and `__System.IQueryInterface` interfaces, enabling its use in the `Debug` system and allowing it to be cast to any other interface that extends the latter. This design facilitates the addition of context to events emitted by signals.
-
-By default, **Stage** provides four argument types: `BoolArg`, `DwordArg`, `RealArg`, and `I_Tag`.
-
-The first three argument types serve as wrappers for their respective primitive types and share a common design:
-- The actual instance is mutable via the `OpSet(newVal) : I_Arg` method.
-- The interface allows conditional mutability through the `Set(newVal) : Result` method.
-- Mutability can be toggled using the `AllowMut` and `BlockMut` methods.
-- Mutability status can be checked through `IsMut : BOOL` property.
-- The value can be accessed through the `Get` method.
-
-**Example**:
+Pairing is done using the `Pair` method provided by the `I_Signal` interface, which links a signal to a receiver so that the receiver is notified when the signal is emitted. The `Unpair` method removes that link. Both methods return a `Result` value, which can indicate failure if, for example, the pair already exists or the internal pairing table is full. A single shared table is used for all signal-receiver pairs to simplify composition and resource tracking.
 ```
-bBool                 : BoolArg;
-iBool                : I_BoolArg := bBool;
-StateChangedEvent    : Signal;
-bPrimitive           : BOOL := FALSE;
-
-StateChangeEvent.Emit(bBool.OpSet(TRUE));
-
-IF IsErr(iBool.Set(FALSE)) THEN
-    // iBool.Set(TRUE) returns an error.
+IF IsOk(_someSignal.Pair(_someReceiver)) THEN
+	// Receiver paired
 END_IF
 
-bBool.AllowMut(); // Mutability can only be enabled through the original instance.
-IF IsOk(iBool.Set(TRUE)) THEN
-    // iBool.Set(TRUE) now succeeds.
+IF IsOk(_someSignal.Unpair(_someReceiver)) THEN
+	// Receiver paired
 END_IF
-
-bBool.BlockMut();
-
-// Set bPrimitive to TRUE.
-bPrimitive := iBool.Get;
 ```
 
-# Summary
+A signal can be paired with multiple receivers, and a receiver can listen to multiple signals, allowing for both one-to-many and many-to-many event communication across the system.
 
-- `Param.SIGNAL_CAP` - maximum number of `Signal` instances.
-- `Param.RECEIVER_CAP` - maximum number of `Signal`-`Receiver` pairings.
-- `Signal` - Publishes events to paired receivers. Through `Pair`, `Unpair`, `Emit`, `EmitTo`.
-- `Receiver` - Subscribes to signals and handles events via the `I_Callable` interface.
-- `I_Arg` - Provides contextual information for events.
+Signal emission is performed using the Emit method. By default, this sends the signal’s internal `Tag` as the argument, allowing receivers to identify which signal triggered the call. For example, a simple emission looks like this:
 
-Additionally, this framework provides:
-- `GetSignal` - Retrieves specific `I_Signal` from `I_Entity` on its `Id`. Supports wildcards.
-- `GetReceiver` - Retrieves specific `I_Receiver` from `I_Entity` on its `Id`. Supports wildcards.
-- `ICompToISignal` - Converts `I_Component` to `I_Signal`.
-- `ICompToIRec` - Converts `I_Component` to `I_Receiver`.
-- **`ArgList`** - Manages `I_Arg` instances in a list with bounded capacity.
-- **`IArgToIRealtArg`** - Casts `I_Arg` to `I_RealArg`.
-- **`IArgToIDwordArg`** - Casts `I_Arg` to `I_DwordArg`.
-- **`IArgToIBoolArg`** - Casts `I_Arg` to `I_BoolArg`.
-- **`I_RealArg`** - Wrapper for `REAL` values with mutability control.
-- **`I_DwordArg`** - Wrapper for `DWORD` values with mutability control.
-- **`I_BoolArg`** - Wrapper for `BOOL` values with mutability control.
-- **`BoolArg`** - Wrapper for `REAL` values with mutability control.
-- **`DwordArg`** - Wrapper for `DWORD` values with mutability control.
-- **`BoolArg`** - Wrapper for `BOOL` values with mutability control.
+```
+_someSignal.Emit();
+```
+
+Alternatively, any function block implementing the `I_Arg` interface can be passed to `Emit`, allowing custom data to be sent with the signal. This enables communication of rich context or typed payloads at runtime:
+```
+VAR
+ boolArg: BoolArg(TRUE);
+END_VAR
+
+_someSignal.Emit(boolArg);
+_someSignal.Emit(boolArg.OpSet(FALSE));
+```
+
+Inside the receiver’s `Call` method, the `I_Arg` input can be cast to a specific type as needed. For example, to extract a boolean value from a signal:
+```
+VAR_INPUT
+    iArg: I_Arg;
+END_VAR
+VAR
+    iBoolArg: I_BoolArg;
+    bBoolValue: BOOL;
+END_VAR
+
+IF IsOk(IArgToIBoolArg(iArg, iBoolArg)) THEN
+    bBoolValue := iBoolArg.Get;
+END_IF
+```
+
+To prevent recursion and infinite loops, a signal cannot emit again while it is already in the process of emitting. If such a re-entrant call is attempted, such as when a receiver tries to re-emit the same signal, it will fail:
+```
+IF IsErr(_someSignal.Emit()) THEN
+	 // Emission blocked because the signal is already active
+END_IF
+```
+
+Finally, you can emit to a specific receiver without pairing using the `EmitTo` method. This works even if the receiver is not currently paired with the signal:
+```
+_someSignal.Unpair(_someReceiver);
+_someSignal.EmitTo(_someReceiver); // Receiver will still be called
+```
+
+# [API Reference](API-Results)
 
 ---
 
