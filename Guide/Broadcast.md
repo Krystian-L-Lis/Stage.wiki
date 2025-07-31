@@ -1,6 +1,6 @@
 #Guide #Broadcast  
 # Overview
-This module implements the Publisher-Subscriber pattern, allowing components to communicate via signals and receivers. Publishers emit events (signals) without needing to know which components receive them.
+This module implements the Publisher-Subscriber pattern, allowing components to communicate via signals and receivers. Publishers emit events  without needing to know which components receive them.
 
 > **Warning**: Code examples illustrate typical usage and may omit some syntactic details for clarity.
 # Memory Model
@@ -12,7 +12,7 @@ In line with PLC best practices, the framework avoids dynamic memory allocation.
 
 > **Warning**: This framework uses **1-based indexing**. Ensure all parameters and queries are set accordingly to avoid errors or unexpected behaviour.
 # Quick Start
-Signals and receivers are declared within an `Entity`, making them publicly accessible and simplifying the pairing process. A typical declaration might look like this:
+Signals and receivers are declared within an [`Entity`](API-Entities-and-Components#EntityStart) scope, making them publicly accessible and simplifying the pairing process. A typical declaration might look like this:
 ```
 _entity: EntityStart;
 	_someSignal: Signal;
@@ -20,9 +20,9 @@ _entity: EntityStart;
 _entityEnd: EntityEnd;
 ```
 
-Both `Signal` and `Receiver` include an internal `Tag` function block used to attach contextual information to events. Since these components are browsable, the tag is often useful for dynamic identification of individual signals and receivers during runtime, so that others can discover them if needed.
+Both [`Signal`](API-Broadcast#Signal) and [`Receiver`](API-Broadcast#Receiver) include an internal [`Tag`](API-Tags#Tag) function block used to attach contextual information to events. Since these components are browsable, the tag is often useful for dynamic identification of individual signals and receivers during runtime, so that others can discover them if needed.
 
-By default, a `Receiver` is a callable block that invokes its own `Call` method when triggered, which supports an inheritance-style approach where you extend the `Receiver` and override `Call`. Alternatively, you can assign an external `I_Callable` implementation to the `Callable` property, allowing the default `Receiver` provided by the framework to be used as-is.
+By default, a `Receiver` is a callable block that invokes its own [`Call`](API-Broadcast#Call) method when triggered, which supports an inheritance-style approach where you extend the `Receiver` and override `Call`. Alternatively, you can assign an external `I_Callable` implementation to the [`Callable`](API-Broadcast#I_Callable) property, allowing the default `Receiver` provided by the framework to be used as-is.
 ```
 VAR
 	_someCallable: SomeCallableFb;
@@ -30,7 +30,7 @@ END_VAR
 _someReceiver: Receiver := (Callable := _someCallable);
 ```
 
-Pairing is done using the `Pair` method provided by the `I_Signal` interface, which links a signal to a receiver so that the receiver is notified when the signal is emitted. The `Unpair` method removes that link. Both methods return a `Result` value, which can indicate failure if, for example, the pair already exists or the internal pairing table is full. A single shared table is used for all signal-receiver pairs to simplify composition and resource tracking.
+Pairing is done using the `Pair` method provided by the [`I_Signal`](API-Broadcast#I_Signal) interface, which links a signal to a receiver so that the receiver is notified when the signal is emitted. The `Unpair` method removes that link. Both methods return a [`Result`](API-Results#Result) value, which can indicate failure if, for example, the pair already exists or the internal pairing table is full. A single shared table is used for all signal-receiver pairs to simplify composition and resource tracking.
 ```
 IF IsOk(_someSignal.Pair(_someReceiver)) THEN
 	// Receiver paired
@@ -49,7 +49,7 @@ Signal emission is performed using the Emit method. By default, this sends the s
 _someSignal.Emit();
 ```
 
-Alternatively, any function block implementing the `I_Arg` interface can be passed to `Emit`, allowing custom data to be sent with the signal. This enables communication of rich context or typed payloads at runtime:
+Alternatively, any function block implementing the [`I_Arg`](API-Broadcast#I_Arg) interface can be passed to `Emit`, allowing custom data to be sent with the signal. This enables communication of rich context or typed payloads at runtime:
 ```
 VAR
  boolArg: BoolArg(TRUE);

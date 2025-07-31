@@ -169,5 +169,5 @@ When a state change is successfully conducted, the `StateManager` emits a signal
 <p align="center">
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Broadcast">&lt; Previous</a> | 
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
-  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Example-Project">Next &gt;</a>
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Jobs">Next &gt;</a>
 </p>
