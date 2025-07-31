@@ -70,6 +70,7 @@ Retrieves the next `I_Entity` relative to the input, or the first entity if inpu
 - `Err.InvRef` – Invalid reference.
 - `Err.Itf0` – Null input; no entity found.
 - `Err.End` – End of collection reached.  
+
 **Signature:**
 ```
 FUNCTION GetNextEntity : Result
@@ -87,6 +88,7 @@ Retrieves the previous `I_Entity` relative to the input, or the last entity if i
 - `Err.InvRef` – Invalid reference.
 - `Err.Itf0` – Null input; no entity found.
 - `Err.End` – Start of collection reached.  
+
 **Signature:**
 ```
 FUNCTION GetPrevEntity : Result
@@ -104,6 +106,7 @@ Finds the owning entity of a given component. Costly.
 - `Err.Itf0` – Null input.
 - `Err.InvRef` – Invalid output reference.
 - `Err.NotFound` – No owning entity found; `iOut` is null.  
+
 **Signature:**
 ```
 FUNCTION GetOwnerFromRaw : Result
@@ -129,6 +132,7 @@ Retrieves the next component or the first if the input is null.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
 - `Err.End` – End of component list.  
+
 **Signature:**
 ```
 METHOD GetNextComp : Result
@@ -147,6 +151,7 @@ Retrieves the previous component or the last if the input is null.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
 - `Err.End` – Start of component list.  
+
 **Signature:**
 ```
 METHOD GetPrevComp : Result
@@ -180,6 +185,7 @@ Retrieves the next component or the first if the input is null.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
 - `Err.End` – End of component list.  
+
 **Signature:**
 ```
 METHOD GetNextComp : Result
@@ -199,6 +205,7 @@ Retrieves the previous component or the last if the input is null.
 - `Err.ItfEq` – Component does not belong to entity.
 - `Err.NotFound` – No components found.
 - `Err.End` – Start of component list.  
+
 **Signature:**
 ```
 METHOD GetPrevComp : Result

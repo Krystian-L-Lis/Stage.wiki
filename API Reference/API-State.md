@@ -9,6 +9,7 @@ Searches an `I_Entity` for an `I_State` component matching the provided ID patte
 - **`Err.NotFound`** – Returns `null`.
 - **`Err.InvRef`** – Returns `null`.
 - **`Err.Itf0`** – Returns `null`, incorrect interface.  
+
 **Signature:**
 ```
 FUNCTION GetState : Result  
@@ -28,6 +29,7 @@ Searches an `I_Entity` for an `I_StateManager` component.
 - **`Err.NotFound`** – Returns `null`.
 - **`Err.InvRef`** – Returns `null`.
 - **`Err.Itf0`** – Returns `null`, incorrect interface.  
+
 **Signature:**
 ```
 FUNCTION GetStateManager : Result  
@@ -45,6 +47,7 @@ Casts `I_Component` to `I_StateManager`.
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Incorrect interface.
 - **`Err.NoMatch`** – No matching interface found.  
+
 **Signature:**
 ```
 FUNCTION ICompToIStateMgr : Result  
@@ -62,6 +65,7 @@ Casts `I_Component` to `I_State`.
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Incorrect interface.
 - **`Err.NoMatch`** – No matching interface found.  
+
 **Signature:**
 ```
 FUNCTION ICompToIState : Result  
@@ -126,6 +130,7 @@ smgr: StateManager := (Proxy := iSmgr);
 - **`Err.Itf0`** – Invalid state interface.
 - **`Err.NoMatch`** – State does not belong to same entity.
 - **`Err.IncArg`** – State is already queued.
+
 **Signature:**
 ```
 METHOD Request : Result  
@@ -183,6 +188,7 @@ Implements state management including lifecycle, queuing, and transition handlin
 - **`Err.Itf0`** – Invalid state interface.
 - **`Err.NoMatch`** – State does not belong to same entity.
 - **`Err.IncArg`** – State is already queued.  
+
 **Signature:**
 ```
 METHOD Request : Result  

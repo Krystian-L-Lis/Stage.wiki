@@ -21,6 +21,7 @@ Searches an `I_Entity` for an `I_Receiver` component matching the provided tag p
 - `Err.NotFound` – Returns `null`.
 - `Err.InvRef` – Returns `null`.
 - `Err.Itf0` – Returns `null`.  
+
 **Signature:**
 ```
 FUNCTION GetReceiver : Result  
@@ -40,6 +41,7 @@ Searches an `I_Entity` for an `I_Signal` component matching the provided tag pat
 - `Err.NotFound` – Returns `null`.
 - `Err.InvRef` – Returns `null`.
 - `Err.Itf0` – Returns `null` (incorrect interface).   
+
 **Signature:**
 ```
 FUNCTION GetSignal : Result  
@@ -58,6 +60,7 @@ Casts an `I_Component` to an `I_Receiver`.
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource = 0`.
 - `Err.NoMatch` – Cast failed; returns `null`.   
+
 **Signature:**
 ```
 FUNCTION ICompToIRec : Result  
@@ -75,6 +78,7 @@ Casts an `I_Component` to an `I_Signal`.
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource = 0`.
 - `Err.NoMatch` – Cast failed; returns `null`.  
+
 **Signature:**
 ```
 FUNCTION ICompToISignal : Result  
@@ -92,6 +96,7 @@ Casts `I_Arg` to `I_Component`.
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource` is null.
 - `Err.NoMatch` – Cast failed; returns `null`.  
+
 **Signature:**
 ```
 FUNCTION IArgAsIComp : Result  
@@ -109,6 +114,7 @@ Casts `I_Component` to `I_Arg`.
 - `Ok` – Cast successful.
 - `Err.Itf0` – `iSource` is null.
 - `Err.NoMatch` – Cast failed; returns `null`.  
+
 **Signature:**
 ```
 FUNCTION ICompToIArg : Result  
@@ -142,6 +148,7 @@ Casts `I_Arg` as `I_DwordArg`.
 **Results:**
 - `Ok` – Successful cast.
 - `Error` – Cast failed; returns `null`.  
+
 **Signature:**
 ```
 FUNCTION IArgToIDwordArg : Result  
@@ -158,6 +165,7 @@ Casts `I_Arg` as `I_BoolArg`.
 **Results:**
 - `Ok` – Successful cast.
 - `None` – Cast failed; returns `null`.  
+
 **Signature:**
 ```
 FUNCTION IArgToIBoolArg : Result  
@@ -197,6 +205,7 @@ Pairs the signal with a receiver.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.ItfEq` – Receiver already paired with this signal.
 - `Err.Ovf` – Maximum pairings reached.  
+
 **Signature:**
 ```
 METHOD Pair : Result  
@@ -214,6 +223,7 @@ Unpairs the signal from the specified receiver.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.NoMatch` – Not paired with the given receiver.  
+
 **Signature:**
 ```
 METHOD Unpair : Result  
@@ -234,6 +244,7 @@ Emits an argument through the broadcast system. Defaults to the associated tag i
 **Results:**
 - `Ok` – Emission successful.
 - `Err.InfLoop` – Infinite loop detected.  
+
 **Signature:**
 ```
 METHOD Emit : Result  
@@ -250,6 +261,7 @@ Emits an argument to the specified receiver.
 - `Ok` – Emission successful.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.InfLoop` – Infinite loop detected.  
+
 **Signature:**
 ```
 METHOD EmitTo : Result  
@@ -292,6 +304,7 @@ Pairs the signal with a receiver.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.ItfEq` – Receiver already paired with this signal.
 - `Err.Ovf` – Maximum pairings reached.  
+
 **Signature:**
 ```
 METHOD Pair : Result  
@@ -309,6 +322,7 @@ Unpairs the signal from the specified receiver.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.NoMatch` – Not paired with the given receiver.  
+
 **Signature:**
 ```
 METHOD Unpair : Result  
@@ -399,6 +413,7 @@ Emits an argument through the broadcast system. Defaults to the associated tag i
 **Results:**
 - `Ok` – Emission successful.
 - `Err.InfLoop` – Infinite loop detected.  
+
 **Signature:**
 ```
 METHOD Emit : Result  
@@ -416,6 +431,7 @@ Emits an argument to the specified receiver.
 - `Ok` – Emission successful.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.InfLoop` – Infinite loop detected.  
+
 **Signature:**
 ```
 METHOD EmitTo : Result  
@@ -461,6 +477,7 @@ Pairs the signal with a receiver.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.ItfEq` – Receiver already paired with this signal.
 - `Err.Ovf` – Maximum pairings reached.  
+
 **Signature:**
 ```
 METHOD Pair : Result  
@@ -479,6 +496,7 @@ Unpairs the signal from the specified receiver.
 - `Err.Itf0` – Invalid receiver interface.
 - `Err.IncArg` – Invalid `I_Receiver`.
 - `Err.NoMatch` – Not paired with the given receiver.  
+
 **Signature:**
 ```
 METHOD Unpair : Result  
@@ -545,6 +563,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  
@@ -619,6 +638,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  
@@ -660,6 +680,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  
@@ -734,6 +755,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  
@@ -775,6 +797,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  
@@ -849,6 +872,7 @@ Modifies the internal value.
 **Results:**
 - `Ok` – Modification successful.
 - `Error` – Mutability is disabled.  
+
 **Signature:**
 ```
 METHOD Set : Result  

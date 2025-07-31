@@ -13,6 +13,7 @@ Defers the job by moving it to the end of the queue.
 - `Ok` – Success  
 - `Err.Itf0` – `iJob = 0`  
 - `Err.NoMatch` – `iJob.Worker <> THIS^`  
+
 **Signature:**
 ```
 METHOD Defer : Result
@@ -30,6 +31,7 @@ Removes the job from the queue and resets it.
 - `Err.Itf0` – `iJob = 0`  
 - `Err.NoMatch` – `iJob.Worker <> THIS^`  
 - `Err.IncArg` – `iJob.State = TaskState.Idle`  
+
 **Signature:**
 ```
 METHOD Dequeue : Result
@@ -47,6 +49,7 @@ Adds a job to the queue.
 - `Err.Itf0` – `iJob = 0`  
 - `Err.NoMatch` – `iJob.Worker <> THIS^`  
 - `Err.IncArg` – `iJob.State <> TaskState.Idle`  
+
 **Signature:**
 ```
 METHOD Enqueue : Result
@@ -85,6 +88,7 @@ Moves the given job to the end of the queue.
 - `Ok` – Success
 - `Err.Itf0` – `iJob` is null
 - `Err.NoMatch` – `iJob.Worker` does not match `THIS^`  
+
 **Signature:**
 ```
 METHOD Defer : Result
@@ -102,6 +106,7 @@ Removes a job from the queue and finalizes it depending on its state.
 - `Err.Itf0` – `iJob` is null
 - `Err.NoMatch` – `iJob.Worker` does not match `THIS^`
 - `Err.IncArg` – `iJob.State = JobState.Idle`  
+
 **Signature:**
 ```
 METHOD Dequeue : Result
@@ -119,6 +124,7 @@ Adds a job to the end of the queue.
 - `Err.Itf0` – `iJob` is null
 - `Err.NoMatch` – `iJob.Worker` does not match `THIS^`
 - `Err.IncArg` – `iJob.State <> JobState.Idle`  
+
 **Signature:**
 ```
 METHOD Enqueue : Result
@@ -135,6 +141,7 @@ Executes the `Run` method of a job if it is in the `Ready` state.
 - `Ok` – Success
 - `Err.Itf0` – `iJob` is null
 - `Err.IncArg` – Invalid job state for execution (`Error`, `Idle`, `Running`)  
+
 **Signature:**
 ```
 METHOD Run : Result
@@ -222,6 +229,7 @@ Starts the job and adds it to the worker queue.
 - `Ok` upon successful start.  
 - `Err.IncArg` if the job is not in the `Idle` state.  
 - `Err.Itf0` if the worker is not assigned (`Worker = 0`).  
+
 **Signature:** `METHOD Start : Result`  
 
 ---
@@ -231,6 +239,7 @@ Starts the job and adds it to the worker queue.
 Notifies the scheduler to abort the current job.  
 **Results:**
 - `Err.IncArg` if the job is already in the `Idle` state.  
+
 **Signature:** `METHOD Abort : Result`
 
 ---
@@ -253,6 +262,7 @@ Gets or sets the [`I_Worker`](API-Jobs#I_Worker) handling this job. Can only be 
 **Accessors:** Get  
 **Description:**  
 Returns the current [state of the job](API-Jobs#JobState).  
+
 **Signature:** `PROPERTY State : JobState`
 
 ---
@@ -265,6 +275,7 @@ Starts the job and queues it with the assigned worker.
 - `Ok` upon success.
 - `Err.IncArg` if state is not `Idle`.  
 - `Err.Itf0` if worker is not assigned.  
+
 **Signature:** `METHOD Start : Result`
 
 ---
@@ -280,16 +291,19 @@ Requests abortion of the job.
 ---
 ### `Done`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Notifies that the job has completed.  
 **Results:**
 - `Ok` upon success.
 - `Err.IncArg` if state is not `Running`.  
+
 **Signature:** `METHOD PROTECTED Done : Result`
 
 ---
 ### `OnStart`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Executed when the job is started. Override for custom behaviour.  
 **Signature:** `METHOD PROTECTED OnStart`
@@ -297,6 +311,7 @@ Executed when the job is started. Override for custom behaviour.
 ---
 ### `OnRun`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Executed when the job runs. Override for job-specific logic.  
 **Signature:** `METHOD PROTECTED OnRun`
@@ -304,6 +319,7 @@ Executed when the job runs. Override for job-specific logic.
 ---
 ### `OnDone`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Executed when the job is marked as done.  
 **Signature:** `METHOD PROTECTED OnDone`
@@ -311,6 +327,7 @@ Executed when the job is marked as done.
 ---
 ### `OnAbort`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Executed when the job is aborted.  
 **Signature:** `METHOD PROTECTED OnAbort`
@@ -318,6 +335,7 @@ Executed when the job is aborted.
 ---
 ### `OnExit`
 **Type:** Method  
+**Access:** Protected  
 **Description:**  
 Executed when the job exits or is removed from the queue.  
 **Signature:** `METHOD PROTECTED OnExit`

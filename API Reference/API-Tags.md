@@ -7,6 +7,7 @@ Casts an `I_Arg` to an `I_Tag` interface.
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Null interface.
 - **`Err.NoMatch`** – No matching interface.  
+
 **Signature:**
 ```
 FUNCTION IArgToITag : Result
@@ -24,6 +25,7 @@ Casts an `I_Component` to an `I_Tag` interface.
 - **`Ok`** – Successful cast.
 - **`Err.Itf0`** – Null interface.
 - **`Err.NoMatch`** – No matching interface.  
+
 **Signature:**
 ```
 FUNCTION ICompToITag : Result
@@ -42,6 +44,7 @@ Searches an `I_Entity` for an `I_Tag` component matching the provided ID pattern
 - **`Err.NotFound`** – No match found.
 - **`Err.InvRef`** – Invalid reference.
 - **`Err.Itf0`** – Null interface.  
+
 **Signature:**
 ```
 FUNCTION GetTag : Result
@@ -61,6 +64,7 @@ Searches an `I_Entity` for an `I_Tag` component with the specified `Option` valu
 - **`Err.NotFound`** – No match found.
 - **`Err.InvRef`** – Invalid reference.
 - **`Err.Itf0`** – Null interface.  
+
 **Signature:**
 ```
 FUNCTION GetTagOpt : Result
@@ -79,6 +83,7 @@ Checks if an `I_Entity` has a `I_Tag` component matching the provided ID pattern
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
 - **`Err.Itf0`** – Null interface.  
+
 **Signature:**
 ```
 FUNCTION HasTag : Result
@@ -97,6 +102,7 @@ Checks if an `I_Entity` has a `I_Tag` component with the specified `Option` valu
 - **`Ok`** – `I_Tag` found.
 - **`Err.NotFound`** – No match found.
 - **`Err.Itf0`** – Null interface.  
+
 **Signature:**
 ```
 FUNCTION HasTagOpt : Result
@@ -337,6 +343,7 @@ Adds a new segment after the current segment.
 **Results:**
 - **`Ok`** – Segment added.
 - **`None`** – Invalid segment.  
+
 **Signature:**
 ```
 METHOD AddNext : Result
@@ -352,6 +359,7 @@ Adds a new segment before the current segment.
 **Results:**
 - **`Ok`** – Segment added.
 - **`None`** – Invalid segment.  
+
 **Signature:**
 ```
 METHOD AddPrev : Result
@@ -367,6 +375,7 @@ Returns the current segment.
 **Results:**
 - **`Ok`** – Segment retrieved.
 - **`None`** – No segment.  
+
 **Signature:**
 ```
 METHOD Get : Result
@@ -382,6 +391,7 @@ Moves to the next segment and returns it.
 **Results:**
 - **`Ok`** – Segment retrieved.
 - **`None`** – No next segment.  
+
 **Signature:**
 ```
 METHOD Next : Result
@@ -397,6 +407,7 @@ Peeks at the next segment without moving pointer.
 **Results:**
 - **`Ok`** – Segment retrieved.
 - **`None`** – No next segment.  
+
 **Signature:**
 ```
 METHOD Peek : Result
@@ -412,6 +423,7 @@ Peeks at the previous segment without moving pointer.
 **Results:**
 - **`Ok`** – Segment retrieved.
 - **`None`** – No previous segment.  
+
 **Signature:**
 ```
 METHOD PeekBack : Result
@@ -427,6 +439,7 @@ Moves to the previous segment and returns it.
 **Results:**
 - **`Ok`** – Segment retrieved.
 - **`None`** – No previous segment.  
+
 **Signature:**
 ```
 METHOD Prev : Result
@@ -449,6 +462,7 @@ Removes current segment and moves to next.
 **Results:**
 - **`Ok`** – Segment removed.
 - **`None`** – No segment to remove.  
+
 **Signature:** `METHOD RemoveAndNext : Result`
 
 ---
@@ -459,6 +473,7 @@ Removes current segment and moves to previous.
 **Results:**
 - **`Ok`** – Segment removed.
 - **`None`** – No segment to remove.  
+
 **Signature:** `METHOD RemoveAndPrev : Result`
 
 ---
@@ -469,6 +484,7 @@ Sets the entire symbolic path.
 **Results:**
 - **`Ok`** – Path set.
 - **`None`** – Invalid path.  
+
 **Signature:**
 ```
 METHOD Set : Result
@@ -484,6 +500,7 @@ Replaces the current segment with a new one.
 **Results:**
 - **`Ok`** – Segment replaced.
 - **`None`** – Invalid segment.  
+
 **Signature:**
 ```
 METHOD Swap : Result
@@ -501,6 +518,7 @@ Pattern: `*.functionBlock.*.bBool`
 **Results:**
 - **`Ok`** – Match found.
 - **`Err.NoMatch`** – No match.  
+
 **Signature:**
 ```
 FUNCTION MatchPath : Result
