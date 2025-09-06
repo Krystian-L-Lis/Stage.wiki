@@ -1,7 +1,7 @@
 #Guide #State  
 # Overview
 
-The state pattern model implemented by this framework treats function blocks extending abstract `State` and declared within [entity scope](Entities-and-Components#Entity-Scopes) as a interchangeable state that operates on a shared, referenced context. Each state defines when [`CanActivate`](API-State#CanActivate), when it [`CanDeactivate`](API-State#CanDeactivate), and what actions should occur [`OnEntry`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#OnExecute), and [`OnExit`](API-State#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
+The state pattern model implemented by this framework treats function blocks extending abstract `State` and declared within [entity scope](Entities-and-Components#Entity-Scope) as a interchangeable state that operates on a shared, referenced context. Each state defines when [`CanActivate`](API-State#CanActivate), when it [`CanDeactivate`](API-State#CanDeactivate), and what actions should occur [`OnEntry`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#OnExecute), and [`OnExit`](API-State#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
 # Core Elements
 
 ## [`State`](API-State#State) as a state
