@@ -1,13 +1,7 @@
 #Guide #State  
 # Overview
 
-States and state machines are basic building block of any PLC program. They happen to be vital for keeping complex systems organized and predictable with clear state transition and responsibility. Ideally they should take an exclusive control over a system during their execution to avoid any undefined behaviour.
-
-In many implementations, these state machines are driven by large, ever growing `CASE OF` statements. While this approach may work for smaller applications, it can become unwieldy as complexity increases. Adding new behaviour often prompts questions: How should the new state interact with others? What unintended side effects could arise? Where should state transition logic reside? And what happens if a sub-state is needed between two existing states?
-
-Moving toward a more modular, interface-driven architecture alleviates these issues by encapsulating behaviour within discrete components and eliminating the need for giant enumeration blocks.
-
-This framework implements state pattern, compelling developers to explicitly define when a state [`CanActivate`](API-State#CanActivate), when it [`CanDeactivate`](API-State#CanDeactivate), and what actions should occur [`CanActivate`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#OnExecute), and [`OnExit`](API-State#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
+The state pattern model implemented by this framework treats function blocks extending abstract `State` and declared within [entity scope](Entities-and-Components#Entity-Scopes) as a interchangeable state that operates on a shared, referenced context. Each state defines when [`CanActivate`](API-State#CanActivate), when it [`CanDeactivate`](API-State#CanDeactivate), and what actions should occur [`OnEntry`](API-State#State#Members#OnEntry), [`OnExecution`](API-State#OnExecute), and [`OnExit`](API-State#OnExit). States themselves can be thought of as interchangeable _DVD_ that encoded specific behaviours, while the [`StateManager`](API-State#StateManager) acts as the _DVD-Player_ that runs them(I hope that this analogy is still clear ;) ).
 # Core Elements
 
 ## [`State`](API-State#State) as a state
