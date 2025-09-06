@@ -51,5 +51,5 @@ END_IF
 <p align="center">
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Conventions">&lt; Previous</a> | 
   <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Home">Home</a> | 
-  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Result-and-Iter">Next &gt;</a>
+  <a href="https://github.com/Krystian-L-Lis/Stage/wiki/Result">Next &gt;</a>
 </p>
