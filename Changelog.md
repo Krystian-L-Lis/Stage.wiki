@@ -73,6 +73,10 @@ Each execution node includes a `Phase` property, allowing the same `I_Execute` i
 
 # Utils
 
+## 4.0.0
+- Renamed colors.
+- Removed `ArgList`, `ArgQueue`, `CompList`, `CompSet`. `StageUtils` as they didn't fit the concept of what utils should be.
+
 ## 2.0.0
 - Renamed to `StageUtils`.
 - Added lazy implementations: `ArgList`, `ArgQueue`, `CompList`, `CompSet`.
