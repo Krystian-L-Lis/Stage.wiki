@@ -1,6 +1,18 @@
 #Changelog
 # Core:
 
+## 6.0.0
+- Added `Worker` and `Jobs` - control what and where and when is executed.
+- Interface clean-up - cleaned overlapping interfaces and removed others.
+- Removed `I_Tagged`
+- Minor fixes.
+- Refactor `Debug`.
+- Added a secondary `I_Debug` argument and renamed `DebugMsg` to `NewDebug`.
+- Removed `DebugStr`.
+- Added `DebugMode` to tell runtime what to do upon debug(see lib params).
+- Refactor `Receiver` to support both composition and inheritance.
+- Removed `AbstractReceiver`.
+
 ## 3.1.0
 - Optimized runtime behavior to consume less stack memory.
 
