@@ -1,3 +1,6 @@
+# This wiki is outdated
+New wiki is WIP
+
 ## Guide
 
 ### 1. [Rationale](Rationale)
