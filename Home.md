@@ -1,49 +1,59 @@
-# This wiki is outdated
-New wiki is WIP
+# Stage API Reference
 
-## Guide
+_Rustdoc-style reference for the Stage TwinCAT 3 PLC library._
 
-### 1. [Rationale](Rationale)
-Explains the motivation behind the library and its philosophy. Also check: [Conventions](Conventions).
+## Goal
 
-### 2. [Debug](Debug)
-Introduces tools for structured logging, debugging, and context-aware messaging.
+Stage is a framework for writing scalable Structured Text applications in TwinCAT 3. It does not provide ready-made devices, axes, sensors, or process logic. Instead, it provides a runtime scaffold for registration, discovery, cyclic execution, startable jobs, task assignment, diagnostics, and small utility helpers.
 
-### 3. [Result](Result.md)
-Describes the lightweight error handling system (Result) and simplifies loop management.
+The descriptions in these pages are written so they can later be copied into TwinCAT declarations as block comments or line comments for code hints.
 
-### 4. [Runtime](Runtime)
-Covers automated function block execution and the initialisation lifecycle.
+## Topics
 
-### 5. [Entities and Components](Entities-and-Components)
-Explains the modular Entity-Component system for object and data management.
+- [Logical Groups](logical-groups.md) - browse by PLC declaration type or by functionality
+- [Comment Snippets](../comment-snippets.md) - concise comments and signatures for copying into TwinCAT
+- [Usage Model](usage-model.md) - how a Stage application is normally wired
+- [Core Runtime](core-runtime.md) - `Plant`, `Thread`, `I_Thread`, `I_Debug`, `DebugStruct`, `SubPlant`
+- [Cyclic Execution](cyclic-execution.md) - `I_Execute`, `Execute`
+- [Lifecycle Hooks](lifecycle-hooks.md) - `I_PreInit`, `I_Init`, `I_PostInit`
+- [Entity Discovery](entity-discovery.md) - `I_Generic`, `I_Entity`, `Entity`
+- [Jobs And Workers](jobs-and-workers.md) - `I_Job`, `Worker`, `I_Worker`, `JobState`
+- [Results](results.md) - `Result`, `Ok`, `None`, `Error`, result helper functions
+- [Strings](strings.md) - `Str`, `Ch`, `Strb`, `I_Strb`, `Strf`
+- [Paths](paths.md) - `Path`, `I_Path`
+- [Time](time.md) - `GetUnixTime`, `GetTaskCycleTime`
+- [Math](math.md) - `Math`
+- [Colors](colors.md) - `Argb`, `GenArgb`, `Argbb`
+- [Configuration](configuration.md) - `Param`
+- [Examples And Patterns](examples-and-patterns.md) - patterns from `Example/GatesBeltMeasurement`
 
-### 6. [Strings](Strings)
-Demonstrates tools for building, formatting, and manipulating strings.
+## Item Index
 
-### 7. [Tags](Tags)
-Highlights the identification mechanism for EC and path-based reflection.
-
-### 8. [Broadcast](Broadcast)
-Describes decoupled, event-driven communication with Signal and Receiver.
-
-### 9. [States](State)
-Outlines the modular state pattern for predictable and scalable system behaviour.
-
-### 10. [Jobs](Jobs)
-Shows how to use workers and jobs to spread workload over multiple cycles or start some parallel processes.
-
-### 12. API Reference
-
-- [Broadcast](API-Broadcast): Methods for event-driven programming.
-- [Debug](API-Debug): Tools for logging and troubleshooting.
-- [Entities and Components](API-Entities-and-Components): APIs for entities, components, and object management.
-- [Result](API-Results.md): Core tools for error handling.
-- [Jobs](API-Jobs): Handles parallel processing and execution.
-- [Runtime](API-Runtime): Initialisation and cyclic execution tools.
-- [State](API-State): State management and transition APIs.
-- [Strings](API-Strings): String builder and formatter utilities.
-- [Tags](API-Tags): Tools for identification and reflection.
-- [Utils](API-Utils): Miscellaneous helper functions and utilities.
-
-### 13. [Changelog](Changelog)
+| Item | Kind | Topic |
+| --- | --- | --- |
+| `Plant` | `PROGRAM` | [Core Runtime](core-runtime.md) |
+| `Thread` | `FUNCTION_BLOCK` | [Core Runtime](core-runtime.md) |
+| `I_Thread` | `INTERFACE` | [Core Runtime](core-runtime.md) |
+| `I_Debug` | `INTERFACE` | [Core Runtime](core-runtime.md) |
+| `DebugStruct` | `STRUCT` | [Core Runtime](core-runtime.md) |
+| `SubPlant` | `FUNCTION_BLOCK` | [Core Runtime](core-runtime.md) |
+| `I_Execute` | `INTERFACE` | [Cyclic Execution](cyclic-execution.md) |
+| `Execute` | `FUNCTION_BLOCK` | [Cyclic Execution](cyclic-execution.md) |
+| `I_PreInit` | `INTERFACE` | [Lifecycle Hooks](lifecycle-hooks.md) |
+| `I_Init` | `INTERFACE` | [Lifecycle Hooks](lifecycle-hooks.md) |
+| `I_PostInit` | `INTERFACE` | [Lifecycle Hooks](lifecycle-hooks.md) |
+| `I_Generic` | `INTERFACE` | [Entity Discovery](entity-discovery.md) |
+| `I_Entity` | `INTERFACE` | [Entity Discovery](entity-discovery.md) |
+| `Entity` | `FUNCTION_BLOCK` | [Entity Discovery](entity-discovery.md) |
+| `I_Job` | `INTERFACE` | [Jobs And Workers](jobs-and-workers.md) |
+| `Worker` | `FUNCTION_BLOCK` | [Jobs And Workers](jobs-and-workers.md) |
+| `I_Worker` | `INTERFACE` | [Jobs And Workers](jobs-and-workers.md) |
+| `JobState` | `ENUM` | [Jobs And Workers](jobs-and-workers.md) |
+| `Result` | `TYPE` | [Results](results.md) |
+| `Str`, `Ch` | `TYPE` | [Strings](strings.md) |
+| `Strb`, `I_Strb`, `Strf` | `FUNCTION_BLOCK`, `INTERFACE`, `PROGRAM` | [Strings](strings.md) |
+| `Path`, `I_Path` | `FUNCTION_BLOCK`, `INTERFACE` | [Paths](paths.md) |
+| `GetUnixTime`, `GetTaskCycleTime` | `FUNCTION` | [Time](time.md) |
+| `Math` | `PROGRAM` | [Math](math.md) |
+| `Argb`, `GenArgb`, `Argbb` | `TYPE`, `FUNCTION`, `FUNCTION_BLOCK` | [Colors](colors.md) |
+| `Param` | `GVL` | [Configuration](configuration.md) |
