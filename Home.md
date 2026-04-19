@@ -1,7 +1,4 @@
 # Stage API Reference
-
-_Rustdoc-style reference for the Stage TwinCAT 3 PLC library._
-
 ## Goal
 
 Stage is a framework for writing scalable Structured Text applications in TwinCAT 3. It does not provide ready-made devices, axes, sensors, or process logic. Instead, it provides a runtime scaffold for registration, discovery, cyclic execution, startable jobs, task assignment, diagnostics, and small utility helpers.
