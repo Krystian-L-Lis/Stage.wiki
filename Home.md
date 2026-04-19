@@ -10,7 +10,7 @@ The descriptions in these pages are written so they can later be copied into Twi
 
 ## Topics
 
-- [Logical Groups](logical-groups.md) - browse by PLC declaration type or by functionality
+- [Logical Groups](logical-groups) - browse by PLC declaration type or by functionality
 - [Comment Snippets](../comment-snippets.md) - concise comments and signatures for copying into TwinCAT
 - [Usage Model](usage-model.md) - how a Stage application is normally wired
 - [Cyclic Execution](cyclic-execution.md) - `I_Execute`, `Execute`
