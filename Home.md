@@ -1,6 +1,6 @@
 # Stage API Reference
 
-_Rustdoc-style reference for the Stage TwinCAT 3 PLC library._
+_Reference for the Stage TwinCAT 3 PLC library._
 
 ## Goal
 
