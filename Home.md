@@ -10,7 +10,7 @@ The descriptions in these pages are written so they can later be copied into Twi
 - [Logical Groups](logical-groups.md) - browse by PLC declaration type or by functionality
 - [Comment Snippets](../comment-snippets.md) - concise comments and signatures for copying into TwinCAT
 - [Usage Model](usage-model.md) - how a Stage application is normally wired
-- [Core Runtime](core-runtime.md) - `Plant`, `Thread`, `I_Thread`, `I_Debug`, `DebugStruct`, `SubPlant`
+- [Core Runtime](core-runtime.md) - `Plant`, `Thread`, `I_Thread`, `I_Debug`, `DebugStruct`
 - [Cyclic Execution](cyclic-execution.md) - `I_Execute`, `Execute`
 - [Lifecycle Hooks](lifecycle-hooks.md) - `I_PreInit`, `I_Init`, `I_PostInit`
 - [Entity Discovery](entity-discovery.md) - `I_Generic`, `I_Entity`, `Entity`
