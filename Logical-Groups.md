@@ -18,7 +18,6 @@ For direct code-hint copy work, use [Comment Snippets](Comment-Snippets).
 - [`Entity`](Entity-Discovery#function_block-entity) - registers discoverable objects.
 - [`Worker`](Jobs-And-Workers#function_block-worker) - registers startable jobs.
 - [`Thread`](Core-Runtime#function_block-thread) - runs work assigned to a TwinCAT task.
-- [`SubPlant`](Core-Runtime#function_block-subplant) - reserved.
 - [`Strb`](Strings#function_block-strb), [`Path`](Paths#function_block-path), [`Argbb`](Colors#function_block-argbb) - utility builders.
 
 ### Interfaces
