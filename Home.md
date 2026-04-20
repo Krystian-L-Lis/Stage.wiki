@@ -11,7 +11,6 @@ The descriptions are short enough to copy into TwinCAT declarations as code-hint
 ## Topics
 
 - [Logical Groups](Logical-Groups) - browse by PLC declaration type or functionality
-- [Comment Snippets](Comment-Snippets) - concise comments and signatures for copying into TwinCAT
 - [Usage Model](Usage-Model) - normal Stage application wiring
 - [Core Runtime](Core-Runtime) - `Plant`, `Thread`, `I_Thread`, `I_Debug`, `DebugStruct`
 - [Cyclic Execution](Cyclic-Execution) - `I_Execute`, `Execute`
