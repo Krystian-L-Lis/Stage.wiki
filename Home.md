@@ -24,7 +24,6 @@ The descriptions are short enough to copy into TwinCAT declarations as code-hint
 - [Math](Math) - `Math`
 - [Colors](Colors) - `Argb`, `GenArgb`, `Argbb`
 - [Configuration](Configuration) - `Param`
-- [Examples And Patterns](Examples-And-Patterns) - usage from `Example/GatesBeltMeasurement`
 
 ## Item Index
 
