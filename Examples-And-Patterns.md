@@ -1,7 +1,5 @@
 # Examples And Patterns
 
-These patterns are based on `Example/GatesBeltMeasurement`.
-
 ## Cyclic Device
 
 ```iecst
