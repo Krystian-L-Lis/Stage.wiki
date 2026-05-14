@@ -13,30 +13,30 @@ Execution order:
 ## `INTERFACE I_PreInit`
 
 ```iecst
-// Startup hook called before Init and PostInit.
+// Lifecycle hook called before Init and PostInit.
 INTERFACE I_PreInit EXTENDS I_Generic
 
-// Called once during Plant startup before Init.
+// Called before Init during startup or new-entity initialization.
 METHOD PreInit
 ```
 
 ## `INTERFACE I_Init`
 
 ```iecst
-// Startup hook called after PreInit and before PostInit.
+// Lifecycle hook called after PreInit and before PostInit.
 INTERFACE I_Init EXTENDS I_Generic
 
-// Called once during Plant startup.
+// Called during startup or new-entity initialization.
 METHOD Init
 ```
 
 ## `INTERFACE I_PostInit`
 
 ```iecst
-// Startup hook called after PreInit and Init.
+// Lifecycle hook called after PreInit and Init.
 INTERFACE I_PostInit EXTENDS I_Generic
 
-// Called once during Plant startup after Init.
+// Called after Init during startup or new-entity initialization.
 METHOD PostInit
 ```
 

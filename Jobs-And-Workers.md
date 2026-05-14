@@ -60,3 +60,11 @@ VAR
 END_VAR
 ```
 
+## Online Change Notes
+
+`Worker(THIS^)` is the recommended and online-change-safe pattern. Passing another object as the owner is advanced usage; Stage can repair its managed worker model, but it cannot prove arbitrary external object lifetimes.
+
+If a worker's assigned thread disappears or is invalid after an online change, Stage assigns the worker to `MainThread` and records a warning. If an active worker was attached to a thread that leaves scope, Stage moves it to `MainThread` before cyclic execution continues.
+
+`JobInit`, `JobExecute`, and `JobExit` are worker state callbacks. They are separate from the Plant lifecycle hooks described in [Lifecycle Hooks](Lifecycle-Hooks).
+

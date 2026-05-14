@@ -23,7 +23,8 @@ For direct code-hint copy work, use [Comment Snippets](Comment-Snippets).
 ### Interfaces
 
 - [`I_Execute`](Cyclic-Execution#interface-i_execute) - cyclic execution contract.
-- [`I_PreInit`, `I_Init`, `I_PostInit`](Lifecycle-Hooks) - startup hooks.
+- [`I_PreInit`, `I_Init`, `I_PostInit`](Lifecycle-Hooks) - lifecycle hooks for startup and newly created entities.
+- [`I_OnlineChange`](Online-Change#i_onlinechange) - online-change refresh callback.
 - [`I_Generic`](Entity-Discovery#interface-i_generic), [`I_Entity`](Entity-Discovery#interface-i_entity) - discovery.
 - [`I_Job`](Jobs-And-Workers#interface-i_job), [`I_Worker`](Jobs-And-Workers#interface-i_worker) - jobs.
 - [`I_Thread`](Core-Runtime#interface-i_thread), [`I_Debug`](Core-Runtime#interface-i_debug) - runtime support.
@@ -42,5 +43,6 @@ For direct code-hint copy work, use [Comment Snippets](Comment-Snippets).
 - Cyclic work: [`I_Execute`](Cyclic-Execution), [`Execute`](Cyclic-Execution)
 - Discovery: [`I_Generic`](Entity-Discovery), [`Entity`](Entity-Discovery), `Plant.NextEtt`
 - Startable procedures: [`I_Job`](Jobs-And-Workers), [`Worker`](Jobs-And-Workers)
+- Online change: [`I_OnlineChange`](Online-Change), [`Lifecycle Hooks`](Lifecycle-Hooks)
 - Utilities: [`Results`](Results), [`Strings`](Strings), [`Paths`](Paths), [`Time`](Time), [`Math`](Math), [`Colors`](Colors)
 

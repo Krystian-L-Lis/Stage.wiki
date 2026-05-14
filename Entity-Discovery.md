@@ -9,7 +9,7 @@ Entity discovery lets function blocks register themselves once and lets other co
 INTERFACE I_Generic EXTENDS __SYSTEM.IQueryInterface, I_Debug
 ```
 
-Application interfaces should extend `I_Generic` when they should be found through the Stage registry.
+Application interfaces should extend `I_Generic` when they should be found through Stage discovery.
 
 ```iecst
 INTERFACE I_Laser EXTENDS I_Generic
@@ -52,4 +52,10 @@ WHILE IsOk(Plant.NextEtt(iEtt)) DO
     END_IF
 END_WHILE
 ```
+
+## Online Change Notes
+
+Newly created entities receive the normal lifecycle hooks before `I_OnlineChange.OnOnlineChange(...)` is called. Existing copied entities do not receive lifecycle hooks again just because an online change happened.
+
+If a function block caches discovered interfaces, implement `I_OnlineChange` and rebuild that cache there. The callback receives model-level created/deleted flags so the cache owner can decide whether it needs to refresh.
 

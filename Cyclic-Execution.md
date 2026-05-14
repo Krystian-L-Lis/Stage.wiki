@@ -29,3 +29,9 @@ END_VAR
 
 `Thread` selects where the executor runs. Set it during initialization.
 
+## Online Change Notes
+
+`Execute(THIS^)` is the recommended and online-change-safe pattern. Passing another object as the owner is advanced usage; Stage can repair its managed execution model, but it cannot prove arbitrary external object lifetimes.
+
+If the assigned thread disappears or is invalid after an online change, Stage assigns the execute registration to `MainThread` and records a warning.
+

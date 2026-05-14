@@ -3,19 +3,21 @@
 ## `PROGRAM Plant`
 
 ```iecst
-// Stage runtime: startup hooks, entity registry, main-thread execution, and diagnostics.
+// Stage runtime: lifecycle hooks, entity discovery, main-thread execution, and diagnostics.
 PROGRAM Plant
 ```
 
-`Plant` is the central runtime. It dispatches thread assignments, calls startup hooks, records diagnostics, and runs the main thread after initialization.
+`Plant` is the central runtime. It handles startup, online-change repair and validation, entity iteration, diagnostics, and main-thread execution.
 
 Important methods:
 
-- `Run` - runs startup once, then runs the main thread each cycle.
+- `Run` - runs startup once, handles online-change maintenance when needed, then runs the main thread each cycle.
 - `NextEtt` - returns `Ok` when it advances to an entity, `None` at the end, `Error` for invalid references.
 - `PrevEtt` - reverse entity iteration with the same result convention.
-- `Panic` - records a panic; startup panics stop cyclic execution.
+- `Panic` - records a panic; startup and online-change panics stop cyclic execution.
 - `Warn` - records a warning without stopping cyclic execution.
+
+During online change, `Plant.Run()` validates the runtime model before cyclic work continues. Safe repairs are reported as warnings; unsafe model corruption is reported as a panic.
 
 ## `FUNCTION_BLOCK Thread`
 
@@ -25,6 +27,8 @@ FUNCTION_BLOCK Thread IMPLEMENTS I_Thread
 ```
 
 Call `Thread.Run()` from a PLC program mapped to the task that should run the assigned executors and workers.
+
+If a thread is removed during online change, Stage moves still-attached cyclic work and active workers to `MainThread` where it can do so safely.
 
 ## `FUNCTION_BLOCK SubPlant`
 

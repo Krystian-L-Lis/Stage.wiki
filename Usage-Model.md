@@ -8,6 +8,8 @@ Stage applications usually follow this shape:
 4. Call `Plant.Run()` once per cycle from `MAIN`.
 5. Optionally create extra `Thread` instances in other task programs.
 
+Prefer owner-bound registrations with `THIS^`. This is the normal pattern and the one Stage can reason about during online change.
+
 ## Main Program
 
 ```iecst
@@ -40,4 +42,8 @@ VAR
     _ett: Entity(THIS^);
 END_VAR
 ```
+
+## Online Change
+
+If a function block keeps derived state, such as cached discovered interfaces, implement `I_OnlineChange` and refresh that state after online change. New entities receive the normal lifecycle hooks; existing copied entities should use the online-change callback for refresh work.
 

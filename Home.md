@@ -14,7 +14,7 @@ The descriptions are short enough to copy into TwinCAT declarations as code-hint
 - [Usage Model](Usage-Model) - normal Stage application wiring
 - [Core Runtime](Core-Runtime) - `Plant`, `Thread`, `I_Thread`, `I_Debug`, `DebugStruct`
 - [Cyclic Execution](Cyclic-Execution) - `I_Execute`, `Execute`
-- [Lifecycle Hooks](Lifecycle-Hooks) - `I_PreInit`, `I_Init`, `I_PostInit`
+- [Lifecycle Hooks](Lifecycle-Hooks) - startup and new-entity hooks
 - [Online Change](Online-Change) - repair, validation, warnings, and `I_OnlineChange`
 - [Entity Discovery](Entity-Discovery) - `I_Generic`, `I_Entity`, `Entity`
 - [Jobs And Workers](Jobs-And-Workers) - `I_Job`, `Worker`, `I_Worker`, `JobState`
@@ -35,7 +35,7 @@ The descriptions are short enough to copy into TwinCAT declarations as code-hint
 | `Thread` | `FUNCTION_BLOCK` | [Core Runtime](Core-Runtime) |
 | `SubPlant` | `FUNCTION_BLOCK` | [Core Runtime](Core-Runtime) |
 | `I_Execute`, `Execute` | `INTERFACE`, `FUNCTION_BLOCK` | [Cyclic Execution](Cyclic-Execution) |
-| `I_PreInit`, `I_Init`, `I_PostInit` | `INTERFACE` | [Lifecycle Hooks](Lifecycle-Hooks) |
+| `I_PreInit`, `I_Init`, `I_PostInit` | lifecycle interfaces | [Lifecycle Hooks](Lifecycle-Hooks) |
 | `I_OnlineChange` | `INTERFACE` | [Online Change](Online-Change) |
 | `I_Generic`, `I_Entity`, `Entity` | discovery API | [Entity Discovery](Entity-Discovery) |
 | `I_Job`, `Worker`, `I_Worker`, `JobState` | job API | [Jobs And Workers](Jobs-And-Workers) |
