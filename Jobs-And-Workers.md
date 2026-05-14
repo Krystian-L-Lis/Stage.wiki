@@ -30,12 +30,24 @@ Methods:
 - `Start` - returns `Ok` when attached, `None` when command busy, `Error` for invalid state or missing job.
 - `Stop` - requests shutdown; busy jobs move to `Done`, call `JobExit`, and return to `Idle`.
 
+Properties:
+
+- `State : JobState` - current worker state.
+- `Thread : I_Thread` - thread that processes this worker; can change while `Idle`.
+
 ## `INTERFACE I_Worker`
 
 ```iecst
 // Public command interface for a Worker.
 INTERFACE I_Worker EXTENDS _I_Worker
 ```
+
+Public members:
+
+- `Start() : Result`
+- `Stop()`
+- `State : JobState`
+- `Thread : I_Thread`
 
 ## `ENUM JobState`
 

@@ -39,7 +39,7 @@ For direct code-hint copy work, use [Comment Snippets](Comment-Snippets).
 
 ## By Functionality
 
-- Startup and runtime: [`Plant`](Core-Runtime), [`Thread`](Core-Runtime), [`SubPlant`](Core-Runtime)
+- Startup and runtime: [`Plant`](Core-Runtime), [`Thread`](Core-Runtime)
 - Cyclic work: [`I_Execute`](Cyclic-Execution), [`Execute`](Cyclic-Execution)
 - Discovery: [`I_Generic`](Entity-Discovery), [`Entity`](Entity-Discovery), `Plant.NextEtt`
 - Startable procedures: [`I_Job`](Jobs-And-Workers), [`Worker`](Jobs-And-Workers)

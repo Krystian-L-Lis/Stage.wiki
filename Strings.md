@@ -17,13 +17,24 @@ TYPE Ch : STRING(1); END_TYPE
 FUNCTION_BLOCK FINAL Strb IMPLEMENTS I_Strb
 ```
 
-Common methods:
+Methods:
 
-- `Set` - replaces current text.
-- `Append` - appends text and truncates at 255 chars.
-- `Prepend` - prepends text and truncates at 255 chars.
-- `FindFirstAfter` - outputs match positions or zero positions when not found.
-- `Write` - outputs current text and returns the builder.
+- `Set(sValue) : I_Strb` - replaces current text.
+- `Get() : Str` - returns current text.
+- `Append(sToAdd) : I_Strb` - appends text and truncates at 255 chars.
+- `Prepend(sToAdd) : I_Strb` - prepends text and truncates at 255 chars.
+- `Inject(nPosition, sToInject) : I_Strb` - inserts text; no change when position is invalid.
+- `Remove(nLength, nPosition) : I_Strb` - removes text; no change when position or length is invalid.
+- `Slice(nLength, nPosition, sSlice => ...) : I_Strb` - copies a substring into another builder.
+- `Split(nPosition, sLeft => ..., sRight => ...) : I_Strb` - splits text into left and right builders.
+- `FindFirstAfter(sToFind, nPosition, nStart => ..., nEnd => ...) : I_Strb` - finds first match after position.
+- `FindLastBefore(sToFind, nPosition, nStart => ..., nEnd => ...) : I_Strb` - finds last match before position.
+- `HasAfter(sToFind, nPosition, nStart => ..., nEnd => ...) : BOOL` - returns `TRUE` when text is found after position.
+- `HasBefore(sToFind, nPosition, nStart => ..., nEnd => ...) : BOOL` - returns `TRUE` when text is found before position.
+- `IsEmpty() : BOOL` - returns `TRUE` when current length is `0`.
+- `GetLength() : INT` - returns current length.
+- `Length(nLen => ...) : I_Strb` - outputs current length and returns the builder.
+- `Write(sOut => ...) : I_Strb` - outputs current text and returns the builder.
 
 ```iecst
 sb.Set('Axis').Append('/').Append('Length').Write(sString => sOut);

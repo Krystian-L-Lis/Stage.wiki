@@ -27,6 +27,18 @@ END_VAR
 FUNCTION_BLOCK Argbb
 ```
 
+Properties:
+
+- `Raw : Argb` - packed ARGB value.
+- `Red : BYTE` - red channel.
+- `Green : BYTE` - green channel.
+- `Blue : BYTE` - blue channel.
+- `Alpha : BYTE` - alpha channel.
+
+Methods:
+
+- `Set(nRed, nGreen, nBlue, nAlpha)` - sets all color channels.
+
 Example:
 
 ```iecst

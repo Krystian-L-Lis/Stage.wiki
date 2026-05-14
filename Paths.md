@@ -23,6 +23,10 @@ Properties:
 - `Option` - optional query-style path segment.
 - `Length` - full path length including options.
 
+Methods:
+
+- `Has(sSegment) : BOOL` - returns `TRUE` when the path contains the segment.
+
 ```iecst
 Id.Option := 'unit=mm&role=feedback';
 

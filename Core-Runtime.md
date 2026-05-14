@@ -9,13 +9,29 @@ PROGRAM Plant
 
 `Plant` is the central runtime. It handles startup, online-change repair and validation, entity iteration, diagnostics, and main-thread execution.
 
-Important methods:
+Methods:
 
 - `Run` - runs startup once, handles online-change maintenance when needed, then runs the main thread each cycle.
 - `NextEtt` - returns `Ok` when it advances to an entity, `None` at the end, `Error` for invalid references.
 - `PrevEtt` - reverse entity iteration with the same result convention.
 - `Panic` - records a panic; startup and online-change panics stop cyclic execution.
 - `Warn` - records a warning without stopping cyclic execution.
+
+Properties:
+
+- `IsInit : BOOL` - `TRUE` while Plant is running startup initialization.
+- `Panicked : BOOL` - `TRUE` after at least one panic has been recorded.
+- `PanicArr : ARRAY[1..Param.MAX_PANIC_MSG] OF DebugStruct` - panic message buffer.
+- `WarnArr : ARRAY[1..Param.MAX_WARN_MSG] OF DebugStruct` - warning message buffer.
+- `TotalPanic : UDINT` - total recorded panic attempts.
+- `TotalWarn : UDINT` - total recorded warning attempts.
+
+Validation helpers:
+
+- `ValidateGeneric(iToValidate: I_Generic) : Result` - returns `Ok` when a discoverable interface can be safely queried.
+- `ValidateInterface(iToValidate: I_ValidateInterface) : Result` - returns `Ok` when a Stage validation marker can be safely touched.
+
+These helpers are mainly used by the runtime, but they are available when application code needs to check a possibly stale Stage interface.
 
 During online change, `Plant.Run()` validates the runtime model before cyclic work continues. Safe repairs are reported as warnings; unsafe model corruption is reported as a panic.
 
@@ -30,14 +46,9 @@ Call `Thread.Run()` from a PLC program mapped to the task that should run the as
 
 If a thread is removed during online change, Stage moves still-attached cyclic work and active workers to `MainThread` where it can do so safely.
 
-## `FUNCTION_BLOCK SubPlant`
+Methods:
 
-```iecst
-// Reserved; prefer Plant or Thread for current code.
-FUNCTION_BLOCK SubPlant
-```
-
-Present in the current source tree, but not used by the example project.
+- `Run` - processes active workers first, then cyclic executors; returns immediately during Plant initialization or panic.
 
 ## `INTERFACE I_Thread`
 

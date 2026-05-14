@@ -29,6 +29,10 @@ END_VAR
 
 `Thread` selects where the executor runs. Set it during initialization.
 
+Properties:
+
+- `Thread : I_Thread` - thread that runs this executor. Set during Plant initialization; later writes are ignored.
+
 ## Online Change Notes
 
 `Execute(THIS^)` is the recommended and online-change-safe pattern. Passing another object as the owner is advanced usage; Stage can repair its managed execution model, but it cannot prove arbitrary external object lifetimes.

@@ -35,6 +35,10 @@ FUNCTION_BLOCK FINAL Entity IMPLEMENTS I_Entity
 
 Place `Entity(THIS^)` inside a function block that implements `I_Generic` directly or through an application-specific interface.
 
+Properties:
+
+- `Raw : I_Generic` - discoverable owner interface used with `__QUERYINTERFACE`.
+
 ```iecst
 FUNCTION_BLOCK Cylinder IMPLEMENTS I_Execute, I_Cylinder, I_SafetyReceiver
 VAR

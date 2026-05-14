@@ -33,7 +33,6 @@ The descriptions are short enough to copy into TwinCAT declarations as code-hint
 | --- | --- | --- |
 | `Plant` | `PROGRAM` | [Core Runtime](Core-Runtime) |
 | `Thread` | `FUNCTION_BLOCK` | [Core Runtime](Core-Runtime) |
-| `SubPlant` | `FUNCTION_BLOCK` | [Core Runtime](Core-Runtime) |
 | `I_Execute`, `Execute` | `INTERFACE`, `FUNCTION_BLOCK` | [Cyclic Execution](Cyclic-Execution) |
 | `I_PreInit`, `I_Init`, `I_PostInit` | lifecycle interfaces | [Lifecycle Hooks](Lifecycle-Hooks) |
 | `I_OnlineChange` | `INTERFACE` | [Online Change](Online-Change) |
