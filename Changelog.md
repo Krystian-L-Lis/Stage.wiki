@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.1.1
+
+### Fixed
+
+- Avoided direct comparisons against interface-valued property results so the framework compiles cleanly on TwinCAT builds that reject expressions like `iSomeItf.OtherItf <> 0`.
+
 ## 4.1.0
 
 ### Added
@@ -22,9 +28,6 @@
 - `Plant.Warn` now uses `Param.MAX_WARN_MSG` for warning-buffer bounds.
 - Online-change entity-created/deleted events are latched so copy code does not clear them before `Plant.Run()` handles them.
 
-### Fixed
-
-- Avoided direct comparisons against interface-valued property results so the framework compiles cleanly on TwinCAT builds that reject expressions like `iSomeItf.OtherItf <> 0`.
 
 ### Validation
 
